@@ -17,6 +17,7 @@ import * as r_google_profile from "./google-profile/Reel";
 import * as r_solvix_crm from "./solvix-crm/Reel";
 import * as r_solvix_meta_update from "./solvix-meta-update/Reel";
 import * as r_solvix_restaurant_qr from "./solvix-restaurant-qr/Reel";
+import * as r_solvix_whatsapp_free from "./solvix-whatsapp-free/Reel";
 // <new-reel-imports>
 
 export type ReelEntry = {
@@ -53,6 +54,7 @@ export const REELS: ReelEntry[] = [
   { id: "solvix-crm", Component: r_solvix_crm.Reel, durationInFrames: r_solvix_crm.durationInFrames },
   { id: "solvix-meta-update", Component: r_solvix_meta_update.Reel, durationInFrames: r_solvix_meta_update.durationInFrames },
   { id: "solvix-restaurant-qr", Component: r_solvix_restaurant_qr.Reel, durationInFrames: r_solvix_restaurant_qr.durationInFrames },
+  { id: "solvix-whatsapp-free", Component: r_solvix_whatsapp_free.Reel, durationInFrames: r_solvix_whatsapp_free.durationInFrames },
   // <new-reel-entries>
 ];
 
