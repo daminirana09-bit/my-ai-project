@@ -14,13 +14,19 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class EnforceLicence
 {
-    private const ALWAYS = ['login', 'logout', 'password.*', 'login.*', 'setup', 'setup.*', 'subscription', 'subscription.*', 'hub', 'hub.*', 'logo', 'profile.theme'];
+    private const ALWAYS = ['login', 'logout', 'password.*', 'login.*', 'setup', 'setup.*', 'subscription', 'subscription.*', 'hub', 'hub.*', 'logo', 'profile.theme',
+        'licence.product', 'licence.product.*'];
 
-    public function __construct(private LicenceManager $licence) {}
+    public function __construct(private LicenceManager $licence, private \App\Services\Licence\ProductKey $product) {}
 
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();
+        // The product licence: this copy of the CRM opens only on the website it was sold for.
+        if ($user && ! $request->routeIs(...self::ALWAYS) && ! $this->product->allowed($request->getHost())) {
+            return $user->isAdmin() ? redirect()->route('licence.product')
+                : response()->view('licence.locked', ['state' => 'unlicensed'], 402);
+        }
         if (! $user || ! $this->licence->configured() || $request->routeIs(...self::ALWAYS) || ! $this->licence->locked()) {
             return $next($request);
         }

@@ -129,7 +129,7 @@ if (! $installed && $ready && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') 
   <p class="ok"><b>Installed.</b> One step left: create the company and the admin login.</p>
   <p>Your one-time setup code: <span class="code"><?= $e($done['code']) ?></span></p>
   <a class="btn" href="<?= $e($done['url']) ?>">Create company and admin</a>
-  <p class="muted">Then add the cron job (one line) as shown in the install guide, and enter your licence key under Admin → Subscription.</p>
+  <p class="muted">Then enter the licence key from Solvix Web (the CRM asks for it after the first login, Admin → Licence) and add the cron job (one line) as shown in the install guide.</p>
 <?php else: ?>
   <p class="muted">Before you start: in your hosting panel create a MySQL database and a user for it, and keep the name, user and password ready.</p>
   <h2>1. Hosting check</h2>

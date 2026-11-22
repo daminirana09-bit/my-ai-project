@@ -253,6 +253,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/calling', [\App\Http\Controllers\CallController::class, 'settings'])->name('calling');
         Route::post('/calling', [\App\Http\Controllers\CallController::class, 'saveSettings'])->name('calling.update');
         Route::post('/calling/sms-test', [\App\Http\Controllers\CallController::class, 'testSms'])->middleware('throttle:5,1')->name('calling.sms-test');
+        Route::get('/licence', [\App\Http\Controllers\ProductLicenceController::class, 'show'])->name('licence.product');
+        Route::post('/licence', [\App\Http\Controllers\ProductLicenceController::class, 'save'])->middleware('throttle:10,1')->name('licence.product.save');
         Route::get('/subscription', [\App\Http\Controllers\SubscriptionController::class, 'show'])->name('subscription');
         Route::post('/subscription/activate', [\App\Http\Controllers\SubscriptionController::class, 'activate'])->middleware('throttle:10,1')->name('subscription.activate');
         Route::post('/subscription/check', [\App\Http\Controllers\SubscriptionController::class, 'check'])->middleware('throttle:10,1')->name('subscription.check');

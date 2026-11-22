@@ -285,6 +285,7 @@ await Promise.all([p.waitForNavigation(),p.click('form button.p')]);expect(await
  await p.selectOption('#provider','other');await p.selectOption('#sms_provider','none');await Promise.all([p.waitForNavigation(),p.click('form[action$="/calling"] button.p')]);
  expect(await has(p,'flash ok')&&await has(p,'/webhook/calls/other/'),'calling settings saved with receiving link');
  rr=await p.goto(B+'/subscription');expect(rr.status()===200,'subscription page opens');
+ rr=await p.goto(B+'/licence');expect(rr.status()===200&&await has(p,'Trying out on this computer'),'licence page opens (no key needed on this computer)');
  await p.goto(B+'/leads/new');await p.fill('#firm_name','Dialer Firm');await p.fill('#phone','+91 98111 00077');await p.fill('#city','Ujjain');await p.selectOption('#owner_id',{label:'Sohan Rep'});
  await Promise.all([p.waitForNavigation(),p.click('form button.p')]);expect(/\/leads\/\d+$/.test(p.url()),'lead for the calling list');
  await p.goto(B+'/followups');await p.fill('#n_name','E2E email nudge');await p.selectOption('#n_channel','email');await p.fill('#n_subj','Your quotation from {company}');await p.fill('#n_text','Namaste {name}, any questions?');

@@ -44,6 +44,8 @@ One installation per company. Each company sets its own name, logo, timings and 
 - **HR role:** runs employees, attendance, leave, claims and payroll, and never sees clients or sales.
 - **Pharma portals:** Pharmahopers, TradeMantra, Top10, PharmaFranchiseMart and others by email tag,
   push link or API link, next to IndiaMART, TradeIndia, JustDial, Meta and Google lead ads.
+- **Licence key:** each copy opens only on the website it was sold for (one-time sale; checked on the
+  client's own server, nothing sent anywhere); keys made in the private Solvix Key Maker.
 - **Subscription:** licence key with monthly/yearly plans, free trial, renew reminders, Razorpay payment
   and UPI Autopay; the Solvix Hub lists customers, payments and monthly recurring revenue.
 - **Web installer:** upload the zip, open the address, enter the database: done, no SSH needed.

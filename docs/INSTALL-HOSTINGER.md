@@ -318,7 +318,23 @@ them the receiving link shown; (3) **API link**: if the portal gives you a lead 
 `{from}` and `{to}` where the dates go and the CRM fetches it every few minutes. IndiaMART, TradeIndia,
 JustDial, Meta (Facebook & Instagram) lead ads and Google Ads work as in section 7.
 
-## 19. Subscription (Solvix plans)
+## 19. Licence key (one-time sale)
+
+Every copy of the CRM needs a **licence key** from Solvix Web for the company's website. Without it the
+CRM does not open on a real website (on the computer itself — `localhost` — it can be tried without a key).
+
+1. Solvix Web makes the key in **Solvix Key Maker** (a private file kept only by Solvix): company name,
+   website (e.g. `crm.company.com`, or `*.company.com` for all its sub-domains), optionally how many
+   people may log in and an end date (for demo keys). It can be sent straight on WhatsApp.
+2. After the first login the CRM asks the admin for it: **Admin → Licence** → paste → **Save key**.
+3. The key is checked on the company's own server; nothing is sent anywhere. The same files copied
+   to another website do not open there, and a changed key is refused.
+4. When installing by SSH: `php artisan licence:key "SLX1.…"` saves it for the address in `APP_URL`.
+
+**Keep the Key Maker file safe** (Google Drive / pen drive). Whoever has it can make keys. If it is lost,
+new keys cannot be made until a new release with a new key pair is installed everywhere.
+
+## 19b. Subscription (optional, Solvix plans)
 
 A company on a monthly or yearly Solvix plan gets a **licence key** from Solvix Web:
 

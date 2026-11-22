@@ -59,6 +59,14 @@ Artisan::command('followups:run', function (\App\Services\WhatsApp\FollowupRunne
 })->purpose('Send automatic WhatsApp follow-ups');
 
 // Subscription: asks the Solvix Hub once a day for the latest state of this install's licence.
+Artisan::command('licence:key {key}', function (\App\Services\Licence\ProductKey $product, string $key) {
+    // Saves the one-time licence key for the website in APP_URL (used when Solvix installs the CRM).
+    $problem = $product->save($key);
+    $this->line($problem ?: 'Licence key saved: '.$product->state());
+
+    return $problem ? 1 : 0;
+})->purpose('Save the licence key from Solvix Web');
+
 Artisan::command('licence:check', function (\App\Services\Licence\LicenceManager $licence) {
     if (! $licence->configured()) {
         $this->line('Not on a subscription.');
@@ -104,6 +112,12 @@ Artisan::command('crm:reset-password {email}', function (string $email) {
 // whether it worked, for System check.
 $task = fn (string $name, string $command, array $args = []) => function () use ($name, $command, $args) {
     // A closed subscription stops the CRM's own work (WhatsApp sends, follow-ups…); the licence check goes on.
+    if (! app(\App\Services\Licence\ProductKey::class)->allowed()) {
+        // No licence for this website: the CRM does none of its own work (sends, follow-ups…).
+        Cache::put('crm:task:'.$name, ['at' => now()->toIso8601String(), 'ok' => true, 'error' => 'paused: no licence key for this website'], now()->addDays(3));
+
+        return;
+    }
     if ($name !== 'licence-check' && app(\App\Services\Licence\LicenceManager::class)->locked()) {
         Cache::put('crm:task:'.$name, ['at' => now()->toIso8601String(), 'ok' => true, 'error' => 'paused: subscription ended'], now()->addDays(3));
 

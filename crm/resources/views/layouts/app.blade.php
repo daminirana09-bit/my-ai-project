@@ -107,6 +107,7 @@
         <a class="sb-link {{ $on('automations') }}" href="{{ route('automations') }}"><x-icon name="bolt"/>{{ __('Automations') }}</a>
         <a class="sb-link {{ $on('masters.*') }}" href="{{ route('masters.index') }}"><x-icon name="list"/>{{ __('Masters') }}</a>
         <a class="sb-link {{ $on('settings') }}" href="{{ route('settings') }}"><x-icon name="settings"/>{{ __('Company settings') }}</a>
+        <a class="sb-link {{ $on('licence.product') }}" href="{{ route('licence.product') }}"><x-icon name="lock"/>{{ __('Licence') }}</a>
         @if(app(\App\Services\Licence\LicenceManager::class)->configured())<a class="sb-link {{ $on('subscription') }}" href="{{ route('subscription') }}"><x-icon name="rupee"/>{{ __('Subscription') }}</a>@endif
         <a class="sb-link {{ $on('audit') }}" href="{{ route('audit') }}"><x-icon name="audit"/>{{ __('Activity log') }}</a>
         <a class="sb-link {{ $on('system') }}" href="{{ route('system') }}"><x-icon name="check"/>{{ __('System check') }}</a>

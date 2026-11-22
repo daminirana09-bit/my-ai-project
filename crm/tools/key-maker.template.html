@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solvix Key Maker</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--line:#dde5e0;--fg:#14201a;--muted:#5d6d65;--brand:#15803d;--bad:#c2261d}
+@media (prefers-color-scheme:dark){:root{--bg:#0b110e;--card:#121a16;--line:#25332b;--fg:#e3ece7;--muted:#90a39a;--brand:#22c55e;--bad:#f2786c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+main{max-width:720px;margin:0 auto}h1{font-size:1.35rem;margin:0 0 2px}p{margin:6px 0}.muted{color:var(--muted);font-size:.88rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.85rem;margin:12px 0 4px}
+input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+textarea.key{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;word-break:break-all}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:520px){.row{grid-template-columns:1fr}}
+button,a.btn{display:inline-block;margin:12px 8px 0 0;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+button.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.err{color:var(--bad);font-weight:600}.ok{color:var(--brand);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.warn{border-color:var(--bad)}#list{overflow-x:auto}td{overflow-wrap:anywhere}footer{text-align:center;color:var(--muted);font-size:.8rem;margin:18px 0}
+</style></head><body><main>
+<h1>Solvix Key Maker</h1>
+<p class="muted">Pharma Sales CRM ki licence key banane ke liye. Ye file internet ke bina bhi chalti hai.</p>
+
+<section class="warn"><b>Ye file sirf aapke paas rahe.</b>
+<p class="muted">Isme aapki secret signing key hai. Jiske paas ye file hogi wo CRM ki keys bana sakta hai. Kisi ko mat bhejna; Google Drive / pen drive par backup rakho.</p></section>
+
+<section>
+  <label for="company">Company ka naam</label><input id="company" placeholder="jaise Zenith Pharma Pvt Ltd">
+  <label for="sites">Website (CRM ka address) — ek line me ek</label>
+  <textarea id="sites" rows="2" placeholder="crm.zenithpharma.com"></textarea>
+  <p class="muted">Sirf address likho, https:// ke bina. Saare sub-domain ke liye: *.zenithpharma.com</p>
+  <div class="row">
+    <div><label for="users">Kitne log login kar sakte hain (khaali = koi limit nahi)</label><input id="users" type="number" min="1" placeholder="khaali"></div>
+    <div><label for="until">Kab tak chalegi (khaali = hamesha; demo key ke liye date do)</label><input id="until" type="date"></div>
+  </div>
+  <label for="note">Note (sirf aapke record ke liye: phone, payment, AMC…)</label><input id="note" placeholder="₹ paid, AMC till…">
+  <button id="make">Key banao</button>
+  <p id="msg"></p>
+</section>
+
+<section id="out" hidden>
+  <label for="key">Licence key — client ke CRM me Admin → Licence me paste karni hai</label>
+  <textarea id="key" class="key" rows="5" readonly></textarea>
+  <button id="copy">Copy</button><a id="wa" class="btn" target="_blank" rel="noopener">WhatsApp par bhejo</a>
+</section>
+
+<section>
+  <b>Banayi hui keys</b> <span class="muted">(isi browser me save; backup ke liye download karo)</span>
+  <div id="list"></div>
+  <button class="ghost" id="csv">List download karo (Excel/CSV)</button>
+</section>
+<footer>© Solvix Web · Damini Rana · +91 82190 60177</footer>
+</main>
+<script>/* tweetnacl 1.0.3 (public domain) */
+__NACL__
+</script>
+<script>
+(function(){
+var SECRET='__SECRET__', PUBLIC='__PUBLIC__';
+function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function b64url(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function utf8(s){return new TextEncoder().encode(s)}
+function rnd(){var u=new Uint8Array(4);crypto.getRandomValues(u);return Array.from(u).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+var $=function(id){return document.getElementById(id)};
+function load(){try{return JSON.parse(localStorage.getItem('slx-keys')||'[]')}catch(e){return []}}
+function store(a){try{localStorage.setItem('slx-keys',JSON.stringify(a))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){var a=load();if(!a.length){$('list').innerHTML='<p class="muted">Abhi koi key nahi.</p>';return}
+  $('list').innerHTML='<table><tr><th>Date</th><th>Company</th><th>Website</th><th>Log</th><th>Till</th><th></th></tr>'+a.slice().reverse().map(function(r,i){
+  return '<tr><td>'+esc(r.date)+'</td><td>'+esc(r.company)+(r.note?'<br><span class="muted">'+esc(r.note)+'</span>':'')+'</td><td>'+esc(r.sites.join(', '))+'</td><td>'+esc(r.users||'∞')+'</td><td>'+esc(r.until||'hamesha')+'</td><td><button class="ghost" data-k="'+(a.length-1-i)+'">Key</button></td></tr>'}).join('')+'</table>';
+  Array.prototype.forEach.call($('list').querySelectorAll('button[data-k]'),function(b){b.onclick=function(){show(load()[+b.dataset.k])}})}
+function show(r){$('out').hidden=false;$('key').value=r.key;$('wa').href='https://wa.me/?text='+encodeURIComponent('Namaste, aapke Pharma Sales CRM ki licence key (Admin → Licence me paste karein):\n\n'+r.key+'\n\n— Solvix Web');$('out').scrollIntoView({behavior:'smooth'})}
+$('make').onclick=function(){
+  var company=$('company').value.trim(), sites=$('sites').value.split(/[\s,]+/).map(function(s){return s.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/.*$/,'')}).filter(Boolean),
+      users=$('users').value?parseInt($('users').value,10):null, until=$('until').value||null, msg=$('msg');
+  msg.className='err';
+  if(!company){msg.textContent='Company ka naam likho.';return}
+  if(!sites.length||sites.some(function(s){return !/^(\*\.)?[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(s)})){msg.textContent='Website sahi likho, jaise crm.zenithpharma.com';return}
+  if(users!==null&&(!(users>0))){msg.textContent='Log ki ginti 1 ya zyada honi chahiye.';return}
+  var payload={c:company,d:sites,u:users,x:until,i:new Date().toISOString().slice(0,10),n:rnd()};
+  var body='SLX1.'+b64url(utf8(JSON.stringify(payload)));
+  var sig=nacl.sign.detached(utf8(body),b64d(SECRET));
+  if(!nacl.sign.detached.verify(utf8(body),sig,b64d(PUBLIC))){msg.textContent='Key check fail hui. Ye file kharab hai, Solvix backup wali file use karo.';return}
+  var key=body+'.'+b64url(sig), r={date:payload.i,company:company,sites:sites,users:users,until:until,note:$('note').value.trim(),key:key};
+  var a=load();a.push(r);store(a);render();show(r);msg.className='ok';msg.textContent='Key ban gayi: '+company;
+};
+$('copy').onclick=function(){$('key').select();try{navigator.clipboard.writeText($('key').value)}catch(e){document.execCommand('copy')}$('copy').textContent='Copied ✓';setTimeout(function(){$('copy').textContent='Copy'},1500)};
+$('csv').onclick=function(){var a=load(),q=function(s){return '"'+String(s==null?'':s).replace(/"/g,'""')+'"'};
+  var csv='Date,Company,Website,People,Till,Note,Key\n'+a.map(function(r){return [r.date,r.company,r.sites.join(' '),r.users||'',r.until||'',r.note,r.key].map(q).join(',')}).join('\n');
+  var l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));l.download='solvix-licence-keys.csv';l.click()};
+render();
+})();
+</script></body></html>

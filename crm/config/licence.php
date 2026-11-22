@@ -13,5 +13,5 @@ return [
     'warn_days' => 10,   // "renew soon" from this many days before the end
     'grace_days' => 7,   // after the end: still open, with a warning, for this many days
 
-    'version' => '1.8.0',
+    'version' => '1.8.1',
 ];

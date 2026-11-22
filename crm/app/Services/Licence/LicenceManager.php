@@ -119,6 +119,8 @@ class LicenceManager
     public function canAddUser(): bool
     {
         $max = $this->maxUsers();
+        $keyMax = app(ProductKey::class)->maxUsers();
+        $max = $max === null ? $keyMax : ($keyMax === null ? $max : min($max, $keyMax));
 
         return $max === null || User::active()->count() < $max;
     }
@@ -171,12 +173,12 @@ class LicenceManager
             return __('This licence key was not accepted.');
         }
         $d = $this->data();
-        $this->save([
+        $this->save(array_merge($d, [
             'key' => $key, 'status' => (string) ($l['status'] ?? 'active'), 'plan' => (string) ($l['plan'] ?? ''), 'period' => (string) ($l['period'] ?? ''),
             'valid_until' => (string) $l['valid_until'], 'max_users' => $l['max_users'] ?? null, 'company' => (string) ($l['company'] ?? ''),
             'auto_renew' => (bool) ($l['auto_renew'] ?? false), 'checked_at' => now()->toIso8601String(),
             'install_id' => $d['install_id'] ?? $this->installId(), 'trial_started_at' => $d['trial_started_at'] ?? now()->toIso8601String(),
-        ]);
+        ]));
 
         return null;
     }

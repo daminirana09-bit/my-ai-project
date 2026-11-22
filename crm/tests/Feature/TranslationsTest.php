@@ -35,7 +35,8 @@ class TranslationsTest extends TestCase
                 'WhatsApp', 'Auto-reply when the salesperson is away', 'On half day, leave or meeting, clients get a reply in their language and wait for a call.', 'Auto-reply outside office hours', 'After office time (for example after 6 PM), before it starts and on weekly off. Each person\'s own timing is used.', 'Auto-reply when the salesperson is not at work', 'During office hours: not punched in an hour after start time, or punched out and gone (lunch is not counted).', 'Alert on urgent messages', 'URGENT or complaint messages alert the backup person and managers.', 'Give new leads out automatically', 'Leads from the company WhatsApp number or the website form go to the rep with the fewest new leads today.', 'Task for leads not updated in 30 days', 'Every morning the owner gets a follow-up task.', 'Tell managers about late follow-ups', 'Every morning, managers see who has follow-ups more than 2 days late.']);
         $labels = array_merge($labels, array_values(\App\Services\Calls\Telephony::PROVIDERS), array_values(\App\Services\Calls\Sms::PROVIDERS),
             array_values(\App\Models\FollowupRule::CHANNELS), array_values(\App\Models\Hub\HubLicence::STATUSES), array_values(\App\Models\Hub\HubPayment::METHODS),
-            array_values(\App\Services\Licence\LicenceManager::STATES), array_values(\App\Services\Licence\LicenceManager::HUB_FILTERS));
+            array_values(\App\Services\Licence\LicenceManager::STATES), array_values(\App\Services\Licence\LicenceManager::HUB_FILTERS),
+            array_values(\App\Services\Licence\ProductKey::STATES));
         // Lead score reasons are saved untranslated and shown in each person's language.
         preg_match_all('/\$add\(\'([^\']+)\'/', file_get_contents(app_path('Services/LeadScorer.php')), $m);
         $this->assertNotEmpty($m[1]);
