@@ -1,0 +1,502 @@
+[
+  {
+    "word": "Chalo,",
+    "start": 0.0,
+    "end": 0.519
+  },
+  {
+    "word": "aaj",
+    "start": 0.519,
+    "end": 0.778
+  },
+  {
+    "word": "ek",
+    "start": 0.778,
+    "end": 0.951
+  },
+  {
+    "word": "startup",
+    "start": 0.951,
+    "end": 1.556
+  },
+  {
+    "word": "idea",
+    "start": 1.556,
+    "end": 1.901
+  },
+  {
+    "word": "batata",
+    "start": 1.901,
+    "end": 2.42
+  },
+  {
+    "word": "hoon.",
+    "start": 2.42,
+    "end": 2.852
+  },
+  {
+    "word": "Kabhi",
+    "start": 3.172,
+    "end": 3.575
+  },
+  {
+    "word": "clinic",
+    "start": 3.575,
+    "end": 4.059
+  },
+  {
+    "word": "ya",
+    "start": 4.059,
+    "end": 4.22
+  },
+  {
+    "word": "salon",
+    "start": 4.22,
+    "end": 4.623
+  },
+  {
+    "word": "mein",
+    "start": 4.623,
+    "end": 4.946
+  },
+  {
+    "word": "apni",
+    "start": 4.946,
+    "end": 5.268
+  },
+  {
+    "word": "baari",
+    "start": 5.268,
+    "end": 5.671
+  },
+  {
+    "word": "ke",
+    "start": 5.671,
+    "end": 5.833
+  },
+  {
+    "word": "liye",
+    "start": 5.833,
+    "end": 6.155
+  },
+  {
+    "word": "ghanton",
+    "start": 6.155,
+    "end": 6.72
+  },
+  {
+    "word": "wait",
+    "start": 6.72,
+    "end": 7.042
+  },
+  {
+    "word": "kiya",
+    "start": 7.042,
+    "end": 7.365
+  },
+  {
+    "word": "hai?",
+    "start": 7.365,
+    "end": 7.687
+  },
+  {
+    "word": "Socho,",
+    "start": 8.007,
+    "end": 8.444
+  },
+  {
+    "word": "ghar",
+    "start": 8.444,
+    "end": 8.735
+  },
+  {
+    "word": "baithe",
+    "start": 8.735,
+    "end": 9.172
+  },
+  {
+    "word": "hi",
+    "start": 9.172,
+    "end": 9.318
+  },
+  {
+    "word": "apna",
+    "start": 9.318,
+    "end": 9.609
+  },
+  {
+    "word": "token",
+    "start": 9.609,
+    "end": 9.974
+  },
+  {
+    "word": "book",
+    "start": 9.974,
+    "end": 10.265
+  },
+  {
+    "word": "karo.",
+    "start": 10.265,
+    "end": 10.629
+  },
+  {
+    "word": "Aur",
+    "start": 10.949,
+    "end": 11.17
+  },
+  {
+    "word": "phone",
+    "start": 11.17,
+    "end": 11.538
+  },
+  {
+    "word": "pe",
+    "start": 11.538,
+    "end": 11.686
+  },
+  {
+    "word": "live",
+    "start": 11.686,
+    "end": 11.98
+  },
+  {
+    "word": "dekho,",
+    "start": 11.98,
+    "end": 12.422
+  },
+  {
+    "word": "tumhara",
+    "start": 12.422,
+    "end": 12.938
+  },
+  {
+    "word": "number",
+    "start": 12.938,
+    "end": 13.379
+  },
+  {
+    "word": "kab",
+    "start": 13.379,
+    "end": 13.6
+  },
+  {
+    "word": "aayega.",
+    "start": 13.6,
+    "end": 14.116
+  },
+  {
+    "word": "Iske",
+    "start": 14.436,
+    "end": 14.79
+  },
+  {
+    "word": "liye",
+    "start": 14.79,
+    "end": 15.143
+  },
+  {
+    "word": "ek",
+    "start": 15.143,
+    "end": 15.32
+  },
+  {
+    "word": "simple",
+    "start": 15.32,
+    "end": 15.851
+  },
+  {
+    "word": "platform",
+    "start": 15.851,
+    "end": 16.558
+  },
+  {
+    "word": "jo",
+    "start": 16.558,
+    "end": 16.735
+  },
+  {
+    "word": "clinics,",
+    "start": 16.735,
+    "end": 17.442
+  },
+  {
+    "word": "salons",
+    "start": 17.442,
+    "end": 17.973
+  },
+  {
+    "word": "aur",
+    "start": 17.973,
+    "end": 18.238
+  },
+  {
+    "word": "service",
+    "start": 18.238,
+    "end": 18.857
+  },
+  {
+    "word": "centres",
+    "start": 18.857,
+    "end": 19.476
+  },
+  {
+    "word": "ko",
+    "start": 19.476,
+    "end": 19.653
+  },
+  {
+    "word": "customers",
+    "start": 19.653,
+    "end": 20.449
+  },
+  {
+    "word": "se",
+    "start": 20.449,
+    "end": 20.626
+  },
+  {
+    "word": "jode.",
+    "start": 20.626,
+    "end": 21.068
+  },
+  {
+    "word": "Business",
+    "start": 21.388,
+    "end": 21.972
+  },
+  {
+    "word": "har",
+    "start": 21.972,
+    "end": 22.191
+  },
+  {
+    "word": "mahine",
+    "start": 22.191,
+    "end": 22.63
+  },
+  {
+    "word": "chhoti",
+    "start": 22.63,
+    "end": 23.068
+  },
+  {
+    "word": "si",
+    "start": 23.068,
+    "end": 23.214
+  },
+  {
+    "word": "subscription",
+    "start": 23.214,
+    "end": 24.091
+  },
+  {
+    "word": "de,",
+    "start": 24.091,
+    "end": 24.31
+  },
+  {
+    "word": "aur",
+    "start": 24.31,
+    "end": 24.529
+  },
+  {
+    "word": "customer",
+    "start": 24.529,
+    "end": 25.113
+  },
+  {
+    "word": "ka",
+    "start": 25.113,
+    "end": 25.259
+  },
+  {
+    "word": "waiting",
+    "start": 25.259,
+    "end": 25.771
+  },
+  {
+    "word": "time",
+    "start": 25.771,
+    "end": 26.063
+  },
+  {
+    "word": "bache.",
+    "start": 26.063,
+    "end": 26.501
+  },
+  {
+    "word": "Problem",
+    "start": 26.821,
+    "end": 27.367
+  },
+  {
+    "word": "simple",
+    "start": 27.367,
+    "end": 27.836
+  },
+  {
+    "word": "hai",
+    "start": 27.836,
+    "end": 28.07
+  },
+  {
+    "word": "par",
+    "start": 28.07,
+    "end": 28.304
+  },
+  {
+    "word": "socho,",
+    "start": 28.304,
+    "end": 28.772
+  },
+  {
+    "word": "roz",
+    "start": 28.772,
+    "end": 29.006
+  },
+  {
+    "word": "kitne",
+    "start": 29.006,
+    "end": 29.396
+  },
+  {
+    "word": "logon",
+    "start": 29.396,
+    "end": 29.786
+  },
+  {
+    "word": "ka",
+    "start": 29.786,
+    "end": 29.942
+  },
+  {
+    "word": "time",
+    "start": 29.942,
+    "end": 30.254
+  },
+  {
+    "word": "bach",
+    "start": 30.254,
+    "end": 30.566
+  },
+  {
+    "word": "sakta",
+    "start": 30.566,
+    "end": 30.956
+  },
+  {
+    "word": "hai.",
+    "start": 30.956,
+    "end": 31.269
+  },
+  {
+    "word": "Ab",
+    "start": 31.589,
+    "end": 31.754
+  },
+  {
+    "word": "batao",
+    "start": 31.754,
+    "end": 32.169
+  },
+  {
+    "word": "kya",
+    "start": 32.169,
+    "end": 32.418
+  },
+  {
+    "word": "tum",
+    "start": 32.418,
+    "end": 32.667
+  },
+  {
+    "word": "is",
+    "start": 32.667,
+    "end": 32.833
+  },
+  {
+    "word": "idea",
+    "start": 32.833,
+    "end": 33.165
+  },
+  {
+    "word": "ko",
+    "start": 33.165,
+    "end": 33.331
+  },
+  {
+    "word": "business",
+    "start": 33.331,
+    "end": 33.995
+  },
+  {
+    "word": "banaoge?",
+    "start": 33.995,
+    "end": 34.659
+  },
+  {
+    "word": "Comment",
+    "start": 34.979,
+    "end": 35.6
+  },
+  {
+    "word": "karo",
+    "start": 35.6,
+    "end": 35.956
+  },
+  {
+    "word": "IDEA",
+    "start": 35.956,
+    "end": 36.311
+  },
+  {
+    "word": "aur",
+    "start": 36.311,
+    "end": 36.577
+  },
+  {
+    "word": "aisa",
+    "start": 36.577,
+    "end": 36.933
+  },
+  {
+    "word": "platform",
+    "start": 36.933,
+    "end": 37.643
+  },
+  {
+    "word": "banwana",
+    "start": 37.643,
+    "end": 38.265
+  },
+  {
+    "word": "ho,",
+    "start": 38.265,
+    "end": 38.531
+  },
+  {
+    "word": "toh",
+    "start": 38.531,
+    "end": 38.798
+  },
+  {
+    "word": "Solvix",
+    "start": 38.798,
+    "end": 39.331
+  },
+  {
+    "word": "Web",
+    "start": 39.331,
+    "end": 39.597
+  },
+  {
+    "word": "bana",
+    "start": 39.597,
+    "end": 39.952
+  },
+  {
+    "word": "dega.",
+    "start": 39.952,
+    "end": 40.396
+  }
+]
