@@ -30,6 +30,7 @@ class Lead extends Model
         'requirement', 'status', 'expected_value', 'owner_id', 'created_by', 'created_via',
         'last_contact_at', 'next_follow_up_on', 'lost_reason', 'notes', 'temperature', 'whatsapp_opt_out', 'language',
         'tags', 'campaign', 'referred_by', 'external_ref', 'lat', 'lng', 'won_at', 'lost_at',
+        'next_follow_up_time', 'reminded_at', 'missed_alert_at', 'score', 'score_reasons', 'scored_at',
     ];
 
     protected function casts(): array
@@ -45,6 +46,10 @@ class Lead extends Model
             'tags' => 'array',
             'won_at' => 'datetime',
             'lost_at' => 'datetime',
+            'reminded_at' => 'datetime',
+            'missed_alert_at' => 'datetime',
+            'scored_at' => 'datetime',
+            'score_reasons' => 'array',
         ];
     }
 
@@ -53,6 +58,11 @@ class Lead extends Model
         // Keep a keyed hash of the phone so the same client can be found again
         // without storing the number in readable form.
         static::saving(function (Lead $lead) {
+            // A new follow-up date or time gets a new reminder
+            if ($lead->isDirty('next_follow_up_on') || $lead->isDirty('next_follow_up_time')) {
+                $lead->reminded_at = null;
+                $lead->missed_alert_at = null;
+            }
             // When a deal is won or lost, for the deals report
             if ($lead->isDirty('status')) {
                 $lead->won_at = $lead->status === 'won' ? ($lead->won_at ?? now()) : null;

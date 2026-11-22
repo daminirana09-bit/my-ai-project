@@ -29,8 +29,24 @@ One installation per company. Each company sets its own name, logo, timings and 
   are offered in that language (14 Indian languages, editable under Ready replies).
 - **Team tracking:** punch and client-visit check-ins with location (no background tracking),
   far-from-client flags, each person's day as a timeline with a Google Maps route, team summary.
-- **Auto WhatsApp follow-ups:** rules for due follow-ups, unanswered quotations, quiet leads,
-  reorder reminders and uncontacted new leads; office hours only, once per repeat window, within limits.
+- **Auto follow-ups (WhatsApp, email, SMS):** rules for due follow-ups, unanswered quotations, quiet leads,
+  reorder reminders and uncontacted new leads; office hours only, once per repeat window, within limits;
+  SMS through the company's own MSG91 / Fast2SMS account with DLT templates.
+- **Calls:** click-to-call with recording through the company's Exotel account, or any other cloud
+  telephony (MyOperator, Knowlarity, Tata Smartflo…) sending calls to a receiving link; phone call
+  recordings can be attached; recordings kept privately on the server.
+- **Calling list (auto dialer):** each salesperson's clients in the right order, log the result, next
+  client (and next call) comes up by itself.
+- **Smart lead score:** 0–100 with reasons, learned from the company's own won/lost deals; sort by score,
+  "Call these now" and a lead-source chart on the dashboard.
+- **Reminders:** alert (sound, browser notification, email) 15 minutes before a timed follow-up; missed
+  follow-ups alert the salesperson and manager.
+- **HR role:** runs employees, attendance, leave, claims and payroll, and never sees clients or sales.
+- **Pharma portals:** Pharmahopers, TradeMantra, Top10, PharmaFranchiseMart and others by email tag,
+  push link or API link, next to IndiaMART, TradeIndia, JustDial, Meta and Google lead ads.
+- **Subscription:** licence key with monthly/yearly plans, free trial, renew reminders, Razorpay payment
+  and UPI Autopay; the Solvix Hub lists customers, payments and monthly recurring revenue.
+- **Web installer:** upload the zip, open the address, enter the database: done, no SSH needed.
 - **Reports:** deals report (pipeline, weighted, win rate, lost reasons, stale deals) and monthly sales
   report for every salesperson (target, new/repeat customers, growth, activity) with Excel and PDF.
 - **HR & payroll:** employee master (encrypted bank/ID/salary, documents), holiday calendar,

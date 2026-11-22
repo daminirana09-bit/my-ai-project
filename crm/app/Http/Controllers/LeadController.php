@@ -47,7 +47,7 @@ class LeadController extends Controller
         $temps = Lead::visibleTo($me)->open()->whereNotNull('temperature')->selectRaw('temperature, COUNT(*) as n')->groupBy('temperature')->pluck('n', 'temperature');
 
         return view('leads.index', [
-            'leads' => $this->filtered($request)->with('owner:id,name')->latest('updated_at')->paginate(25)->withQueryString(),
+            'leads' => $this->filtered($request)->with('owner:id,name')->when($request->query('sort') === 'score', fn ($q) => $q->orderByDesc('score'))->latest('updated_at')->paginate(25)->withQueryString(),
             'counts' => $counts,
             'temps' => $temps,
             'owners' => $me->canManage() ? User::active()->visibleTo($me)->orderBy('name')->get(['id', 'name']) : collect(),
@@ -79,6 +79,10 @@ class LeadController extends Controller
     public function show(Request $request, Lead $lead)
     {
         $this->authorizeLead($request, $lead);
+        if (! $lead->scored_at || $lead->scored_at->lt(now()->subHours(6))) {
+            app(\App\Services\LeadScorer::class)->one($lead);
+            $lead->refresh();
+        }
 
         return view('leads.show', [
             'lead' => $lead->load(['owner', 'activities.user', 'tasks.assignee', 'sales', 'quotes', 'conversations', 'clashes' => fn ($q) => $q->where('status', 'open')->with('otherUser')]),
@@ -127,18 +131,32 @@ class LeadController extends Controller
             'note' => ['nullable', 'string', 'max:2000'],
             'status' => ['nullable', Rule::in(array_keys(Lead::STATUSES))],
             'next_follow_up_on' => ['nullable', 'date'],
+            'next_follow_up_time' => ['nullable', 'date_format:H:i'],
+            'recording' => ['nullable', 'file', 'max:25600'],
         ]);
-        $this->log($lead, $request->user(), $data['type'], $data['outcome'] ?? null, $data['note'] ?? null);
+        $path = null;
+        if ($file = $request->file('recording')) {
+            $path = CallController::storeUpload($file);
+            if (! $path) {
+                return back()->withErrors(['recording' => __('The recording must be an audio file (mp3, m4a, aac, wav, ogg, amr).')]);
+            }
+        }
+        $this->log($lead, $request->user(), $path ? 'call' : $data['type'], $data['outcome'] ?? null, $data['note'] ?? null);
+        if ($path) {
+            LeadActivity::where('lead_id', $lead->id)->latest('id')->first()?->update(['recording_path' => $path, 'direction' => 'out']);
+        }
 
         $changes = ['last_contact_at' => now()];
         if (! empty($data['next_follow_up_on'])) {
             $changes['next_follow_up_on'] = $data['next_follow_up_on'];
+            $changes['next_follow_up_time'] = $data['next_follow_up_time'] ?? null;
         }
         if (! empty($data['status']) && $data['status'] !== $lead->status) {
             $this->log($lead, $request->user(), 'status', null, Lead::STATUSES[$lead->status].' → '.Lead::STATUSES[$data['status']]);
             $changes['status'] = $data['status'];
         }
         $lead->update($changes);
+        app(\App\Services\LeadScorer::class)->one($lead->fresh());
 
         return back()->with('ok', __('Saved.'));
     }

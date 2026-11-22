@@ -45,14 +45,18 @@ class FollowupRunner
     public function run(): array
     {
         $done = ['sent' => 0, 'failed' => 0, 'skipped' => 0];
-        if (! $this->client->configured() || ! self::officeOpen()) {
+        if (! self::officeOpen()) {
             return $done;
         }
         foreach (FollowupRule::where('active', true)->orderBy('id')->get() as $rule) {
+            $channel = $rule->channel ?: 'whatsapp';
+            if (($channel === 'whatsapp' && ! $this->client->configured()) || ($channel === 'sms' && ! app(\App\Services\Calls\Sms::class)->configured())
+                || ($channel === 'email' && ! \App\Services\MailSettings::apply())) {
+                continue; // that channel is not set up yet
+            }
             foreach ($this->due($rule)->orderBy('leads.id')->limit(self::PER_RUN)->get() as $lead) {
-                $budget = Campaign::remainingToday();
-                if ($budget === 0) {
-                    return $done; // WhatsApp's 24-hour limit: carry on later
+                if ($channel === 'whatsapp' && Campaign::remainingToday() === 0) {
+                    break; // WhatsApp's 24-hour limit: carry on later
                 }
                 $done[$this->send($rule, $lead)]++;
             }
@@ -67,7 +71,7 @@ class FollowupRunner
     {
         $after = (int) $rule->after;
         $open = ['new', 'contacted', 'interested', 'quote_sent', 'negotiation'];
-        $q = Lead::query()->whereNotNull('phone_hash')->where('whatsapp_opt_out', false)
+        $q = Lead::query()->when(($rule->channel ?: 'whatsapp') === 'email', fn ($x) => $x->whereNotNull('email_hash'), fn ($x) => $x->whereNotNull('phone_hash')->where('whatsapp_opt_out', false))
             ->whereDoesntHave('followupLogs', fn ($l) => $l->where('followup_rule_id', $rule->id)->where('sent_at', '>=', now()->subDays(max(1, (int) $rule->repeat_days))));
 
         return match ($rule->trigger) {
@@ -91,11 +95,40 @@ class FollowupRunner
     private function send(FollowupRule $rule, Lead $lead): string
     {
         $log = function (string $status, ?string $error = null, ?string $wamid = null) use ($rule, $lead): string {
-            FollowupLog::create(['followup_rule_id' => $rule->id, 'lead_id' => $lead->id, 'status' => $status,
+            FollowupLog::create(['followup_rule_id' => $rule->id, 'lead_id' => $lead->id, 'status' => $status, 'channel' => $rule->channel ?: 'whatsapp',
                 'error' => $error ? mb_substr($error, 0, 250) : null, 'wamid' => $wamid, 'sent_at' => now()]);
 
             return $status;
         };
+        $co = CompanySetting::current();
+        $vars = ['name' => $lead->contact_name ?: $lead->firm_name, 'firm' => $lead->firm_name, 'company' => (string) $co->company_name,
+            'rep' => $lead->owner?->name ?: (string) $co->company_name, 'city' => $lead->city ?: '-'];
+        if ($rule->channel === 'email') {
+            if (! filter_var($lead->email, FILTER_VALIDATE_EMAIL)) {
+                return $log('skipped', 'No email');
+            }
+            try {
+                $body = ReplyTemplate::render((string) $rule->text, $vars)."\n\n".$vars['rep'].', '.$vars['company'].($co->phone ? "\n".$co->phone : '').($co->link('website') ? "\n".$co->link('website') : '');
+                \Illuminate\Support\Facades\Mail::raw($body, fn ($m) => $m->to($lead->email)->subject(ReplyTemplate::render((string) ($rule->email_subject ?: $rule->name), $vars)));
+            } catch (\Throwable $e) {
+                return $log('failed', mb_substr($e->getMessage(), 0, 200));
+            }
+            LeadActivity::create(['lead_id' => $lead->id, 'user_id' => null, 'type' => 'note', 'note' => mb_substr(__('Automatic email: :r', ['r' => $rule->name]), 0, 300), 'occurred_at' => now()]);
+
+            return $log('sent');
+        }
+        if ($rule->channel === 'sms') {
+            $values = collect($rule->variables ?? [])->map(fn ($k) => match ($k) {
+                'contact_name' => $vars['name'], 'firm_name' => $vars['firm'], 'city' => $vars['city'], 'owner_name' => $vars['rep'], 'company' => $vars['company'],
+                'website' => $co->link('website') ?: '-', 'review_link' => $co->link('google_review') ?: '-', default => '-',
+            })->values()->all();
+            $problem = app(\App\Services\Calls\Sms::class)->send($lead->phone, (string) $rule->sms_template_id, $values);
+            if ($problem === null) {
+                LeadActivity::create(['lead_id' => $lead->id, 'user_id' => null, 'type' => 'note', 'note' => mb_substr(__('Automatic SMS: :r', ['r' => $rule->name]), 0, 300), 'occurred_at' => now()]);
+            }
+
+            return $log($problem === null ? 'sent' : 'failed', $problem);
+        }
         $to = Client::toWaId($lead->phone);
         $number = WhatsappNumber::where('active', true)->where('user_id', $lead->owner_id)->first() ?? WhatsappNumber::where('active', true)->whereNull('user_id')->first();
         if (! $to || ! $number) {
@@ -103,8 +136,6 @@ class FollowupRunner
         }
         $conv = WaConversation::firstOrCreate(['whatsapp_number_id' => $number->id, 'wa_id_hash' => Lead::hashPhone($to)],
             ['wa_id' => $to, 'lead_id' => $lead->id, 'language' => $lead->language, 'assigned_to' => $number->user_id ?? $lead->owner_id]);
-        $vars = ['name' => $lead->contact_name ?: $lead->firm_name, 'firm' => $lead->firm_name, 'company' => (string) CompanySetting::current()->company_name,
-            'rep' => $lead->owner?->name ?: (string) CompanySetting::current()->company_name, 'city' => $lead->city ?: '-'];
 
         if ($conv->canReplyFreely() && filled($rule->text)) {
             $body = $this->inClientLanguage(ReplyTemplate::render((string) $rule->text, $vars), $conv->language ?: $lead->language);

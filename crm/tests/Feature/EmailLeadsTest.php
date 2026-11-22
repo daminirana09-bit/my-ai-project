@@ -56,8 +56,10 @@ class EmailLeadsTest extends CrmTestCase
         $this->assertSame(['PharmaFranchiseMart', 'Sunita Verma', '9811122233', 'Patna', 'Bihar', 'Cardiac + Diabetic range'],
             [$d->source, $d->name, $d->phone, $d->city, $d->state, $d->product]);
         $this->assertSame('Looking for monopoly rights in Patna district', $d->message);
-        // Without the rule: the sender is a no-reply address and not a known portal, so it is not trusted
-        $this->assertNull($this->parse($raw)[0]);
+        // PharmaFranchiseMart is now known without a rule
+        $this->assertSame('PharmaFranchiseMart', $this->parse($raw)[0]->source);
+        // An unknown no-reply sender is still not trusted
+        $this->assertNull($this->parse(str_replace(['PharmaFranchiseMart <noreply@pharmafranchisemart.com>', '<p1@pfm>'], ['Some Portal <noreply@someportal.example>', '<p2@sp>'], $raw))[0]);
     }
 
     public function test_client_writing_directly(): void

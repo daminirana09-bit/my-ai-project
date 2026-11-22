@@ -1,8 +1,8 @@
 @extends('layouts.app')
 @section('title', __('HR dashboard'))
 @section('content')
-<div class="head"><div><h1>{{ __('HR dashboard') }}</h1><p>{{ auth()->user()->isAdmin() ? __('Everyone in the company.') : __('Your team.') }} {{ now()->translatedFormat('l, d M Y') }}</p></div>
-  @if(auth()->user()->isAdmin() || auth()->user()->allows('approve_leaves'))<a class="btn p" href="{{ route('hr.approvals') }}"><x-icon name="check"/>{{ __('Approvals') }} ({{ $pendingLeaves + $pendingClaims }})</a>@endif</div>
+<div class="head"><div><h1>{{ __('HR dashboard') }}</h1><p>{{ auth()->user()->canHr() ? __('Everyone in the company.') : __('Your team.') }} {{ now()->translatedFormat('l, d M Y') }}</p></div>
+  @if(auth()->user()->canHr() || auth()->user()->allows('approve_leaves'))<a class="btn p" href="{{ route('hr.approvals') }}"><x-icon name="check"/>{{ __('Approvals') }} ({{ $pendingLeaves + $pendingClaims }})</a>@endif</div>
 <section class="kpis">
   <div class="card kpi"><span class="l">{{ __('People') }}</span><span class="v">{{ $people->count() }}</span></div>
   <div class="card kpi"><span class="l">{{ __('At work today') }}</span><span class="v">{{ $present }}</span></div>
@@ -11,7 +11,7 @@
   <div class="card kpi"><span class="l">{{ __('Claims waiting') }}</span><span class="v">{{ $pendingClaims }}</span></div>
   <div class="card kpi"><span class="l">{{ __('Claims this month') }}</span><span class="v">₹{{ number_format($claimsMonth) }}</span></div>
 </section>
-@if($missing && auth()->user()->isAdmin())<p class="flash warn">{{ __(':n people have no employee code or joining date yet.', ['n' => $missing]) }} <a href="{{ route('hr.employees') }}">{{ __('Fill in') }}</a></p>@endif
+@if($missing && auth()->user()->canHr())<p class="flash warn">{{ __(':n people have no employee code or joining date yet.', ['n' => $missing]) }} <a href="{{ route('hr.employees') }}">{{ __('Fill in') }}</a></p>@endif
 <div class="grid g2 stretch">
   <section class="card flush"><div class="ch"><h2>{{ __('On leave today') }}</h2></div><div class="list">
     @forelse($onLeave as $l)<div class="item"><span class="bar warn"></span><div><b>{{ $l->user->name }}</b><small>{{ $l->type->name }} · {{ $l->from_date->format('d M') }} – {{ $l->to_date->format('d M') }}</small></div><span></span></div>

@@ -9,7 +9,7 @@ class FollowupLog extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['followup_rule_id', 'lead_id', 'status', 'wamid', 'error', 'sent_at'];
+    protected $fillable = ['followup_rule_id', 'lead_id', 'status', 'wamid', 'error', 'sent_at', 'channel'];
 
     protected function casts(): array
     {

@@ -129,6 +129,10 @@ A VPS is still the safer choice, and the Pro edition needs one.
 
 ## Licence and updates
 
-- A licence check sends only the licence key and a hash of the domain to the vendor's
-  licence server. **Never any client data.**
+- A licence check (once a day) sends only the licence key, the CRM's own address, a random
+  install ID, the version and the number of people with a login to the Solvix licence server.
+  **Never any client data.** The answer is signed with the key, so it cannot be changed on the way.
+- Call recordings stay on the client's own server; telephony and SMS go through the client's own
+  accounts (Exotel, MSG91, Fast2SMS…), so the client pays them directly and Solvix sees nothing.
+- The lead score is worked out on the client's server from its own deals; nothing is sent to an AI service.
 - Updates are downloaded by the installation itself. Nothing is uploaded.

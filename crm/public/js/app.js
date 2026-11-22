@@ -53,3 +53,33 @@ document.addEventListener('submit', function (e) {
     go();
   }, go, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
 });
+// Alerts: checks every minute; a reminder or urgent message plays a short sound and can show a phone/desktop notification.
+(function () {
+  var bell = document.getElementById('bell');
+  if (!bell || !window.fetch) return;
+  var last = parseInt(bell.dataset.count || '0', 10), ctx = null;
+  var unlock = function () { try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); } catch (x) {}
+    if (window.Notification && Notification.permission === 'default') { try { Notification.requestPermission(); } catch (x) {} } };
+  document.addEventListener('click', unlock, { once: true });
+  var beep = function () {
+    if (!ctx) return;
+    [0, 0.25].forEach(function (t) { var o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + t); g.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + 0.2);
+      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.22); });
+  };
+  var check = function () {
+    if (document.hidden) return;
+    fetch(bell.dataset.poll, { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d) return;
+      var c = bell.querySelector('.count');
+      if (d.count > 0) { if (!c) { c = document.createElement('span'); c.className = 'count'; bell.appendChild(c); } c.textContent = d.count; } else if (c) { c.remove(); }
+      if (d.count > last && d.loud) {
+        beep();
+        if (window.Notification && Notification.permission === 'granted' && d.title) { try { var n = new Notification(d.title); n.onclick = function () { window.focus(); location.href = d.url; }; } catch (x) {} }
+      }
+      last = d.count;
+    }).catch(function () {});
+  };
+  setInterval(check, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+})();

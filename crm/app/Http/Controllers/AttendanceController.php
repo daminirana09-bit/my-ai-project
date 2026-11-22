@@ -60,7 +60,7 @@ class AttendanceController extends Controller
 
     public function person(Request $request, User $user)
     {
-        abort_unless($request->user()->canSeeUser($user->id), 404);
+        abort_unless($request->user()->canSeePersonHr($user->id), 404);
 
         return $this->personMonth($request, $user);
     }
@@ -84,7 +84,7 @@ class AttendanceController extends Controller
     public function today(Request $request)
     {
         $me = $request->user();
-        $people = User::active()->visibleTo($me)->orderBy('name')->get();
+        $people = User::active()->hrVisibleTo($me)->orderBy('name')->get();
         foreach ($people as $p) {
             $this->service->recalculate($p, today()); // keeps "working now" and "single swipe" up to date
         }
@@ -99,7 +99,7 @@ class AttendanceController extends Controller
         $me = $request->user();
         $start = $this->month($request);
         $end = $start->endOfMonth();
-        $people = User::active()->visibleTo($me)->orderBy('name')->get();
+        $people = User::active()->hrVisibleTo($me)->orderBy('name')->get();
         $days = AttendanceDay::whereIn('user_id', $people->pluck('id'))->whereBetween('date', [$start->toDateString(), $end->toDateString()])->get()
             ->groupBy('user_id')->map(fn ($g) => $g->keyBy(fn ($d) => $d->date->toDateString()));
 
@@ -109,7 +109,7 @@ class AttendanceController extends Controller
     public function override(Request $request, User $user)
     {
         $me = $request->user();
-        abort_unless($me->canManage() && $me->canSeeUser($user->id), 404);
+        abort_unless($me->seesPeople() && $me->canSeePersonHr($user->id), 404);
         $data = $request->validate([
             'date' => ['required', 'date'],
             'status' => ['required', Rule::in(['full_day', 'half_day', 'absent', 'leave', 'weekly_off', 'holiday', 'auto'])],

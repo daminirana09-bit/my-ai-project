@@ -84,7 +84,8 @@ class ChatBot
     /** Will the bot answer this chat now? */
     public static function willAnswer(WaConversation $c, bool $away): bool
     {
-        return (bool) self::config('enabled') && $c->botMayReply() && (self::config('mode') === 'always' || $away);
+        return (bool) self::config('enabled') && $c->botMayReply() && (self::config('mode') === 'always' || $away)
+            && ! app(\App\Services\Licence\LicenceManager::class)->locked();
     }
 
     /** Answer after WhatsApp has got its "200 OK", so Meta never waits for us. */

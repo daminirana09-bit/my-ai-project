@@ -62,6 +62,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/leads/{lead}/edit', [LeadController::class, 'edit'])->name('leads.edit');
     Route::put('/leads/{lead}', [LeadController::class, 'update'])->name('leads.update');
     Route::post('/leads/{lead}/activity', [LeadController::class, 'activity'])->name('leads.activity');
+    Route::post('/leads/{lead}/call', [\App\Http\Controllers\CallController::class, 'call'])->middleware('throttle:20,1')->name('leads.call');
+    Route::get('/calls/{activity}/recording', [\App\Http\Controllers\CallController::class, 'recording'])->name('calls.recording');
+    Route::get('/dialer', [\App\Http\Controllers\DialerController::class, 'index'])->name('dialer');
+    Route::post('/dialer/{lead}/log', [\App\Http\Controllers\DialerController::class, 'log'])->name('dialer.log');
+    Route::post('/dialer/{lead}/skip', [\App\Http\Controllers\DialerController::class, 'skip'])->name('dialer.skip');
+    Route::post('/dialer/restart', [\App\Http\Controllers\DialerController::class, 'restart'])->name('dialer.restart');
     Route::post('/leads/{lead}/checkin', [\App\Http\Controllers\TrackingController::class, 'checkin'])->middleware('throttle:30,1')->name('leads.checkin');
     Route::post('/leads/{lead}/place/reset', [\App\Http\Controllers\TrackingController::class, 'resetPlace'])->name('leads.place.reset');
     Route::get('/reports/deals', [\App\Http\Controllers\ReportController::class, 'deals'])->name('reports.deals');
@@ -140,6 +146,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/hr/payslips/{payslip}', [\App\Http\Controllers\Hr\PayrollController::class, 'payslip'])->name('hr.payslip');
 
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications');
+    Route::get('/notifications/poll', [NotificationController::class, 'poll'])->middleware('throttle:10,1')->name('notifications.poll');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
     Route::post('/profile/language', [ProfileController::class, 'language'])->name('profile.language');
@@ -150,6 +157,40 @@ Route::middleware('auth')->group(function () {
     Route::post('/profile/2fa/disable', [ProfileController::class, 'disableTwoFactor'])->name('profile.2fa.disable');
 
     // Admin and managers.
+    // Attendance of other people and the HR dashboard: admins, HR and managers (their team)
+    Route::middleware('role:people')->group(function () {
+        Route::get('/attendance/today', [AttendanceController::class, 'today'])->name('attendance.today');
+        Route::get('/hr', [\App\Http\Controllers\Hr\HrController::class, 'dashboard'])->name('hr.dashboard');
+        Route::get('/attendance/register', [AttendanceController::class, 'register'])->name('attendance.register');
+        Route::get('/attendance/people/{user}', [AttendanceController::class, 'person'])->name('attendance.person');
+        Route::post('/attendance/people/{user}/day', [AttendanceController::class, 'override'])->name('attendance.override');
+    });
+
+    // HR (admins and HR): employee master, holidays & rules, payroll
+    Route::middleware('role:hr')->group(function () {
+        Route::get('/hr/employees', [\App\Http\Controllers\Hr\EmployeeController::class, 'index'])->name('hr.employees');
+        Route::get('/hr/employees/{user}', [\App\Http\Controllers\Hr\EmployeeController::class, 'edit'])->name('hr.employees.edit');
+        Route::put('/hr/employees/{user}', [\App\Http\Controllers\Hr\EmployeeController::class, 'update'])->name('hr.employees.update');
+        Route::post('/hr/employees/{user}/documents', [\App\Http\Controllers\Hr\EmployeeController::class, 'storeDocument'])->name('hr.documents.store');
+        Route::get('/hr/documents/{document}', [\App\Http\Controllers\Hr\EmployeeController::class, 'document'])->name('hr.documents.show');
+        Route::delete('/hr/documents/{document}', [\App\Http\Controllers\Hr\EmployeeController::class, 'destroyDocument'])->name('hr.documents.destroy');
+        Route::get('/hr/settings', [\App\Http\Controllers\Hr\HrSettingsController::class, 'index'])->name('hr.settings');
+        Route::post('/hr/settings', [\App\Http\Controllers\Hr\HrSettingsController::class, 'update'])->name('hr.settings.update');
+        Route::post('/hr/holidays', [\App\Http\Controllers\Hr\HrSettingsController::class, 'storeHoliday'])->name('hr.holidays.store');
+        Route::post('/hr/holidays/national', [\App\Http\Controllers\Hr\HrSettingsController::class, 'seedYear'])->name('hr.holidays.seed');
+        Route::delete('/hr/holidays/{holiday}', [\App\Http\Controllers\Hr\HrSettingsController::class, 'destroyHoliday'])->name('hr.holidays.destroy');
+        Route::post('/hr/leave-types', [\App\Http\Controllers\Hr\HrSettingsController::class, 'saveLeaveType'])->name('hr.leave-types.store');
+        Route::put('/hr/leave-types/{type}', [\App\Http\Controllers\Hr\HrSettingsController::class, 'saveLeaveType'])->name('hr.leave-types.update');
+        Route::get('/hr/payroll', [\App\Http\Controllers\Hr\PayrollController::class, 'index'])->name('hr.payroll');
+        Route::post('/hr/payroll', [\App\Http\Controllers\Hr\PayrollController::class, 'store'])->name('hr.payroll.store');
+        Route::get('/hr/payroll/{run}', [\App\Http\Controllers\Hr\PayrollController::class, 'show'])->name('hr.payroll.show');
+        Route::post('/hr/payroll/{run}/recalculate', [\App\Http\Controllers\Hr\PayrollController::class, 'recalculate'])->name('hr.payroll.recalculate');
+        Route::post('/hr/payroll/{run}/finalize', [\App\Http\Controllers\Hr\PayrollController::class, 'finalize'])->name('hr.payroll.finalize');
+        Route::delete('/hr/payroll/{run}', [\App\Http\Controllers\Hr\PayrollController::class, 'destroy'])->name('hr.payroll.destroy');
+        Route::post('/hr/payroll/{run}/payslips/{payslip}', [\App\Http\Controllers\Hr\PayrollController::class, 'adjust'])->name('hr.payroll.adjust');
+        Route::get('/hr/payroll/{run}/export', [\App\Http\Controllers\Hr\PayrollController::class, 'export'])->name('hr.payroll.export');
+    });
+
     Route::middleware('role:manage')->group(function () {
         Route::get('/clashes', [ClashController::class, 'index'])->name('clashes.index');
         Route::get('/campaigns', [CampaignController::class, 'index'])->name('campaigns.index');
@@ -167,11 +208,6 @@ Route::middleware('auth')->group(function () {
         Route::post('/clashes/{clash}/resolve', [ClashController::class, 'resolve'])->name('clashes.resolve');
         Route::post('/targets', [TargetController::class, 'saveTargets'])->name('targets.save');
         Route::patch('/sales/{sale}', [TargetController::class, 'updateSale'])->name('sales.update');
-        Route::get('/attendance/today', [AttendanceController::class, 'today'])->name('attendance.today');
-        Route::get('/hr', [\App\Http\Controllers\Hr\HrController::class, 'dashboard'])->name('hr.dashboard');
-        Route::get('/attendance/register', [AttendanceController::class, 'register'])->name('attendance.register');
-        Route::get('/attendance/people/{user}', [AttendanceController::class, 'person'])->name('attendance.person');
-        Route::post('/attendance/people/{user}/day', [AttendanceController::class, 'override'])->name('attendance.override');
     });
 
     // Admin only.
@@ -202,29 +238,26 @@ Route::middleware('auth')->group(function () {
         Route::get('/automations', [AutomationController::class, 'edit'])->name('automations');
         Route::post('/automations', [AutomationController::class, 'update'])->name('automations.update');
         Route::get('/chatbot', [BotController::class, 'index'])->name('chatbot');
+        // Solvix Hub (Solvix's own install only; 404 elsewhere)
+        Route::get('/hub', [\App\Http\Controllers\Hub\HubController::class, 'index'])->name('hub');
+        Route::post('/hub/customers', [\App\Http\Controllers\Hub\HubController::class, 'storeCustomer'])->name('hub.customers.store');
+        Route::get('/hub/licences/{licence}', [\App\Http\Controllers\Hub\HubController::class, 'licence'])->name('hub.licence');
+        Route::put('/hub/licences/{licence}', [\App\Http\Controllers\Hub\HubController::class, 'updateLicence'])->name('hub.licence.update');
+        Route::post('/hub/licences/{licence}/payments', [\App\Http\Controllers\Hub\HubController::class, 'recordPayment'])->name('hub.licence.payment');
+        Route::post('/hub/licences/{licence}/link', [\App\Http\Controllers\Hub\HubController::class, 'paymentLink'])->middleware('throttle:10,1')->name('hub.licence.link');
+        Route::post('/hub/licences/{licence}/reset-site', [\App\Http\Controllers\Hub\HubController::class, 'resetSite'])->name('hub.licence.reset');
+        Route::get('/hub/plans', [\App\Http\Controllers\Hub\HubController::class, 'plans'])->name('hub.plans');
+        Route::post('/hub/plans', [\App\Http\Controllers\Hub\HubController::class, 'savePlan'])->name('hub.plans.store');
+        Route::put('/hub/plans/{plan}', [\App\Http\Controllers\Hub\HubController::class, 'savePlan'])->name('hub.plans.update');
+        Route::post('/hub/settings', [\App\Http\Controllers\Hub\HubController::class, 'saveSettings'])->name('hub.settings');
+        Route::get('/calling', [\App\Http\Controllers\CallController::class, 'settings'])->name('calling');
+        Route::post('/calling', [\App\Http\Controllers\CallController::class, 'saveSettings'])->name('calling.update');
+        Route::post('/calling/sms-test', [\App\Http\Controllers\CallController::class, 'testSms'])->middleware('throttle:5,1')->name('calling.sms-test');
+        Route::get('/subscription', [\App\Http\Controllers\SubscriptionController::class, 'show'])->name('subscription');
+        Route::post('/subscription/activate', [\App\Http\Controllers\SubscriptionController::class, 'activate'])->middleware('throttle:10,1')->name('subscription.activate');
+        Route::post('/subscription/check', [\App\Http\Controllers\SubscriptionController::class, 'check'])->middleware('throttle:10,1')->name('subscription.check');
+        Route::post('/subscription/pay', [\App\Http\Controllers\SubscriptionController::class, 'pay'])->middleware('throttle:10,1')->name('subscription.pay');
 
-        // HR (admins): employee master, holidays & rules, payroll
-        Route::get('/hr/employees', [\App\Http\Controllers\Hr\EmployeeController::class, 'index'])->name('hr.employees');
-        Route::get('/hr/employees/{user}', [\App\Http\Controllers\Hr\EmployeeController::class, 'edit'])->name('hr.employees.edit');
-        Route::put('/hr/employees/{user}', [\App\Http\Controllers\Hr\EmployeeController::class, 'update'])->name('hr.employees.update');
-        Route::post('/hr/employees/{user}/documents', [\App\Http\Controllers\Hr\EmployeeController::class, 'storeDocument'])->name('hr.documents.store');
-        Route::get('/hr/documents/{document}', [\App\Http\Controllers\Hr\EmployeeController::class, 'document'])->name('hr.documents.show');
-        Route::delete('/hr/documents/{document}', [\App\Http\Controllers\Hr\EmployeeController::class, 'destroyDocument'])->name('hr.documents.destroy');
-        Route::get('/hr/settings', [\App\Http\Controllers\Hr\HrSettingsController::class, 'index'])->name('hr.settings');
-        Route::post('/hr/settings', [\App\Http\Controllers\Hr\HrSettingsController::class, 'update'])->name('hr.settings.update');
-        Route::post('/hr/holidays', [\App\Http\Controllers\Hr\HrSettingsController::class, 'storeHoliday'])->name('hr.holidays.store');
-        Route::post('/hr/holidays/national', [\App\Http\Controllers\Hr\HrSettingsController::class, 'seedYear'])->name('hr.holidays.seed');
-        Route::delete('/hr/holidays/{holiday}', [\App\Http\Controllers\Hr\HrSettingsController::class, 'destroyHoliday'])->name('hr.holidays.destroy');
-        Route::post('/hr/leave-types', [\App\Http\Controllers\Hr\HrSettingsController::class, 'saveLeaveType'])->name('hr.leave-types.store');
-        Route::put('/hr/leave-types/{type}', [\App\Http\Controllers\Hr\HrSettingsController::class, 'saveLeaveType'])->name('hr.leave-types.update');
-        Route::get('/hr/payroll', [\App\Http\Controllers\Hr\PayrollController::class, 'index'])->name('hr.payroll');
-        Route::post('/hr/payroll', [\App\Http\Controllers\Hr\PayrollController::class, 'store'])->name('hr.payroll.store');
-        Route::get('/hr/payroll/{run}', [\App\Http\Controllers\Hr\PayrollController::class, 'show'])->name('hr.payroll.show');
-        Route::post('/hr/payroll/{run}/recalculate', [\App\Http\Controllers\Hr\PayrollController::class, 'recalculate'])->name('hr.payroll.recalculate');
-        Route::post('/hr/payroll/{run}/finalize', [\App\Http\Controllers\Hr\PayrollController::class, 'finalize'])->name('hr.payroll.finalize');
-        Route::delete('/hr/payroll/{run}', [\App\Http\Controllers\Hr\PayrollController::class, 'destroy'])->name('hr.payroll.destroy');
-        Route::post('/hr/payroll/{run}/payslips/{payslip}', [\App\Http\Controllers\Hr\PayrollController::class, 'adjust'])->name('hr.payroll.adjust');
-        Route::get('/hr/payroll/{run}/export', [\App\Http\Controllers\Hr\PayrollController::class, 'export'])->name('hr.payroll.export');
         Route::post('/chatbot', [BotController::class, 'update'])->name('chatbot.update');
         Route::post('/chatbot/answers', [BotController::class, 'store'])->name('chatbot.answers.store');
         Route::put('/chatbot/answers/{answer}', [BotController::class, 'updateAnswer'])->name('chatbot.answers.update');

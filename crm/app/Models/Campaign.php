@@ -38,7 +38,7 @@ class Campaign extends Model
         $limit = self::dailyLimit();
 
         $used = CampaignRecipient::whereIn('status', ['sent', 'delivered', 'read'])->whereNotNull('sent_at')->where('sent_at', '>=', now()->subDay())->count()
-            + FollowupLog::where('status', 'sent')->where('sent_at', '>=', now()->subDay())->count(); // automatic follow-ups count too
+            + FollowupLog::where('status', 'sent')->where('channel', 'whatsapp')->where('sent_at', '>=', now()->subDay())->count(); // automatic follow-ups count too
 
         return $limit === 0 ? null : max(0, $limit - $used);
     }

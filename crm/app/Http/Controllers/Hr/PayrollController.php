@@ -126,7 +126,7 @@ class PayrollController extends Controller
     public function payslip(Request $request, Payslip $payslip)
     {
         $me = $request->user();
-        abort_unless($me->isAdmin() || ($payslip->user_id === $me->id && $payslip->run->isFinal()), 404);
+        abort_unless($me->canHr() || ($payslip->user_id === $me->id && $payslip->run->isFinal()), 404);
         $c = CompanySetting::current();
         $logo = null;
         if ($c->logo_path && Storage::disk('local')->exists($c->logo_path)) {

@@ -4,7 +4,12 @@
 @php $me = auth()->user(); @endphp
 <div class="head">
   <div><h1>{{ $lead->firm_name }}</h1><p>{{ implode(' · ', array_filter([$lead->contact_name, implode(', ', array_filter([$lead->city, $lead->state]))])) }}@if($lead->contact_name || $lead->city || $lead->state) · @endif<span class="pill {{ $lead->status }}">{{ __(\App\Models\Lead::STATUSES[$lead->status]) }}</span>@if($lead->temperature) <span class="pill {{ $lead->temperature }}">{{ __(\App\Models\Lead::TEMPERATURES[$lead->temperature]) }}</span>@endif</p></div>
-  <div class="row"><a class="btn" href="{{ route('quotes.create', ['lead' => $lead->id]) }}"><x-icon name="plus"/>{{ __('New quote') }}</a><a class="btn" href="{{ route('leads.edit', $lead) }}"><x-icon name="edit"/>{{ __('Edit') }}</a></div>
+  <div class="row">
+    @if($lead->phone)
+      @if(app(\App\Services\Calls\Telephony::class)->canClickToCall())<form method="post" action="{{ route('leads.call', $lead) }}">@csrf<button class="btn good"><x-icon name="phone"/>{{ __('Call (recorded)') }}</button></form>@endif
+      <a class="btn" href="tel:+91{{ \App\Services\Calls\Telephony::digits($lead->phone) }}"><x-icon name="phone"/>{{ __('Call') }}</a>
+    @endif
+    <a class="btn" href="{{ route('quotes.create', ['lead' => $lead->id]) }}"><x-icon name="plus"/>{{ __('New quote') }}</a><a class="btn" href="{{ route('leads.edit', $lead) }}"><x-icon name="edit"/>{{ __('Edit') }}</a></div>
 </div>
 
 @if($lead->clashes->isNotEmpty() && $me->canManage())
@@ -18,7 +23,7 @@
       <div class="field"><label for="ci_note">{{ __('At the client now? Check in your visit') }}</label><input id="ci_note" name="note" maxlength="1000" placeholder="{{ __('e.g. Met the doctor, discussed new range') }}"></div>
       <button class="btn good"><x-icon name="pin"/>{{ __('Check in here') }}</button>
     </form>
-    <form method="post" action="{{ route('leads.activity', $lead) }}" class="card form">
+    <form method="post" action="{{ route('leads.activity', $lead) }}" class="card form" enctype="multipart/form-data">
       @csrf
       <h2>{{ __('Log a call or update') }}</h2>
       <div class="f3">
@@ -28,8 +33,9 @@
       </div>
       <div class="f2">
         <div class="field"><label for="note">{{ __('What happened?') }}</label><input id="note" name="note"></div>
-        <div class="field"><label for="a_next">{{ __('Next follow-up') }}</label><input type="date" id="a_next" name="next_follow_up_on"></div>
+        <div class="field"><label for="a_next">{{ __('Next follow-up') }}</label><div class="row"><input type="date" id="a_next" name="next_follow_up_on"><label class="sr" for="a_time">{{ __('Time') }}</label><input type="time" id="a_time" name="next_follow_up_time" class="sm"></div></div>
       </div>
+      <div class="field"><label for="a_rec">{{ __('Call recording from your phone (optional)') }}</label><input type="file" id="a_rec" name="recording" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.amr,.3gp"></div>
       <div><button class="btn p">{{ __('Save') }}</button></div>
     </form>
 
@@ -88,7 +94,10 @@
       <div class="timeline">
         @forelse($lead->activities as $a)
           <div class="tl {{ $a->type }}"><b>{{ __(\App\Models\LeadActivity::TYPES[$a->type] ?? $a->type) }}</b>@if($a->outcome) · {{ __(\App\Models\LeadActivity::CALL_OUTCOMES[$a->outcome] ?? $a->outcome) }}@endif
-            <div>{{ $a->note }}</div><span class="small muted">{{ $a->user?->name }} · {{ $a->occurred_at->format('d M Y, h:i A') }}@if($a->lat !== null) · <a href="{{ \App\Support\Geo::mapLink((float) $a->lat, (float) $a->lng) }}" target="_blank" rel="noopener noreferrer">{{ __('Map') }}</a>@endif
+            @if($a->type === 'call' && ($a->duration_seconds || $a->call_status))<span class="small muted"> · {{ $a->direction === 'in' ? __('Incoming') : __('Outgoing') }}@if($a->duration_seconds) · {{ $a->durationLabel() }}@endif</span>@endif
+            <div>{{ $a->note }}</div>
+            @if($a->type === 'call' && $a->hasRecording())<audio class="rec" controls preload="none" src="{{ route('calls.recording', $a) }}"></audio>@endif
+            <span class="small muted">{{ $a->user?->name }} · {{ $a->occurred_at->format('d M Y, h:i A') }}@if($a->lat !== null) · <a href="{{ \App\Support\Geo::mapLink((float) $a->lat, (float) $a->lng) }}" target="_blank" rel="noopener noreferrer">{{ __('Map') }}</a>@endif
               @if($a->distance_m !== null)<span class="pill {{ $a->distance_m > \App\Http\Controllers\TrackingController::FAR_METRES ? 'bad' : 'good' }}">{{ __(':d from client', ['d' => \App\Http\Controllers\TrackingController::distanceLabel($a->distance_m)]) }}</span>@endif</span></div>
         @empty
           <p class="muted">{{ __('No activity yet.') }}</p>
@@ -98,6 +107,12 @@
   </div>
 
   <div class="grid">
+    @if($lead->score !== null)
+    <div class="card score-card"><div class="ch"><h2>{{ __('Lead score') }}</h2><span class="pill score {{ $lead->score >= 70 ? 'hot' : ($lead->score >= 40 ? 'warm' : 'cold') }}">{{ $lead->score }}/100</span></div>
+      <meter min="0" max="100" low="40" high="70" optimum="100" value="{{ $lead->score }}"></meter>
+      @if($lead->score_reasons)<ul class="reasons">@foreach($lead->score_reasons as $r)<li><span>{{ __($r[0], $r[2] ?? []) }}</span><b class="{{ $r[1] < 0 ? 'bad-t' : 'good-t' }}">{{ $r[1] > 0 ? '+' : '' }}{{ $r[1] }}</b></li>@endforeach</ul>@endif
+      <p class="small muted">{{ __('Learns from your own won and lost deals; updated after every call and update.') }}</p></div>
+    @endif
     <div class="card"><h2>{{ __('Details') }}</h2>
       <table><tbody>
         <tr><td class="muted">{{ __('Phone / WhatsApp') }}</td><td class="mono">{{ $lead->phone ?: '—' }}</td></tr>

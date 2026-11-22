@@ -14,4 +14,23 @@ class NotificationController extends Controller
 
         return view('notifications', ['list' => $list]);
     }
+
+    /** For the bell and the alert sound: unread count and the newest alert (checked every minute by the page). */
+    public function poll(Request $request)
+    {
+        $u = $request->user();
+        $n = $u->unreadNotifications()->latest()->first();
+        $d = $n?->data ?? [];
+        $title = match ($d['kind'] ?? '') {
+            'followup_soon' => __('Follow-up at :t: :firm', ['t' => $d['time'] ?? '', 'firm' => $d['firm'] ?? '']),
+            'followup_missed' => __('Missed follow-up: :firm', ['firm' => $d['firm'] ?? '']),
+            'wa_urgent' => __('Urgent WhatsApp: :name', ['name' => $d['name'] ?? '']),
+            'bot_handoff' => __('Client wants to talk to you: :name', ['name' => $d['name'] ?? '']),
+            default => $n ? __('New alert') : null,
+        };
+
+        return response()->json(['count' => $u->unreadNotifications()->count(), 'id' => $n?->id, 'title' => $title,
+            'loud' => in_array($d['kind'] ?? '', ['followup_soon', 'followup_missed', 'wa_urgent', 'bot_handoff', 'new_lead'], true),
+            'url' => isset($d['lead_id']) ? route('leads.show', $d['lead_id']) : route('notifications')]);
+    }
 }

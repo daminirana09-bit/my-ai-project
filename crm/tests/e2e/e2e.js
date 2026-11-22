@@ -278,6 +278,34 @@ await Promise.all([p.waitForNavigation(),p.click('form button.p')]);expect(await
  await Promise.all([g.waitForNavigation(),g.click('#new-rule button.p')]);expect((await g.content()).includes('E2E quotation reminder'),'follow-up rule added');
  {const m=await gc.newPage();await m.setViewportSize({width:390,height:844});for(const u of ['/team','/reports/deals','/reports/monthly','/followups']){await m.goto(B+u);const o=await overflow(m);expect(o<=0,'mobile overflow '+u+' '+o)}await m.close();}
  await gc.close();step();}
+// 12. HR role, calling & SMS, calling list, email follow-up, lead score, alerts
+{await login(p,'owner@e2e.in');
+ await addUser('Hema HR','hema@e2e.in','hr','hing');
+ let rr=await p.goto(B+'/calling');expect(rr.status()===200,'calling settings open');
+ await p.selectOption('#provider','other');await p.selectOption('#sms_provider','none');await Promise.all([p.waitForNavigation(),p.click('form[action$="/calling"] button.p')]);
+ expect(await has(p,'flash ok')&&await has(p,'/webhook/calls/other/'),'calling settings saved with receiving link');
+ rr=await p.goto(B+'/subscription');expect(rr.status()===200,'subscription page opens');
+ await p.goto(B+'/leads/new');await p.fill('#firm_name','Dialer Firm');await p.fill('#phone','+91 98111 00077');await p.fill('#city','Ujjain');await p.selectOption('#owner_id',{label:'Sohan Rep'});
+ await Promise.all([p.waitForNavigation(),p.click('form button.p')]);expect(/\/leads\/\d+$/.test(p.url()),'lead for the calling list');
+ await p.goto(B+'/followups');await p.fill('#n_name','E2E email nudge');await p.selectOption('#n_channel','email');await p.fill('#n_subj','Your quotation from {company}');await p.fill('#n_text','Namaste {name}, any questions?');
+ await Promise.all([p.waitForNavigation(),p.click('#new-rule button.p')]);expect(await has(p,'E2E email nudge'),'email follow-up rule added');
+ await p.goto(B+'/');expect(await has(p,'Where leads come from')&&await has(p,'Call these now'),'dashboard source chart and call list');
+ await logout(p);
+ await login(p,'hema@e2e.in');expect(p.url().endsWith('/hr'),'HR goes to the HR dashboard '+p.url());
+ expect(!(await has(p,'href="'+B+'/leads"')),'HR menu has no leads');
+ rr=await p.goto(B+'/leads');expect([403,404].includes(rr.status()),'HR cannot open leads');
+ rr=await p.goto(B+'/hr/employees');expect(rr.status()===200,'HR sees employees');rr=await p.goto(B+'/hr/payroll');expect(rr.status()===200,'HR runs payroll');
+ rr=await p.goto(B+'/attendance/today');expect(rr.status()===200,'HR sees attendance');
+ await p.goto(B+'/hr');await logout(p);
+ await login(p,'sohan@e2e.in');rr=await p.goto(B+'/dialer');expect(rr.status()===200&&await has(p,'Dialer Firm'),'calling list shows the lead');
+ await p.check('input[name="outcome"][value="not_picked"]');await p.fill('#d_note','E2E no answer');await Promise.all([p.waitForNavigation(),p.click('form[action*="/dialer/"][action$="/log"] button.p')]);
+ expect(await has(p,'flash ok'),'call result saved, next client');
+ const poll=await p.request.get(B+'/notifications/poll');expect(poll.status()===200&&typeof (await poll.json()).count==='number','alerts poll');
+ await p.goto(B+'/leads');await Promise.all([p.waitForNavigation(),p.click('a:has-text("Dialer Firm")')]);expect(await has(p,'Lead score')&&await has(p,'E2E no answer'),'lead shows score and the call');
+ {const m=await newPage({width:390,height:844});await login(m.p,'sohan@e2e.in');for(const u of ['/dialer','/']){await m.p.goto(B+u);const o=await overflow(m.p);expect(o<=0,'mobile overflow '+u+' '+o)}await m.c.close();}
+ await logout(p);
+ {const m=await newPage({width:390,height:844});await login(m.p,'owner@e2e.in');for(const u of ['/calling','/followups','/subscription']){await m.p.goto(B+u);const o=await overflow(m.p);expect(o<=0,'mobile overflow '+u+' '+o)}await m.c.close();}
+ step();}
 const r404=await p.goto(B+'/nope-page');expect(r404.status()===404&&await has(p,'Solvix Web'),'own 404 page with credit');
 await b.close();
 console.log(`\nRUN ${RUN}: ${issues.length?'ISSUES':'OK'}`);issues.forEach(i=>console.log('  '+i));process.exit(issues.length?1:0);

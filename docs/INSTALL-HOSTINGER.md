@@ -41,6 +41,22 @@ form must reach it, and salespeople in the field open it on mobile data. What th
 
 ## 3. Settings file
 
+### Easiest: the web installer (no SSH)
+
+After extracting the zip, open `https://team-x7k.company.com` in the browser. With no settings
+file yet, the CRM opens its **installer**:
+
+1. It checks the hosting (PHP version, extensions, writable folders). Fix any red ✗ with hosting support.
+2. Enter the CRM's address and the database name, user and password from step 2.3, then **Install**.
+   It writes `.env` (with a new `APP_KEY`, `APP_DEBUG=false` and a one-time setup code), creates the
+   tables and shows the setup code with a button to create the company and admin (step 5).
+3. It refuses to run again once the CRM is installed, and refuses a database that already has a CRM in it.
+
+Then add the cron line (step 4) and, for a company on a Solvix plan, the licence key (section 19).
+**Download a copy of `.env`** (File Manager) and keep it safe — see the note below.
+
+### By hand (SSH)
+
 1. File Manager → copy `.env.example` to `.env` → **Edit** `.env`:
    - `APP_URL=https://team-x7k.company.com`
    - `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` from step 2.3 (`DB_HOST=localhost` on Hostinger)
@@ -66,7 +82,8 @@ hPanel → Advanced → Cron Jobs → type **Custom** → Minute, Hour, Day, Mon
 ```
 /opt/alt/php83/usr/bin/php /home/USER/domains/company.com/public_html/crm/artisan schedule:run >> /home/USER/domains/company.com/public_html/crm/storage/logs/cron.log 2>&1
 ```
-This one line runs: WhatsApp campaigns in the background, fetching leads (IndiaMART, email…),
+This one line runs: WhatsApp campaigns in the background, fetching leads (IndiaMART, email…), follow-up
+reminders every minute, auto follow-ups (WhatsApp, email, SMS), the nightly lead score, the daily licence check,
 the nightly attendance close and the morning automations (follow-up tasks, overdue alerts).
 Everything runs inside that one PHP process, so it works on hosting where `proc_open` is
 turned off (Hostinger). **System check** shows "Cron runs every minute" and "Background tasks run"
@@ -246,7 +263,82 @@ from those clients since the broadcast. New number lists: Leads → Import with 
 - **Monthly sales report**: every salesperson's target, achieved %, orders, new vs repeat customers,
   growth over last month, leads, calls/visits and days present; Excel and PDF.
 
-## 14. Lock it down (Rule 1)
+## 15. Calls: recording, calling list, lead score and reminders
+
+- **Calling & SMS** (Admin): connect the company's own cloud telephony account.
+  - **Exotel**: Account SID, API key, API token, region and Exophone. Then **Call (recorded)** on a
+    lead, and **Call now** in the calling list, ring the salesperson's mobile (their number under Users)
+    and then the client; the client sees the Exophone. When the call ends Exotel sends the result and the
+    recording, which is copied to this server and plays on the lead's history.
+  - **Other providers** (MyOperator, Knowlarity, Tata Smartflo, Servetel, Ozonetel…): choose *Other* and
+    paste the receiving link into the provider's call webhook / call-end URL. Calls are matched to the
+    client by number; a new number calling the company becomes a lead with source *Phone call*.
+  - Without telephony: salespeople call from their own phone (**Call from my phone**) and can attach the
+    phone's own call recording (mp3, m4a, aac, wav, ogg, amr) when they log the call.
+  - Recordings are kept privately on the server; only people who may see the client can play them, and
+    every play is in the activity log. Call charges are on the company's own telephony account.
+- **Calling list** (sidebar): each salesperson's clients in order — late follow-ups, today's, new leads
+  never called, then the highest score. Note the result and the next client comes up; tick *Call the next
+  client automatically* to dial straight on. Not picked / busy / switched off are tried again tomorrow.
+- **Lead score** (0–100): learned from the company's own won and lost deals (which sources win), plus the
+  stage, WhatsApp replies, calls picked up, visits, quotations, deal size, hot/cold and how long since the
+  last contact. Every lead shows its score with the reasons; the leads list can sort by best score and the
+  dashboard shows **Call these now** and a **Where leads come from** chart. It is worked out on the server
+  (nightly, and after every call or update); no client data goes to any outside AI service.
+- **Reminders**: give a follow-up a time and the salesperson gets an alert 15 minutes before (with a sound
+  in the open CRM, a browser notification, and an email if email is set up). A follow-up missed by 30
+  minutes alerts the salesperson and their manager once; a follow-up with only a date counts as missed
+  after office hours.
+
+## 16. Email and SMS follow-ups
+
+Each **Auto follow-ups** rule now goes by **WhatsApp, email or SMS**:
+
+- **Email**: needs the company email (Company settings → Email). Give a subject and the text; `{name}`,
+  `{firm}`, `{city}`, `{rep}`, `{company}` are filled in. Sent only to leads with an email.
+- **SMS**: needs an SMS account under Calling & SMS (**MSG91** or **Fast2SMS**). In India every SMS
+  must use a **DLT-approved template**: register the template on your DLT portal and with the SMS
+  provider, then put its template ID (MSG91: flow ID) in the rule; the blanks are filled in order.
+  Use *Send test* on the Calling & SMS page first. SMS charges are on the company's own SMS account.
+
+## 17. HR role
+
+Under **Users**, a person with the role **HR** runs everything about people: employees, documents,
+attendance (today, register, corrections), leave and claim approvals, holidays & HR rules and payroll.
+HR opens straight on the HR dashboard and **never sees clients, leads, chats, quotations or sales** —
+those pages are closed to the role even if a link is typed. HR does not add or change logins (admin does).
+
+## 18. Pharma lead portals
+
+Pharmahopers, TradeMantra, Top10, PharmaFranchiseMart, PharmaBizConnect, Pharma Franchise Kart and
+others (Integrations → add): these portals do not offer a public API to everyone, so each one can come in
+three ways — (1) **email**: the portal emails every enquiry; switch on *Email inbox* with that mailbox
+and leads arrive tagged with the portal; (2) **push link**: if the portal can send leads to a link, give
+them the receiving link shown; (3) **API link**: if the portal gives you a lead API link, paste it with
+`{from}` and `{to}` where the dates go and the CRM fetches it every few minutes. IndiaMART, TradeIndia,
+JustDial, Meta (Facebook & Instagram) lead ads and Google Ads work as in section 7.
+
+## 19. Subscription (Solvix plans)
+
+A company on a monthly or yearly Solvix plan gets a **licence key** from Solvix Web:
+
+1. Admin → **Subscription** → enter the key → **Activate**. One key works on one website.
+2. The CRM checks the key once a day (only the key, the CRM's address, an install ID, the version and
+   the number of people with a login are sent — **never any client data**).
+3. 10 days before the end the admin sees a renew reminder; **Pay / renew** opens a secure Razorpay page
+   (UPI, card, net banking, or UPI Autopay for auto-renew). After the end there are 7 grace days; then the
+   CRM closes until it is renewed. **Nothing is deleted**, and leads from portals and WhatsApp keep arriving.
+4. A new installation without a key runs a 30-day free trial (up to 10 people).
+
+For Solvix Web itself, on its own installation: set `SOLVIX_HUB=true` in `.env` (and leave
+`LICENCE_SERVER` empty there). Admin → **Customers & licences** then lists every customer, plan, paid-till
+date, last check-in and payments, with the monthly recurring revenue. **Plans & payments setup**: the
+plans and prices, and the Razorpay key ID, secret and webhook secret (Razorpay → Webhooks: the URL shown,
+events `payment_link.paid`, `subscription.charged`, `subscription.halted`, `subscription.cancelled`).
+Payments by UPI/bank/cash are recorded by hand and extend the licence by one period. Customer
+installations get `LICENCE_SERVER=https://<your hub address>` in their `.env` (the release zip can carry it).
+
+## 20. Lock it down (Rule 1)
 
 - Put the office's fixed IP (and VPN IP, if any) in `CRM_ALLOWED_IPS` in `.env`, then
   `php artisan config:cache`. The WhatsApp webhook, lead integrations and website form keep working from anywhere.

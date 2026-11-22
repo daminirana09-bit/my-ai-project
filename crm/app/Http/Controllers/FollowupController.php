@@ -85,13 +85,24 @@ class FollowupController extends Controller
             'var' => ['array', 'max:5'],
             'var.*' => ['nullable', Rule::in(array_keys(Campaign::VARIABLES))],
             'text' => ['nullable', 'string', 'max:1000'],
+            'channel' => ['nullable', Rule::in(array_keys(FollowupRule::CHANNELS))],
+            'email_subject' => ['nullable', 'string', 'max:150'],
+            'sms_template_id' => ['nullable', 'regex:/^[A-Za-z0-9_\-]{1,64}$/'],
         ]);
-        if (! filled($data['template_name'] ?? null) && ! filled($data['text'] ?? null)) {
+        $channel = $data['channel'] ?? 'whatsapp';
+        if ($channel === 'whatsapp' && ! filled($data['template_name'] ?? null) && ! filled($data['text'] ?? null)) {
             throw \Illuminate\Validation\ValidationException::withMessages(['template_name' => __('Give an approved template, a message, or both.')]);
+        }
+        if ($channel === 'email' && (! filled($data['email_subject'] ?? null) || ! filled($data['text'] ?? null))) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['email_subject' => __('An email needs a subject and a message.')]);
+        }
+        if ($channel === 'sms' && ! filled($data['sms_template_id'] ?? null)) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['sms_template_id' => __('An SMS needs its DLT template id (or MSG91 flow id).')]);
         }
 
         return ['name' => $data['name'], 'trigger' => $data['trigger'], 'after' => (int) $data['after'], 'repeat_days' => (int) $data['repeat_days'],
             'template_name' => $data['template_name'] ?? null, 'template_language' => $data['template_language'] ?? 'en',
-            'variables' => array_values(array_filter($data['var'] ?? [])), 'text' => $data['text'] ?? null];
+            'variables' => array_values(array_filter($data['var'] ?? [])), 'text' => $data['text'] ?? null,
+            'channel' => $channel, 'email_subject' => $channel === 'email' ? $data['email_subject'] : null, 'sms_template_id' => $channel === 'sms' ? $data['sms_template_id'] : null];
     }
 }

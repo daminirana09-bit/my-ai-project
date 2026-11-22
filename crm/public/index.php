@@ -5,6 +5,12 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+// A fresh upload with no settings file yet: go to the installer.
+if (! is_file(__DIR__.'/../.env') && is_file(__DIR__.'/install.php')) {
+    header('Location: install.php', true, 302);
+    exit;
+}
+
 // Determine if the application is in maintenance mode...
 if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php')) {
     require $maintenance;

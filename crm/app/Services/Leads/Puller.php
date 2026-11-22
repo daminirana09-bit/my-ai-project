@@ -45,7 +45,7 @@ class Puller
             $records = match ($i->platform) {
                 'indiamart' => $this->indiamart($i, $from, $to),
                 'tradeindia' => $this->tradeindia($i, $from, $to),
-                'exportersindia', 'other_portal' => $this->apiLink($i, $from, $to),
+                'exportersindia', 'other_portal', 'pharmahopers', 'trademantra', 'top10', 'pharmafranchisemart', 'pharmabizconnect', 'pharmafranchisekart' => $this->apiLink($i, $from, $to),
             };
         } catch (PullFailed $e) {
             $i->failed($e->getMessage());

@@ -156,6 +156,27 @@ class IntegrationsTest extends CrmTestCase
         Http::assertSent(fn (HttpRequest $r) => preg_match('/from=\d{4}-\d{2}-\d{2}&to=\d{4}-\d{2}-\d{2}/', $r->url()) === 1);
     }
 
+    public function test_pharma_portals_push_link_api_link_and_email_tag(): void
+    {
+        $this->actingAs($this->admin)->get('/integrations')->assertOk()
+            ->assertSee('Pharmahopers')->assertSee('TradeMantra')->assertSee('Top10 pharma franchise portal')->assertSee('Meta lead ads (Facebook &amp; Instagram)', false);
+        // Push link
+        $i = $this->on('pharmahopers');
+        $this->postJson("/webhook/leads/pharmahopers/{$i->token}", ['name' => 'Rakesh Gupta', 'mobile' => '9811100011', 'city' => 'Lucknow', 'requirement' => 'PCD franchise, derma range', 'source' => 'Fake'])
+            ->assertOk()->assertJson(['ok' => true, 'new' => 1]);
+        $this->assertSame(['Pharmahopers', 'Lucknow'], [Lead::sole()->source, Lead::sole()->city], 'a portal cannot rename its own source');
+        // API link, fetched like the other portals
+        $this->post('/integrations/trademantra', ['enabled' => 1, 'api_url' => 'https://93.184.216.34/leads?from={from}&to={to}'])->assertSessionHas('ok');
+        Http::fake(['93.184.216.34/*' => Http::response(['data' => [['id' => 'T1', 'name' => 'Sita Pharma', 'phone' => '9811100022', 'city' => 'Jaipur']]])]);
+        $this->post('/integrations/trademantra/fetch')->assertSessionHas('ok');
+        $this->assertSame('TradeMantra', Lead::where('phone_hash', Lead::hashPhone('9811100022'))->value('source'));
+        // Emails from these portals are recognised without any rule
+        $p = app(\App\Services\Leads\EmailLeadParser::class);
+        foreach (['leads@pharmahopers.com' => 'Pharmahopers', 'noreply@trademantra.in' => 'TradeMantra', 'enquiry@top10pharmafranchise.com' => 'Top10 Pharma', 'info@pharmabizconnect.com' => 'PharmaBizConnect'] as $from => $src) {
+            $this->assertSame($src, $p->sourceFor($from));
+        }
+    }
+
     public function test_justdial_push_link(): void
     {
         $i = $this->on('justdial');

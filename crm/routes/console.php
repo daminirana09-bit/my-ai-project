@@ -58,6 +58,30 @@ Artisan::command('followups:run', function (\App\Services\WhatsApp\FollowupRunne
     $this->info("Follow-ups sent: {$r['sent']}, failed: {$r['failed']}, skipped: {$r['skipped']}.");
 })->purpose('Send automatic WhatsApp follow-ups');
 
+// Subscription: asks the Solvix Hub once a day for the latest state of this install's licence.
+Artisan::command('licence:check', function (\App\Services\Licence\LicenceManager $licence) {
+    if (! $licence->configured()) {
+        $this->line('Not on a subscription.');
+
+        return 0;
+    }
+    $problem = $licence->refresh();
+    $this->line(($problem ?: 'OK').' · '.$licence->state());
+
+    return 0;
+})->purpose('Refresh this install\'s subscription from the Solvix Hub');
+
+// Follow-up reminders (15 minutes before) and missed follow-up alerts.
+Artisan::command('reminders:dispatch', function (\App\Services\Reminders $r) {
+    $x = $r->run();
+    $this->line("Reminders: {$x['soon']}, missed alerts: {$x['missed']}.");
+})->purpose('Follow-up reminders and missed follow-up alerts');
+
+// Smart lead score for every open lead (also updated after each call or update).
+Artisan::command('leads:score', function (\App\Services\LeadScorer $s) {
+    $this->line('Scored: '.$s->run());
+})->purpose('Recalculate the smart lead score');
+
 // Last resort when the only admin forgot the password and email is not set up (run over SSH).
 Artisan::command('crm:reset-password {email}', function (string $email) {
     $u = \App\Models\User::where('email', strtolower(trim($email)))->first();
@@ -79,6 +103,12 @@ Artisan::command('crm:reset-password {email}', function (string $email) {
 // process with Artisan::call, never as a separate process. Each task notes when it last ran and
 // whether it worked, for System check.
 $task = fn (string $name, string $command, array $args = []) => function () use ($name, $command, $args) {
+    // A closed subscription stops the CRM's own work (WhatsApp sends, follow-ups…); the licence check goes on.
+    if ($name !== 'licence-check' && app(\App\Services\Licence\LicenceManager::class)->locked()) {
+        Cache::put('crm:task:'.$name, ['at' => now()->toIso8601String(), 'ok' => true, 'error' => 'paused: subscription ended'], now()->addDays(3));
+
+        return;
+    }
     try {
         $code = Artisan::call($command, $args);
         Cache::put('crm:task:'.$name, ['at' => now()->toIso8601String(), 'ok' => $code === 0, 'error' => $code === 0 ? null : 'exit code '.$code], now()->addDays(3));
@@ -95,4 +125,7 @@ Schedule::call($task('leads-pull', 'leads:pull'))->everyTenMinutes()->name('lead
 // Last, because it may work for up to 50 seconds (WhatsApp campaigns and other background work).
 Schedule::call($task('campaigns-due', 'campaigns:due'))->everyMinute()->name('campaigns-due')->withoutOverlapping(5);
 Schedule::call($task('followups', 'followups:run'))->everyFifteenMinutes()->name('followups')->withoutOverlapping(14);
+Schedule::call($task('licence-check', 'licence:check'))->dailyAt('03:17')->name('licence-check');
+Schedule::call($task('reminders', 'reminders:dispatch'))->everyMinute()->name('reminders')->withoutOverlapping(5);
+Schedule::call($task('lead-score', 'leads:score'))->dailyAt('02:41')->name('lead-score')->withoutOverlapping(60);
 Schedule::call($task('queue', 'queue:work', ['--stop-when-empty' => true, '--max-time' => 50, '--tries' => 3]))->everyMinute()->name('queue')->withoutOverlapping(5);

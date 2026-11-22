@@ -136,7 +136,7 @@ class LeaveService
             return $approver->isAdmin() && ! User::active()->where('role', 'admin')->whereKeyNot($approver->id)->exists();
         }
 
-        return $approver->isAdmin() || ($approver->allows('approve_leaves') && $approver->canSeeUser($of->id));
+        return $approver->canHr() || ($approver->allows('approve_leaves') && $approver->canSeeUser($of->id));
     }
 
     /** People who get the request: the person's manager if they can approve, else every admin. */
@@ -144,10 +144,11 @@ class LeaveService
     {
         $m = $u->manager_id ? User::active()->find($u->manager_id) : null;
 
+        $hr = User::active()->where('role', 'hr')->whereKeyNot($u->id)->get();
         if ($m && self::canApprove($m, $u)) {
-            return collect([$m]);
+            return collect([$m])->merge($hr)->unique('id')->values();
         }
-        $admins = User::active()->where('role', 'admin')->whereKeyNot($u->id)->get();
+        $admins = User::active()->whereIn('role', ['admin', 'hr'])->whereKeyNot($u->id)->get();
 
         return $admins->isNotEmpty() ? $admins : collect([$u])->filter(fn ($x) => self::canApprove($x, $u));
     }

@@ -2,6 +2,7 @@
 @section('title', __('Lead integrations'))
 @section('content')
 @php
+  $portalHelp = __('Pharma portals send every enquiry by email: switch on "Email inbox" below with the mailbox the portal writes to, and these leads come in tagged with this portal. If the portal can push leads to a link, give them the receiving link. If they give you an API link, paste it here with {from} and {to} where the dates go.');
   $help = [
     'indiamart' => __('IndiaMART seller panel → Lead Manager → CRM integration: create the CRM key and paste it here. New enquiries, buy-leads and calls are fetched every 10 minutes. For instant leads, also give IndiaMART the receiving link (Push API).'),
     'tradeindia' => __('My TradeIndia → Inquiries → CRM API: copy the User ID, Profile ID and key. New enquiries are fetched every 10 minutes.'),
@@ -10,6 +11,7 @@
     'facebook' => __('For Facebook and Instagram lead forms. In your Meta app add Webhooks → Page → leadgen with the callback URL and verify token below. Enter the Page ID, a Page access token with leads_retrieval permission and the app secret, save, then press Connect Page.'),
     'google_ads' => __('In Google Ads open the lead form asset → Lead delivery → Webhook. Paste the URL and key below and press "Send test data".'),
     'other_portal' => __('For any other portal that gives an API link returning a list of enquiries. Put {from} and {to} where the dates go.'),
+    'pharmahopers' => $portalHelp, 'trademantra' => $portalHelp, 'top10' => $portalHelp, 'pharmafranchisemart' => $portalHelp, 'pharmabizconnect' => $portalHelp, 'pharmafranchisekart' => $portalHelp,
     'email' => __('For portals and clients that send enquiries by email (Sulekha, pharma franchise portals, Alibaba, IndiaMART mails, direct client mails). Create a mailbox such as leads@yourcompany.com, forward enquiry mails to it, and enter it here. Every 10 minutes new mails become leads, tagged with the portal. The mailbox is only read: nothing is deleted or marked read.'),
     'custom' => __('For Zapier, Pabbly Connect, LinkedIn lead forms (through Zapier), IVR and missed-call systems: send name, phone, email, firm, city, message to the receiving link. Optional: source (e.g. LinkedIn Ads) and tags.'),
   ];

@@ -17,7 +17,10 @@ class FollowupRule extends Model
         'new_lead' => ['New lead not contacted yet', 'hours after the lead came'],
     ];
 
-    protected $fillable = ['name', 'trigger', 'after', 'repeat_days', 'template_name', 'template_language', 'variables', 'text', 'active', 'created_by', 'last_run_at'];
+    public const CHANNELS = ['whatsapp' => 'WhatsApp', 'email' => 'Email', 'sms' => 'SMS'];
+
+    protected $fillable = ['name', 'trigger', 'after', 'repeat_days', 'template_name', 'template_language', 'variables', 'text', 'active', 'created_by', 'last_run_at',
+        'channel', 'email_subject', 'sms_template_id'];
 
     protected function casts(): array
     {

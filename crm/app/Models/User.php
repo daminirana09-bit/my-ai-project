@@ -19,7 +19,7 @@ class User extends Authenticatable implements \Illuminate\Contracts\Translation\
 
     /** Colour theme: follow the phone/computer, or always light / always dark. */
     public const THEMES = ['system' => 'Same as my device', 'light' => 'Light', 'dark' => 'Dark'];
-    public const ROLES = ['admin' => 'Admin', 'manager' => 'Manager', 'rep' => 'Sales rep'];
+    public const ROLES = ['admin' => 'Admin', 'manager' => 'Manager', 'rep' => 'Sales rep', 'hr' => 'HR'];
 
     protected $fillable = [
         'name', 'email', 'password', 'role', 'manager_id', 'phone', 'active',
@@ -48,6 +48,31 @@ class User extends Authenticatable implements \Illuminate\Contracts\Translation\
     public function isAdmin(): bool { return $this->role === 'admin'; }
     public function isManager(): bool { return $this->role === 'manager'; }
     public function isRep(): bool { return $this->role === 'rep'; }
+    /** HR: all people's HR (attendance, leave, claims, payroll), never clients or sales. */
+    public function isHr(): bool { return $this->role === 'hr'; }
+    public function canHr(): bool { return $this->isAdmin() || $this->isHr(); }
+    /** May see other people's attendance and HR pages: admins, HR and managers (their team). */
+    public function seesPeople(): bool { return $this->canManage() || $this->isHr(); }
+
+    /** For HR screens: admin and HR → everyone, manager → own team, others → only self. */
+    public function hrUserIds(): ?array
+    {
+        return $this->canHr() ? null : $this->visibleUserIds();
+    }
+
+    public function canSeePersonHr(int|string|null $userId): bool
+    {
+        $ids = $this->hrUserIds();
+
+        return $ids === null || in_array((int) $userId, $ids, true);
+    }
+
+    public function scopeHrVisibleTo(Builder $q, User $viewer): Builder
+    {
+        $ids = $viewer->hrUserIds();
+
+        return $ids === null ? $q : $q->whereIn('id', $ids);
+    }
     /** Admin and managers see team data and get clash alerts. */
     public function canManage(): bool { return in_array($this->role, ['admin', 'manager'], true); }
 

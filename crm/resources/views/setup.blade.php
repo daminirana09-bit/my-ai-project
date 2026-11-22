@@ -9,7 +9,7 @@
   @if($codeMissing)
     <p class="note bad">{{ __('Setup is locked. Open the .env file on the server, write a secret word of 8 or more characters after CRM_SETUP_CODE=, save, then reload this page.') }}</p>
   @endif
-  <div class="field"><label for="setup_code">{{ __('Setup code (from the .env file)') }}</label><input type="password" id="setup_code" name="setup_code" required autocomplete="off"></div>
+  <div class="field"><label for="setup_code">{{ __('Setup code (from the .env file)') }}</label><input type="password" id="setup_code" name="setup_code" required autocomplete="off" value="{{ preg_match('/^[A-Z0-9]{8,20}$/', (string) request('code')) ? request('code') : '' }}"></div>
   <h2>{{ __('Company') }}</h2>
   <div class="f2">
     <div class="field"><label for="company_name">{{ __('Company name') }}</label><input id="company_name" name="company_name" value="{{ old('company_name') }}" required></div>

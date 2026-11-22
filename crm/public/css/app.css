@@ -376,3 +376,28 @@ form.inline{display:inline}
 .filters{gap:10px;align-items:flex-end;flex-wrap:wrap}.filters .field{margin:0;min-width:140px}
 .good-t{color:var(--good)}
 table.report tfoot th{border-top:2px solid var(--line);font-variant-numeric:tabular-nums}
+.warn-t{color:var(--warn)}
+
+/* Calling */
+.dial h2{margin:8px 0 2px;font-size:1.35rem}.dial-actions{gap:8px;flex-wrap:wrap;margin:12px 0}
+.btn.big{padding:12px 18px;font-size:1rem}
+.chips.outcome label{cursor:pointer}.chips.outcome input{margin:0}
+.pill.score.hot{background:var(--bad-soft);color:var(--bad)}.pill.score.warm{background:var(--warn-soft);color:var(--warn)}.pill.score.cold{background:var(--info-soft);color:var(--info)}
+audio.rec{width:100%;max-width:340px;height:34px;margin-top:6px}
+.score-card meter{width:100%}.reasons{list-style:none;padding:0;margin:8px 0 0;font-size:.86rem}.reasons li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+/* Dashboard: lead-source donut */
+.donut-wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.donut{width:130px;height:130px;flex:none}
+.donut circle{fill:none;stroke-width:6}
+.donut .donut-hole{fill:var(--surface);stroke:var(--surface-2)}
+.donut-n{font-size:7px;font-weight:700;fill:var(--fg);text-anchor:middle}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.85rem;min-width:0;flex:1}
+.legend li{display:flex;gap:6px;align-items:center;overflow-wrap:anywhere}
+.legend .sw{width:10px;height:10px;border-radius:3px;flex:none}
+.seg.d0{stroke:var(--brand)}.sw.d0{background:var(--brand)}
+.seg.d1{stroke:var(--info)}.sw.d1{background:var(--info)}
+.seg.d2{stroke:var(--violet)}.sw.d2{background:var(--violet)}
+.seg.d3{stroke:var(--cyan)}.sw.d3{background:var(--cyan)}
+.seg.d4{stroke:var(--warn)}.sw.d4{background:var(--warn)}
+.seg.d5{stroke:var(--muted)}.sw.d5{background:var(--muted)}
+.item .bar.good{background:var(--good)}

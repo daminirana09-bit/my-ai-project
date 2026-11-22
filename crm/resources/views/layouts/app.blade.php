@@ -33,9 +33,11 @@
     <nav class="sb-nav" aria-label="{{ __('Menu') }}">
       <a class="sb-link {{ $on('dashboard') }}" href="{{ route('dashboard') }}"><x-icon name="dashboard"/>{{ __('Dashboard') }}</a>
 
+      @unless($me->isHr())
       <a class="sb-link {{ $on('inbox', 'inbox.*') }}" href="{{ route('inbox') }}"><x-icon name="chat"/><span class="sp">{{ __('WhatsApp inbox') }}</span>@if($chatUnread)<span class="count">{{ $chatUnread }}</span>@endif</a>
 
       <span class="sb-grp">{{ __('Sales') }}</span>
+      <a class="sb-link {{ $on('dialer') }}" href="{{ route('dialer') }}"><x-icon name="phone"/>{{ __('Calling list') }}</a>
       <a class="sb-link {{ $on('leads.*') }}" href="{{ route('leads.index') }}"><x-icon name="leads"/><span class="sp">{{ __('Leads') }}</span>@if($myFollowUps)<span class="count soft" title="{{ __('Follow-ups due') }}">{{ $myFollowUps }}</span>@endif</a>
       <a class="sb-link {{ $on('customers.*') }}" href="{{ route('customers.index') }}"><x-icon name="customers"/>{{ __('Customers') }}</a>
       <a class="sb-link {{ $on('tasks.*') }}" href="{{ route('tasks.index') }}"><x-icon name="tasks"/><span class="sp">{{ __('Tasks') }}</span>@if($myTasksDue)<span class="count">{{ $myTasksDue }}</span>@endif</a>
@@ -65,38 +67,47 @@
         <a class="sb-link {{ $on('replies.*') }}" href="{{ route('replies.index') }}"><x-icon name="globe"/>{{ __('Ready replies') }}</a>
       @endif
 
+      @endunless
+
       <span class="sb-grp">{{ __('HR & attendance') }}</span>
       <a class="sb-link {{ $on('attendance.mine') }}" href="{{ route('attendance.mine') }}"><x-icon name="clock"/>{{ __('My attendance') }}</a>
       <a class="sb-link {{ $on('hr.me') }}" href="{{ route('hr.me') }}"><x-icon name="briefcase"/>{{ __('Leave, claims & payslips') }}</a>
-      @if($me->isAdmin() || $me->allows('approve_leaves'))
-        @php $hrPending = \App\Models\LeaveRequest::whereIn('user_id', \App\Models\User::visibleTo($me)->whereKeyNot($me->id)->select('id'))->where('status', 'pending')->count()
-          + \App\Models\ExpenseClaim::whereIn('user_id', \App\Models\User::visibleTo($me)->whereKeyNot($me->id)->select('id'))->where('status', 'pending')->count(); @endphp
+      @if($me->canHr() || $me->allows('approve_leaves'))
+        @php $hrPending = \App\Models\LeaveRequest::whereIn('user_id', \App\Models\User::hrVisibleTo($me)->whereKeyNot($me->id)->select('id'))->where('status', 'pending')->count()
+          + \App\Models\ExpenseClaim::whereIn('user_id', \App\Models\User::hrVisibleTo($me)->whereKeyNot($me->id)->select('id'))->where('status', 'pending')->count(); @endphp
         <a class="sb-link {{ $on('hr.approvals') }}" href="{{ route('hr.approvals') }}"><x-icon name="check"/><span class="sp">{{ __('Approvals') }}</span>@if($hrPending)<span class="count">{{ $hrPending }}</span>@endif</a>
       @endif
-      @if($me->canManage())
+      @if($me->seesPeople())
         <a class="sb-link {{ $on('hr.dashboard') }}" href="{{ route('hr.dashboard') }}"><x-icon name="users"/>{{ __('HR dashboard') }}</a>
       @endif
-      @if($me->isAdmin())
+      @if($me->canHr())
         <a class="sb-link {{ $on('hr.employees', 'hr.employees.*') }}" href="{{ route('hr.employees') }}"><x-icon name="customers"/>{{ __('Employees') }}</a>
         <a class="sb-link {{ $on('hr.payroll', 'hr.payroll.*') }}" href="{{ route('hr.payroll') }}"><x-icon name="rupee"/>{{ __('Payroll') }}</a>
         <a class="sb-link {{ $on('hr.settings') }}" href="{{ route('hr.settings') }}"><x-icon name="calendar"/>{{ __('Holidays & HR rules') }}</a>
       @endif
-      @if($me->canManage())
+      @if($me->seesPeople())
         <a class="sb-link {{ $on('attendance.today', 'attendance.person') }}" href="{{ route('attendance.today') }}"><x-icon name="users"/>{{ __('Today\'s attendance') }}</a>
         <a class="sb-link {{ $on('attendance.register') }}" href="{{ route('attendance.register') }}"><x-icon name="calendar"/>{{ __('Monthly register') }}</a>
       @endif
       @if($me->isAdmin())
         <a class="sb-link {{ $on('office-hours') }}" href="{{ route('office-hours') }}"><x-icon name="office"/>{{ __('Office hours') }}</a>
 
+        @if(config('licence.hub'))
+          <span class="sb-grp">Solvix Hub</span>
+          <a class="sb-link {{ $on('hub', 'hub.licence') }}" href="{{ route('hub') }}"><x-icon name="rupee"/>{{ __('Customers & licences') }}</a>
+          <a class="sb-link {{ $on('hub.plans') }}" href="{{ route('hub.plans') }}"><x-icon name="list"/>{{ __('Plans & payments setup') }}</a>
+        @endif
         <span class="sb-grp">{{ __('Admin') }}</span>
         <a class="sb-link {{ $on('users.*') }}" href="{{ route('users.index') }}"><x-icon name="users"/>{{ __('Users') }}</a>
         <a class="sb-link {{ $on('roles') }}" href="{{ route('roles') }}"><x-icon name="shield"/>{{ __('Roles & permissions') }}</a>
         <a class="sb-link {{ $on('integrations.*') }}" href="{{ route('integrations.index') }}"><x-icon name="plug"/>{{ __('Lead integrations') }}</a>
+        <a class="sb-link {{ $on('calling') }}" href="{{ route('calling') }}"><x-icon name="phone"/>{{ __('Calling & SMS') }}</a>
         <a class="sb-link {{ $on('whatsapp.*') }}" href="{{ route('whatsapp.settings') }}"><x-icon name="chat"/>{{ __('WhatsApp settings') }}</a>
         <a class="sb-link {{ $on('chatbot') }}" href="{{ route('chatbot') }}"><x-icon name="bot"/>{{ __('Chatbot') }}</a>
         <a class="sb-link {{ $on('automations') }}" href="{{ route('automations') }}"><x-icon name="bolt"/>{{ __('Automations') }}</a>
         <a class="sb-link {{ $on('masters.*') }}" href="{{ route('masters.index') }}"><x-icon name="list"/>{{ __('Masters') }}</a>
         <a class="sb-link {{ $on('settings') }}" href="{{ route('settings') }}"><x-icon name="settings"/>{{ __('Company settings') }}</a>
+        @if(app(\App\Services\Licence\LicenceManager::class)->configured())<a class="sb-link {{ $on('subscription') }}" href="{{ route('subscription') }}"><x-icon name="rupee"/>{{ __('Subscription') }}</a>@endif
         <a class="sb-link {{ $on('audit') }}" href="{{ route('audit') }}"><x-icon name="audit"/>{{ __('Activity log') }}</a>
         <a class="sb-link {{ $on('system') }}" href="{{ route('system') }}"><x-icon name="check"/>{{ __('System check') }}</a>
       @endif
@@ -110,11 +121,13 @@
   <div class="main-col">
     <header class="topbar">
       <button class="btn menu-btn" data-menu type="button" aria-label="{{ __('Menu') }}"><x-icon name="menu"/></button>
+      @unless($me->isHr())
       <form class="search" method="get" action="{{ route('search') }}" role="search">
         <label class="sr" for="gq">{{ __('Search') }}</label>
         <input id="gq" name="q" value="{{ request()->routeIs('search') ? request('q') : '' }}" placeholder="{{ __('Search name, email, phone, GSTIN, product…') }}" autocomplete="off">
         <button type="submit" aria-label="{{ __('Search') }}"><x-icon name="search"/></button>
       </form>
+      @endunless
       <span class="sp"></span>
       <form method="post" action="{{ route('attendance.punch') }}" data-geo>
         @csrf
@@ -122,12 +135,21 @@
         <button class="btn {{ $nextPunch === 'in' ? 'good' : 'bad' }}"><x-icon name="clock"/>{{ $nextPunch === 'in' ? __('Punch in') : __('Punch out') }}</button>
       </form>
       <form method="post" action="{{ route('profile.theme') }}" data-theme-toggle>@csrf<input type="hidden" name="theme" value="{{ $me->theme === 'dark' ? 'light' : 'dark' }}"><button class="iconbtn" aria-label="{{ __('Light / dark') }}" title="{{ __('Light / dark') }}"><span class="i-moon"><x-icon name="moon"/></span><span class="i-sun"><x-icon name="sun"/></span></button></form>
-      <a class="iconbtn" href="{{ route('notifications') }}" aria-label="{{ __('Alerts') }}" title="{{ __('Alerts') }}"><x-icon name="bell"/>@if($unread)<span class="count">{{ $unread }}</span>@endif</a>
+      <a class="iconbtn" href="{{ route('notifications') }}" aria-label="{{ __('Alerts') }}" title="{{ __('Alerts') }}" id="bell" data-poll="{{ route('notifications.poll') }}" data-count="{{ $unread }}"><x-icon name="bell"/>@if($unread)<span class="count">{{ $unread }}</span>@endif</a>
       <a class="userchip" href="{{ route('profile') }}" title="{{ __('My profile') }}"><span class="avatar">{{ mb_strtoupper($initials) }}</span><span><b>{{ $me->name }}</b><small>{{ __(\App\Models\User::ROLES[$me->role]) }}</small></span></a>
       <form method="post" action="{{ route('logout') }}">@csrf<button class="iconbtn" aria-label="{{ __('Log out') }}" title="{{ __('Log out') }}"><x-icon name="logout"/></button></form>
     </header>
     <main class="content">
       <div class="wrap">
+        @php $lic = app(\App\Services\Licence\LicenceManager::class); $licState = $lic->state(); @endphp
+        @if(($me->isAdmin() && in_array($licState, ['trial', 'expiring', 'grace'], true)) || $licState === 'grace')
+          <div class="flash {{ $licState === 'grace' ? 'bad' : 'warn' }} licence-bar">
+            @if($licState === 'trial'){{ __('Free trial: :n days left.', ['n' => max(0, $lic->daysLeft())]) }}
+            @elseif($licState === 'expiring'){{ __('Your subscription ends in :n days.', ['n' => max(0, $lic->daysLeft())]) }}
+            @else{{ __('Your subscription has ended. The CRM closes in :n days unless it is renewed.', ['n' => max(0, (int) config('licence.grace_days') + $lic->daysLeft())]) }}@endif
+            @if($me->isAdmin()) <a href="{{ route('subscription') }}">{{ __('Renew now') }}</a>@endif
+          </div>
+        @endif
         @include('partials.flash')
         @yield('content')
         @include('partials.credit')

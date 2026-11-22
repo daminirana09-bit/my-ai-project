@@ -187,7 +187,7 @@ class Inbound
         $c->save();
 
         $alreadyReplied = $c->auto_replied_at && $c->auto_replied_at->gt(now()->subHours(12));
-        if ($botWill || ! $away || $alreadyReplied || ! $this->client->configured()) {
+        if ($botWill || ! $away || $alreadyReplied || ! $this->client->configured() || app(\App\Services\Licence\LicenceManager::class)->locked()) {
             return $botWill;
         }
         $tpl = $this->replies->template('away', $c->language ?: 'en');

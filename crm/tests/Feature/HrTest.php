@@ -292,4 +292,41 @@ class HrTest extends CrmTestCase
         $this->assertTrue(LeaveType::where('code', 'ML')->value('paid'));
         $this->get('/hr')->assertSee('People');
     }
+
+    public function test_hr_role_runs_all_hr_but_never_sees_clients_or_sales(): void
+    {
+        $hr = \App\Models\User::factory()->create(['role' => 'hr', 'name' => 'Hema HR']);
+        $this->salary();
+        $lead = \App\Models\Lead::create(['firm_name' => 'Secret Client', 'phone' => '9876500999', 'status' => 'new', 'owner_id' => $this->repA->id]);
+
+        $this->actingAs($hr)->get('/')->assertRedirect(route('hr.dashboard'));
+        foreach (['/hr', '/hr/employees', "/hr/employees/{$this->repA->id}", '/hr/payroll', '/hr/settings', '/hr/approvals', '/attendance/today', '/attendance/register', "/attendance/people/{$this->otherTeamRep->id}"] as $u) {
+            $this->get($u)->assertOk();
+        }
+        $this->assertSame(\App\Models\User::active()->count(), $this->get('/hr')->assertSee('Everyone in the company.')->viewData('people')->count());
+        $this->get('/attendance/today')->assertSee('Chetan');
+        // No client or sales data
+        $this->assertContains($this->get("/leads/{$lead->id}")->status(), [403, 404]);
+        foreach (['/leads', '/leads/new', '/customers', '/inbox', '/quotes', '/dialer', '/reports/deals', '/reports/monthly', '/search?q=Secret', '/tasks', '/products', '/catalogue',
+            '/users', '/integrations', '/whatsapp', '/campaigns', '/team', '/analytics', '/followups'] as $u) {
+            $this->assertContains($this->get($u)->status(), [403, 404], $u);
+        }
+        $this->assertFalse($hr->allows('export_leads'));
+        $this->get('/hr/employees')->assertDontSee(route('users.create'));
+        // HR approves leave of anyone (not their own) and gets told about requests
+        $this->actingAs($this->otherTeamRep)->post('/hr/leaves', ['leave_type_id' => $this->type('CL')->id, 'from_date' => '2026-11-04', 'to_date' => '2026-11-04', 'reason' => 'x']);
+        $this->assertSame('leave_request', $hr->notifications()->first()->data['kind']);
+        $r = LeaveRequest::sole();
+        $this->actingAs($hr)->post("/hr/leaves/{$r->id}/decide", ['decision' => 'approve'])->assertSessionHas('ok');
+        $this->post('/hr/leaves', ['leave_type_id' => $this->type('CL')->id, 'from_date' => '2026-11-05', 'to_date' => '2026-11-05', 'reason' => 'own']);
+        $own = LeaveRequest::where('user_id', $hr->id)->sole();
+        $this->post("/hr/leaves/{$own->id}/decide", ['decision' => 'approve'])->assertForbidden();
+        // Payroll and payslips
+        $this->travelTo(Carbon::parse('2026-12-02 10:00'));
+        $this->post('/hr/payroll', ['month' => '2026-11'])->assertSessionHas('ok');
+        $this->get('/hr/payslips/'.Payslip::first()->id)->assertOk();
+        // Managers still do not get HR admin pages
+        $this->actingAs($this->manager)->get('/hr/employees')->assertForbidden();
+        $this->get('/attendance/people/'.$this->otherTeamRep->id)->assertNotFound();
+    }
 }

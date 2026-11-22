@@ -14,7 +14,9 @@ class EmailLeadParser
     public const DEFAULT_RULES = [
         'indiamart' => 'IndiaMART', 'tradeindia' => 'TradeIndia', 'exportersindia' => 'ExportersIndia', 'justdial' => 'JustDial',
         'sulekha' => 'Sulekha', 'alibaba' => 'Alibaba', 'go4worldbusiness' => 'Go4WorldBusiness', 'tradekey' => 'TradeKey',
-        'pharmahopers' => 'Pharmahopers', 'facebookmail' => 'Facebook', 'linkedin' => 'LinkedIn', 'google' => 'Google',
+        'pharmahopers' => 'Pharmahopers', 'trademantra' => 'TradeMantra', 'top10' => 'Top10 Pharma', 'pharmafranchisemart' => 'PharmaFranchiseMart',
+        'pharmabizconnect' => 'PharmaBizConnect', 'pharmafranchisekart' => 'Pharma Franchise Kart', 'pharmavends' => 'PharmaVends',
+        'facebookmail' => 'Facebook', 'linkedin' => 'LinkedIn', 'google' => 'Google',
     ];
 
     public function __construct(private Normalizer $normalizer) {}

@@ -98,6 +98,40 @@
     </section>
 
     <section class="card">
+      <div class="ch"><h2>{{ __('Call these now') }}</h2><a class="btn sm" href="{{ route('dialer') }}">{{ __('Calling list') }}</a></div>
+      <div class="list">
+        @forelse($callNow as $l)
+          <a class="item" href="{{ route('leads.show', $l) }}"><span class="bar {{ $l->score >= 70 ? 'good' : ($l->score >= 40 ? 'warn' : 'info') }}"></span><div><b>{{ $l->firm_name }}</b><small>{{ $l->city }} · {{ __(\App\Models\Lead::STATUSES[$l->status]) }}</small></div><span class="pill score {{ $l->score >= 70 ? 'good' : ($l->score >= 40 ? 'warn' : '') }}">{{ $l->score }}</span></a>
+        @empty
+          <p class="empty">{{ __('Scores appear after the nightly scoring run.') }}</p>
+        @endforelse
+      </div>
+    </section>
+
+    @if($sources->isNotEmpty())
+    @php $tot = max(1, $sources->sum('n')); $off = 0; $C = 2 * M_PI * 15.9155; @endphp
+    <section class="card">
+      <h2>{{ __('Where leads come from') }} <span class="small muted">{{ __('last 90 days') }}</span></h2>
+      <div class="donut-wrap">
+        <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="{{ __('Where leads come from') }}">
+          <circle class="donut-hole" cx="21" cy="21" r="15.9155"/>
+          @foreach($sources as $i => $s)
+            @php $len = $s['n'] / $tot * 100; @endphp
+            <circle class="seg d{{ $i }}" cx="21" cy="21" r="15.9155" stroke-dasharray="{{ round($len, 3) }} {{ round(100 - $len, 3) }}" stroke-dashoffset="{{ round(25 - $off, 3) }}"><title>{{ $s['label'] }}: {{ $s['n'] }}</title></circle>
+            @php $off += $len; @endphp
+          @endforeach
+          <text x="21" y="22.5" class="donut-n">{{ $tot }}</text>
+        </svg>
+        <ul class="legend">
+          @foreach($sources as $i => $s)
+            <li><span class="sw d{{ $i }}"></span>{{ $s['label'] === '-' ? __('Not set') : $s['label'] }} <b>{{ $s['n'] }}</b> <span class="muted">{{ round($s['n'] / $tot * 100) }}%</span></li>
+          @endforeach
+        </ul>
+      </div>
+    </section>
+    @endif
+
+    <section class="card">
       <h2>{{ __('Lead mix') }}</h2>
       <div class="tiles">
         <a class="tile mature" href="{{ route('leads.index', ['status' => 'won']) }}"><span class="l">{{ __('Mature') }}</span><span class="v">{{ $k->mature }}</span></a>

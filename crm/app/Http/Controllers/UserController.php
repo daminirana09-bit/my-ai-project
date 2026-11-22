@@ -25,6 +25,9 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request, null);
+        if ($data['active'] && ! app(\App\Services\Licence\LicenceManager::class)->canAddUser()) {
+            return back()->withInput()->withErrors(['email' => $this->limitMessage()]);
+        }
         $data['must_change_password'] = $request->boolean('must_change_password');
         $user = User::create($data);
         AuditLog::record('user.create', "user:{$user->id}", ['role' => $user->role]);
@@ -50,6 +53,9 @@ class UserController extends Controller
         }
         if ($user->id === $request->user()->id) {
             unset($data['role'], $data['active']); // nobody can lock themselves out
+        }
+        if (! $user->active && ($data['active'] ?? false) && ! app(\App\Services\Licence\LicenceManager::class)->canAddUser()) {
+            return back()->withInput()->withErrors(['active' => $this->limitMessage()]);
         }
         $user->update($data);
 
@@ -92,5 +98,10 @@ class UserController extends Controller
         $data['active'] = $request->boolean('active');
 
         return $data;
+    }
+
+    private function limitMessage(): string
+    {
+        return __('Your plan allows :n people with a login. Switch someone off, or upgrade the plan under Subscription.', ['n' => app(\App\Services\Licence\LicenceManager::class)->maxUsers()]);
     }
 }

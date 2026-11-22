@@ -39,8 +39,8 @@ class HrController extends Controller
     public function dashboard(Request $request)
     {
         $me = $request->user();
-        abort_unless($me->canManage(), 403);
-        $people = User::active()->visibleTo($me)->with('profile')->orderBy('name')->get();
+        abort_unless($me->seesPeople(), 403);
+        $people = User::active()->hrVisibleTo($me)->with('profile')->orderBy('name')->get();
         $ids = $people->pluck('id');
         $today = AttendanceDay::whereIn('user_id', $ids)->whereDate('date', today())->pluck('status', 'user_id');
         $onLeave = LeaveRequest::with('user:id,name', 'type:id,code,name')->whereIn('user_id', $ids)->where('status', 'approved')
@@ -67,8 +67,8 @@ class HrController extends Controller
     public function approvals(Request $request)
     {
         $me = $request->user();
-        abort_unless($me->isAdmin() || $me->allows('approve_leaves'), 403);
-        $ids = User::visibleTo($me)->when(! LeaveService::canApprove($me, $me), fn ($q) => $q->whereKeyNot($me->id))->pluck('id');
+        abort_unless($me->canHr() || $me->allows('approve_leaves'), 403);
+        $ids = User::hrVisibleTo($me)->when(! LeaveService::canApprove($me, $me), fn ($q) => $q->whereKeyNot($me->id))->pluck('id');
 
         return view('hr.approvals', [
             'leaves' => LeaveRequest::with('user:id,name', 'type')->whereIn('user_id', $ids)->where('status', 'pending')->orderBy('from_date')->get(),
