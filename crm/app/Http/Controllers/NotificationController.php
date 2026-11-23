@@ -24,13 +24,15 @@ class NotificationController extends Controller
         $title = match ($d['kind'] ?? '') {
             'followup_soon' => __('Follow-up at :t: :firm', ['t' => $d['time'] ?? '', 'firm' => $d['firm'] ?? '']),
             'followup_missed' => __('Missed follow-up: :firm', ['firm' => $d['firm'] ?? '']),
+            'new_lead' => __('New lead: :firm', ['firm' => $d['firm'] ?? '']),
+            'lead_assigned' => __('New lead given to you: :firm', ['firm' => $d['firm'] ?? '']),
             'wa_urgent' => __('Urgent WhatsApp: :name', ['name' => $d['name'] ?? '']),
             'bot_handoff' => __('Client wants to talk to you: :name', ['name' => $d['name'] ?? '']),
             default => $n ? __('New alert') : null,
         };
 
         return response()->json(['count' => $u->unreadNotifications()->count(), 'id' => $n?->id, 'title' => $title,
-            'loud' => in_array($d['kind'] ?? '', ['followup_soon', 'followup_missed', 'wa_urgent', 'bot_handoff', 'new_lead'], true),
-            'url' => isset($d['lead_id']) ? route('leads.show', $d['lead_id']) : route('notifications')]);
+            'loud' => in_array($d['kind'] ?? '', ['followup_soon', 'followup_missed', 'wa_urgent', 'bot_handoff', 'new_lead', 'lead_assigned'], true),
+            'url' => ($d['kind'] ?? '') === 'new_lead' && $u->canManage() ? route('leads.incoming') : (isset($d['lead_id']) ? route('leads.show', $d['lead_id']) : route('notifications'))]);
     }
 }

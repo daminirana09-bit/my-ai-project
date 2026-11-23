@@ -192,6 +192,8 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('role:manage')->group(function () {
+        Route::get('/new-leads', [\App\Http\Controllers\IncomingLeadsController::class, 'index'])->name('leads.incoming');
+        Route::post('/new-leads/assign', [\App\Http\Controllers\IncomingLeadsController::class, 'assign'])->name('leads.incoming.assign');
         Route::get('/clashes', [ClashController::class, 'index'])->name('clashes.index');
         Route::get('/campaigns', [CampaignController::class, 'index'])->name('campaigns.index');
         Route::get('/campaigns/new', [CampaignController::class, 'create'])->name('campaigns.create');

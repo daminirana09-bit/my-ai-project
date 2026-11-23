@@ -113,6 +113,9 @@ class WhatsAppTest extends CrmTestCase
 
     public function test_company_number_gives_new_lead_to_rep_with_fewest(): void
     {
+        $c = \App\Models\CompanySetting::current(); // this company gives new leads out automatically (Automations)
+        $c->update(['automations' => array_merge($c->automations ?? [], ['auto_assign_new_leads' => true])]);
+        \App\Models\CompanySetting::forget();
         Lead::create(['firm_name' => 'x', 'status' => 'new', 'owner_id' => $this->repA->id, 'created_via' => 'whatsapp']);
         $this->hook('1009', '919876500003', 'Hi');
         $owner = Lead::where('phone_hash', Lead::hashPhone('9876500003'))->value('owner_id');
@@ -313,6 +316,9 @@ class WhatsAppTest extends CrmTestCase
 
     public function test_website_form_creates_lead_once(): void
     {
+        $c = \App\Models\CompanySetting::current(); // this company gives new leads out automatically (Automations)
+        $c->update(['automations' => array_merge($c->automations ?? [], ['auto_assign_new_leads' => true])]);
+        \App\Models\CompanySetting::forget();
         $url = '/webhook/lead/'.str_repeat('a', 40);
         $this->post('/webhook/lead/'.str_repeat('b', 40), ['name' => 'X', 'phone' => '9811122222'])->assertNotFound();
         $this->postJson($url, ['name' => 'Ravi Kumar', 'phone' => '98111 22222', 'firm' => 'Ravi Pharma', 'message' => 'Need PCD'])->assertOk()->assertJson(['ok' => true]);

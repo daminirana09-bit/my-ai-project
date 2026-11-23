@@ -24,7 +24,7 @@ class DialerController extends Controller
         $base = Lead::where('owner_id', $me->id)->whereIn('status', ['new', 'contacted', 'interested', 'quote_sent', 'negotiation'])
             ->whereNotNull('phone_hash')->whereNotIn('id', $skip ?: [0]);
         $due = (clone $base)->whereDate('next_follow_up_on', '<=', today())->orderBy('next_follow_up_on')->orderByRaw('next_follow_up_time is null')->orderBy('next_follow_up_time')->limit(100)->get();
-        $fresh = (clone $base)->whereNull('last_contact_at')->whereNotIn('id', $due->pluck('id')->all() ?: [0])->latest()->limit(100)->get();
+        $fresh = (clone $base)->whereNull('last_contact_at')->whereNotIn('id', $due->pluck('id')->all() ?: [0])->latest()->latest('id')->limit(100)->get();
         $rest = (clone $base)->whereNotIn('id', $due->pluck('id')->merge($fresh->pluck('id'))->all() ?: [0])
             ->where(fn ($q) => $q->whereNull('next_follow_up_on')->orWhereDate('next_follow_up_on', '>', today()))
             ->where(fn ($q) => $q->whereNull('last_contact_at')->orWhere('last_contact_at', '<', now()->subDays(3)))

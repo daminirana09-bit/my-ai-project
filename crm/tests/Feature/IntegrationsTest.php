@@ -60,6 +60,9 @@ class IntegrationsTest extends CrmTestCase
 
     public function test_indiamart_fetch_creates_tagged_assigned_leads_and_never_duplicates(): void
     {
+        $c = \App\Models\CompanySetting::current(); // this company gives new leads out automatically (Automations)
+        $c->update(['automations' => array_merge($c->automations ?? [], ['auto_assign_new_leads' => true])]);
+        \App\Models\CompanySetting::forget();
         $this->on('indiamart', ['crm_key' => 'k1'], ['extra_tags' => 'PCD']);
         Http::fake(['mapi.indiamart.com/*' => Http::response(['CODE' => 200, 'STATUS' => 'SUCCESS', 'TOTAL_RECORDS' => 2, 'RESPONSE' => [
             $this->indiamartRow('111', '+91-9876500001'),

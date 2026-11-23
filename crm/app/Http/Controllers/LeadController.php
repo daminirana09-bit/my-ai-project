@@ -170,6 +170,9 @@ class LeadController extends Controller
         $lead->update(['owner_id' => $to->id]);
         $this->log($lead, $me, 'assign', null, ($from ?: '—').' → '.$to->name);
         AuditLog::record('lead.assign', "lead:{$lead->id}", ['to' => $to->id]);
+        if ($to->id !== $me->id) {
+            $to->notify(new \App\Notifications\HrAlert('lead_assigned', ['lead_id' => $lead->id, 'firm' => $lead->firm_name, 'count' => 1, 'by' => $me->name]));
+        }
 
         return back()->with('ok', __('Lead assigned to :name.', ['name' => $to->name]));
     }

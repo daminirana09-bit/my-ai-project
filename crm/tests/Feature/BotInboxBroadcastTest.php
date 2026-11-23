@@ -96,6 +96,9 @@ class BotInboxBroadcastTest extends CrmTestCase
 
     public function test_new_client_gets_welcome_menu_and_details_go_into_the_lead(): void
     {
+        $c = \App\Models\CompanySetting::current(); // this company gives new leads out automatically (Automations)
+        $c->update(['automations' => array_merge($c->automations ?? [], ['auto_assign_new_leads' => true])]);
+        \App\Models\CompanySetting::forget();
         $this->bot();
         $this->hook('1009', '919876500002', 'Hello')->assertOk();
         $sent = $this->botSent();

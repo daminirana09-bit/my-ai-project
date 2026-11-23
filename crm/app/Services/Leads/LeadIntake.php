@@ -115,7 +115,7 @@ class LeadIntake
     {
         $to = $lead->owner_id ? User::active()->whereKey($lead->owner_id)->get() : collect();
         if ($to->isEmpty()) {
-            $to = User::active()->where('role', 'admin')->get();
+            $to = User::active()->whereIn('role', ['admin', 'manager'])->get();
         }
         Notification::send($to, new NewLeadArrived($lead, $source, $again));
     }

@@ -36,7 +36,7 @@ class TranslationsTest extends TestCase
         $labels = array_merge($labels, array_values(\App\Services\Calls\Telephony::PROVIDERS), array_values(\App\Services\Calls\Sms::PROVIDERS),
             array_values(\App\Models\FollowupRule::CHANNELS), array_values(\App\Models\Hub\HubLicence::STATUSES), array_values(\App\Models\Hub\HubPayment::METHODS),
             array_values(\App\Services\Licence\LicenceManager::STATES), array_values(\App\Services\Licence\LicenceManager::HUB_FILTERS),
-            array_values(\App\Services\Licence\ProductKey::STATES));
+            array_values(\App\Services\Licence\ProductKey::STATES), array_values(\App\Http\Controllers\IncomingLeadsController::VIA));
         // Lead score reasons are saved untranslated and shown in each person's language.
         preg_match_all('/\$add\(\'([^\']+)\'/', file_get_contents(app_path('Services/LeadScorer.php')), $m);
         $this->assertNotEmpty($m[1]);

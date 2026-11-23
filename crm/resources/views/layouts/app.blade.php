@@ -38,7 +38,11 @@
 
       <span class="sb-grp">{{ __('Sales') }}</span>
       <a class="sb-link {{ $on('dialer') }}" href="{{ route('dialer') }}"><x-icon name="phone"/>{{ __('Calling list') }}</a>
-      <a class="sb-link {{ $on('leads.*') }}" href="{{ route('leads.index') }}"><x-icon name="leads"/><span class="sp">{{ __('Leads') }}</span>@if($myFollowUps)<span class="count soft" title="{{ __('Follow-ups due') }}">{{ $myFollowUps }}</span>@endif</a>
+      @if($me->canManage())
+        @php $newWaiting = \App\Http\Controllers\IncomingLeadsController::waitingCount(); @endphp
+        <a class="sb-link {{ $on('leads.incoming') }}" href="{{ route('leads.incoming') }}"><x-icon name="bolt"/><span class="sp">{{ __('New leads') }}</span>@if($newWaiting)<span class="count">{{ $newWaiting }}</span>@endif</a>
+      @endif
+      <a class="sb-link {{ $on('leads.index', 'leads.show', 'leads.create', 'leads.edit', 'leads.import') }}" href="{{ route('leads.index') }}"><x-icon name="leads"/><span class="sp">{{ __('Leads') }}</span>@if($myFollowUps)<span class="count soft" title="{{ __('Follow-ups due') }}">{{ $myFollowUps }}</span>@endif</a>
       <a class="sb-link {{ $on('customers.*') }}" href="{{ route('customers.index') }}"><x-icon name="customers"/>{{ __('Customers') }}</a>
       <a class="sb-link {{ $on('tasks.*') }}" href="{{ route('tasks.index') }}"><x-icon name="tasks"/><span class="sp">{{ __('Tasks') }}</span>@if($myTasksDue)<span class="count">{{ $myTasksDue }}</span>@endif</a>
       <a class="sb-link {{ $on('quotes.*') }}" href="{{ route('quotes.index') }}"><x-icon name="audit"/>{{ __('Quotations') }}</a>

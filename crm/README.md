@@ -13,6 +13,8 @@ One installation per company. Each company sets its own name, logo, timings and 
 - **Leads:** status + hot/warm/cold, search (name, city, GSTIN, full phone, full email),
   filters, call/WhatsApp/visit log, follow-ups, tasks per client, one-click **Excel/CSV
   import and export** (Google Sheets via downloaded .xlsx/.csv).
+- **New leads inbox:** every new enquiry from every platform waits for the admin and managers with its
+  exact time, platform and full details; they give it to someone in the team (one or many at once).
 - **Customers:** won leads with orders, business and reorder alert (no order in 30 days).
 - **Products:** composition, form, packing, category, rate, MOQ, HSN, GST; Excel import/export.
 - **Tasks:** for self or team, priority, due date, status (pending / in progress / complete).

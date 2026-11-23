@@ -156,6 +156,17 @@ Reference, walk-in, exhibition, cold call and Google Maps leads are added by the
 source and, for a reference, fill "Referred by". Any lead can have tags (comma separated) and the
 lead list filters by source and by tag.
 
+### New leads: the admin and managers give them out
+
+Every new enquiry, from any platform (website, IndiaMART, TradeIndia, Facebook, Google, pharma portals,
+WhatsApp company number, email…), first waits on **New leads** (sidebar; the number shows how many are
+waiting). Only the admin and managers see it. Each row shows the date and exact time it came in, the
+platform (and ad campaign), the client's name, firm, city, phone (call / WhatsApp), email and requirement.
+Choose a person and **Give** — or tick many and give them together. That person gets an alert and the lead
+appears in their Leads. Managers can give leads only to their own team. To give leads out automatically
+instead, switch on *Give new leads out automatically* under Automations, or choose people per platform
+under Integrations.
+
 ### Website enquiry form
 
 The Lead integrations page shows a private link like `https://crm.company.com/webhook/lead/XXXX`

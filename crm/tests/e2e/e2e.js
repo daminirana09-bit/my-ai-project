@@ -285,6 +285,13 @@ await Promise.all([p.waitForNavigation(),p.click('form button.p')]);expect(await
  await p.selectOption('#provider','other');await p.selectOption('#sms_provider','none');await Promise.all([p.waitForNavigation(),p.click('form[action$="/calling"] button.p')]);
  expect(await has(p,'flash ok')&&await has(p,'/webhook/calls/other/'),'calling settings saved with receiving link');
  rr=await p.goto(B+'/subscription');expect(rr.status()===200,'subscription page opens');
+ // A website enquiry waits in New leads (exact time, platform, details) and is given to Sohan
+ await p.goto(B+'/integrations');const formUrl=(await p.locator('p.secret.sm',{hasText:'/webhook/lead/'}).first().textContent()).trim();
+ rr=await p.request.post(formUrl,{form:{name:'E2E Web Client',phone:'+91 98111 00055',firm:'E2E Web Pharma',city:'Indore',product:'Derma range',message:'Send price list',utm_source:'google',utm_medium:'cpc',utm_campaign:'e2e'},headers:{Accept:'application/json'}});
+ expect(rr.status()===200,'website enquiry accepted');
+ rr=await p.goto(B+'/new-leads');expect(rr.status()===200&&await has(p,'E2E Web Pharma')&&(await has(p,'9811100055')||await has(p,'98111 00055'))&&await has(p,'Google Ads')&&/\d{2}:\d{2}:\d{2} [AP]M/.test(await p.content()),'new lead waits with time, platform and phone');
+ const row=p.locator('tr',{hasText:'E2E Web Pharma'});await row.locator('select').selectOption({label:'Sohan Rep'});
+ await Promise.all([p.waitForNavigation(),row.locator('button').click()]);expect(await has(p,'flash ok')&&await has(p,'Sohan Rep'),'new lead given to Sohan');
  rr=await p.goto(B+'/licence');expect(rr.status()===200&&await has(p,'Trying out on this computer'),'licence page opens (no key needed on this computer)');
  await p.goto(B+'/leads/new');await p.fill('#firm_name','Dialer Firm');await p.fill('#phone','+91 98111 00077');await p.fill('#city','Ujjain');await p.selectOption('#owner_id',{label:'Sohan Rep'});
  await Promise.all([p.waitForNavigation(),p.click('form button.p')]);expect(/\/leads\/\d+$/.test(p.url()),'lead for the calling list');
@@ -298,14 +305,15 @@ await Promise.all([p.waitForNavigation(),p.click('form button.p')]);expect(await
  rr=await p.goto(B+'/hr/employees');expect(rr.status()===200,'HR sees employees');rr=await p.goto(B+'/hr/payroll');expect(rr.status()===200,'HR runs payroll');
  rr=await p.goto(B+'/attendance/today');expect(rr.status()===200,'HR sees attendance');
  await p.goto(B+'/hr');await logout(p);
- await login(p,'sohan@e2e.in');rr=await p.goto(B+'/dialer');expect(rr.status()===200&&await has(p,'Dialer Firm'),'calling list shows the lead');
+ await login(p,'sohan@e2e.in');rr=await p.goto(B+'/new-leads');expect(rr.status()===403,'rep cannot open New leads');
+ await p.goto(B+'/leads');expect(await has(p,'E2E Web Pharma'),'rep sees the lead given to him');rr=await p.goto(B+'/dialer');expect(rr.status()===200&&await has(p,'Dialer Firm'),'calling list shows the lead');
  await p.check('input[name="outcome"][value="not_picked"]');await p.fill('#d_note','E2E no answer');await Promise.all([p.waitForNavigation(),p.click('form[action*="/dialer/"][action$="/log"] button.p')]);
  expect(await has(p,'flash ok'),'call result saved, next client');
  const poll=await p.request.get(B+'/notifications/poll');expect(poll.status()===200&&typeof (await poll.json()).count==='number','alerts poll');
  await p.goto(B+'/leads');await Promise.all([p.waitForNavigation(),p.click('a:has-text("Dialer Firm")')]);expect(await has(p,'Lead score')&&await has(p,'E2E no answer'),'lead shows score and the call');
  {const m=await newPage({width:390,height:844});await login(m.p,'sohan@e2e.in');for(const u of ['/dialer','/']){await m.p.goto(B+u);const o=await overflow(m.p);expect(o<=0,'mobile overflow '+u+' '+o)}await m.c.close();}
  await logout(p);
- {const m=await newPage({width:390,height:844});await login(m.p,'owner@e2e.in');for(const u of ['/calling','/followups','/subscription']){await m.p.goto(B+u);const o=await overflow(m.p);expect(o<=0,'mobile overflow '+u+' '+o)}await m.c.close();}
+ {const m=await newPage({width:390,height:844});await login(m.p,'owner@e2e.in');for(const u of ['/calling','/followups','/subscription','/new-leads','/new-leads?show=assigned']){await m.p.goto(B+u);const o=await overflow(m.p);expect(o<=0,'mobile overflow '+u+' '+o)}await m.c.close();}
  step();}
 const r404=await p.goto(B+'/nope-page');expect(r404.status()===404&&await has(p,'Solvix Web'),'own 404 page with credit');
 await b.close();

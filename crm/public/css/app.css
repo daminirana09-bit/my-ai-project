@@ -401,3 +401,8 @@ audio.rec{width:100%;max-width:340px;height:34px;margin-top:6px}
 .seg.d4{stroke:var(--warn)}.sw.d4{background:var(--warn)}
 .seg.d5{stroke:var(--muted)}.sw.d5{background:var(--muted)}
 .item .bar.good{background:var(--good)}
+/* New leads page */
+.nowrap{white-space:nowrap}
+table.incoming td{vertical-align:top}
+table.incoming select{min-width:120px}
+.card.bulk .row{align-items:center;flex-wrap:wrap}

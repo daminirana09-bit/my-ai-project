@@ -131,7 +131,7 @@ class Lead extends Model
 
     public function isVisibleTo(User $user): bool
     {
-        return $user->isAdmin() || $user->canSeeUser($this->owner_id);
+        return $user->isAdmin() || $user->canSeeUser($this->owner_id) || ($this->owner_id === null && $user->isManager());
     }
 
     /** Tags shown on the lead: the source first, then the rest, no repeats. */

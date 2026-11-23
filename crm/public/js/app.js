@@ -83,3 +83,10 @@ document.addEventListener('submit', function (e) {
   setInterval(check, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
 })();
+
+// "Tick all": a checkbox with data-check-all="class" ticks every checkbox with that class.
+document.addEventListener('change', (e) => {
+  const all = e.target.closest('[data-check-all]');
+  if (!all) return;
+  document.querySelectorAll('input[type="checkbox"].' + all.dataset.checkAll).forEach((c) => { c.checked = all.checked; });
+});
