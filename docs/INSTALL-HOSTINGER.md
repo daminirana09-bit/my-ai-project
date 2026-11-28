@@ -329,6 +329,31 @@ them the receiving link shown; (3) **API link**: if the portal gives you a lead 
 `{from}` and `{to}` where the dates go and the CRM fetches it every few minutes. IndiaMART, TradeIndia,
 JustDial, Meta (Facebook & Instagram) lead ads and Google Ads work as in section 7.
 
+## 18b. Field team (MR): daily reports, tour plan, doctors and samples
+
+Sidebar → **Field work**. Admin → **Field work settings**: switch *Our MRs meet doctors and chemists* on
+(doctor/chemist list, samples, coverage) or off (the daily report lists your clients), set the visits a month
+for class A / B / C, and the 7 PM reminder.
+
+- **Doctors & chemists**: each MR's doctors, chemists, stockists and hospitals (speciality, class, area,
+  phone — encrypted), added one by one or from Excel/CSV (Type, Name, Speciality, Class, Clinic, Area, City,
+  Phone, Email). The list shows this month's visits against the target, e.g. 2 / 4.
+- **Daily report (DCR)**: on the phone, the MR adds each visit (doctor/chemist from the list, a client, or
+  someone new), products talked about, samples given, order booked (POB) and remarks; the location is saved
+  with the visit. Client check-ins of the day are offered with one tap. Then the area, joint work, remarks and
+  tomorrow's plan, and **Send to manager**. Reports can be written for today and the last 3 days.
+- **Team daily reports** (managers): who sent, visits, orders; open a report, **Approve** or **Send back**
+  with a note. At 7 PM MRs who worked and have not sent get a reminder; at 10 AM managers hear who did not send
+  yesterday's report (working days, not on leave).
+- **Tour plan**: the month's plan (area, doctors to meet, with whom), sent to and approved by the manager; the
+  day's plan shows on the daily report.
+- **Samples**: managers give samples to MRs; samples noted in a daily report go down by themselves; nobody
+  can give more than they have.
+- **Field report** (managers): per MR for the month — reports sent, days missed, visits (doctors, chemists,
+  stockists, clients), visits a day, orders, samples and coverage %; Excel.
+
+The HR role does not see any of this (it is client data).
+
 ## 19. Licence key (one-time sale)
 
 Every copy of the CRM needs a **licence key** from Solvix Web for the company's website. Without it the

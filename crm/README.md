@@ -29,6 +29,9 @@ One installation per company. Each company sets its own name, logo, timings and 
 - **WhatsApp inbox (Meta Cloud API):** each salesperson their own number; chats come in
   through a signed webhook; the client's language and request are detected and ready replies
   are offered in that language (14 Indian languages, editable under Ready replies).
+- **Field team (MR):** doctor/chemist/stockist list with A/B/C class and monthly visit targets, daily call
+  report (DCR) with products, samples and orders, manager approval, reminders for missing reports, monthly
+  tour plan with approval, sample stock per MR, field report with coverage and Excel.
 - **Team tracking:** punch and client-visit check-ins with location (no background tracking),
   far-from-client flags, each person's day as a timeline with a Google Maps route, team summary.
 - **Auto follow-ups (WhatsApp, email, SMS):** rules for due follow-ups, unanswered quotations, quiet leads,

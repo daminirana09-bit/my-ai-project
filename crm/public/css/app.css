@@ -406,3 +406,9 @@ audio.rec{width:100%;max-width:340px;height:34px;margin-top:6px}
 table.incoming td{vertical-align:top}
 table.incoming select{min-width:120px}
 .card.bulk .row{align-items:center;flex-wrap:wrap}
+/* Field work */
+.dcr-visit small{display:block}
+input.qty{max-width:90px}
+tr.muted-row td{opacity:.6}
+table.tour input,table.tour select{min-width:110px}
+[hidden]{display:none!important}

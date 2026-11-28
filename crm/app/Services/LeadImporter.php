@@ -104,20 +104,21 @@ class LeadImporter
                 continue;
             }
 
+            $cut = fn ($v, int $n) => $v === null || $v === '' ? null : mb_substr(trim((string) $v), 0, $n); // never longer than the column
             Lead::create([
-                'firm_name' => ($data['firm_name'] ?? null) ?: (($data['contact_name'] ?? null) ?: (string) ($data['phone'] ?? '')),
-                'contact_name' => $data['contact_name'] ?? null,
+                'firm_name' => $cut(($data['firm_name'] ?? null) ?: (($data['contact_name'] ?? null) ?: (string) ($data['phone'] ?? '')), 255),
+                'contact_name' => $cut($data['contact_name'] ?? null, 255),
                 'phone' => isset($data['phone']) ? (string) $data['phone'] : null,
                 'email' => $data['email'] ?? null,
-                'city' => $data['city'] ?? null,
-                'state' => $data['state'] ?? null,
-                'gstin' => $data['gstin'] ?? null,
-                'source' => ($data['source'] ?? null) ?: 'Import',
-                'client_type' => $data['client_type'] ?? null,
-                'requirement' => $data['requirement'] ?? null,
+                'city' => $cut($data['city'] ?? null, 255),
+                'state' => $cut($data['state'] ?? null, 255),
+                'gstin' => $cut($data['gstin'] ?? null, 20),
+                'source' => $cut($data['source'] ?? null, 100) ?: 'Import',
+                'client_type' => $cut($data['client_type'] ?? null, 100),
+                'requirement' => $cut($data['requirement'] ?? null, 255),
                 'status' => $this->status($data['status'] ?? null),
                 'temperature' => $this->temperature($data['temperature'] ?? null),
-                'expected_value' => is_numeric(str_replace([',', '₹'], '', (string) ($data['expected_value'] ?? ''))) ? str_replace([',', '₹'], '', (string) $data['expected_value']) : null,
+                'expected_value' => (fn ($v) => is_numeric($v) && (float) $v >= 0 && (float) $v <= 9999999999 ? $v : null)(str_replace([',', '₹', ' '], '', (string) ($data['expected_value'] ?? ''))),
                 'next_follow_up_on' => $this->date($data['next_follow_up_on'] ?? null),
                 'notes' => $data['notes'] ?? null,
                 'tags' => collect(explode(',', (string) ($data['tags'] ?? '')))->map(fn ($t) => mb_substr(trim((string) $t), 0, 40))->filter()->unique()->take(12)->values()->all() ?: null,

@@ -128,7 +128,7 @@ class HubController extends Controller implements \Illuminate\Routing\Controller
     public function savePlan(Request $request, ?HubPlan $plan = null)
     {
         $data = $request->validate(['name' => ['required', 'string', 'max:60'], 'price_monthly' => ['nullable', 'numeric', 'min:0', 'max:10000000'],
-            'price_yearly' => ['nullable', 'numeric', 'min:0', 'max:100000000'], 'max_users' => ['nullable', 'integer', 'min:1', 'max:100000'], 'features' => ['nullable', 'string', 'max:500']]);
+            'price_yearly' => ['nullable', 'numeric', 'min:0', 'max:99999999'], 'max_users' => ['nullable', 'integer', 'min:1', 'max:100000'], 'features' => ['nullable', 'string', 'max:500']]);
         $values = $data + ['active' => $plan ? $request->boolean('active') : true];
         if ($plan && ((float) $plan->price_monthly !== (float) ($data['price_monthly'] ?? 0) || (float) $plan->price_yearly !== (float) ($data['price_yearly'] ?? 0))) {
             $values += ['razorpay_plan_monthly' => null, 'razorpay_plan_yearly' => null]; // a new price needs a new Razorpay plan

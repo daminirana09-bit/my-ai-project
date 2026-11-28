@@ -71,6 +71,21 @@
         <a class="sb-link {{ $on('replies.*') }}" href="{{ route('replies.index') }}"><x-icon name="globe"/>{{ __('Ready replies') }}</a>
       @endif
 
+
+      @php $fieldDoctors = \App\Models\CompanySetting::current()?->fieldDoctors(); @endphp
+      <span class="sb-grp">{{ __('Field work') }}</span>
+      <a class="sb-link {{ $on('dcr', 'dcr.view') }}" href="{{ route('dcr') }}"><x-icon name="note"/>{{ __('Daily report') }}</a>
+      <a class="sb-link {{ $on('tour', 'tour.view') }}" href="{{ route('tour') }}"><x-icon name="calendar"/>{{ __('Tour plan') }}</a>
+      @if($fieldDoctors)
+        <a class="sb-link {{ $on('field.contacts*') }}" href="{{ route('field.contacts') }}"><x-icon name="users"/>{{ __('Doctors & chemists') }}</a>
+        <a class="sb-link {{ $on('samples') }}" href="{{ route('samples') }}"><x-icon name="briefcase"/>{{ __('Samples') }}</a>
+      @endif
+      @if($me->canManage())
+        @php $dcrWaiting = \App\Models\DailyReport::where('status', 'submitted')->whereIn('user_id', \App\Models\User::visibleTo($me)->whereKeyNot($me->id)->select('id'))->count(); @endphp
+        <a class="sb-link {{ $on('dcr.team') }}" href="{{ route('dcr.team') }}"><x-icon name="check"/><span class="sp">{{ __('Team daily reports') }}</span>@if($dcrWaiting)<span class="count">{{ $dcrWaiting }}</span>@endif</a>
+        <a class="sb-link {{ $on('tour.team') }}" href="{{ route('tour.team') }}"><x-icon name="route"/>{{ __('Team tour plans') }}</a>
+        <a class="sb-link {{ $on('reports.field') }}" href="{{ route('reports.field') }}"><x-icon name="analytics"/>{{ __('Field report') }}</a>
+      @endif
       @endunless
 
       <span class="sb-grp">{{ __('HR & attendance') }}</span>
@@ -111,6 +126,7 @@
         <a class="sb-link {{ $on('automations') }}" href="{{ route('automations') }}"><x-icon name="bolt"/>{{ __('Automations') }}</a>
         <a class="sb-link {{ $on('masters.*') }}" href="{{ route('masters.index') }}"><x-icon name="list"/>{{ __('Masters') }}</a>
         <a class="sb-link {{ $on('settings') }}" href="{{ route('settings') }}"><x-icon name="settings"/>{{ __('Company settings') }}</a>
+        <a class="sb-link {{ $on('field.settings') }}" href="{{ route('field.settings') }}"><x-icon name="route"/>{{ __('Field work settings') }}</a>
         <a class="sb-link {{ $on('licence.product') }}" href="{{ route('licence.product') }}"><x-icon name="lock"/>{{ __('Licence') }}</a>
         @if(app(\App\Services\Licence\LicenceManager::class)->configured())<a class="sb-link {{ $on('subscription') }}" href="{{ route('subscription') }}"><x-icon name="rupee"/>{{ __('Subscription') }}</a>@endif
         <a class="sb-link {{ $on('audit') }}" href="{{ route('audit') }}"><x-icon name="audit"/>{{ __('Activity log') }}</a>

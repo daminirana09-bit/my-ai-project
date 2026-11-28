@@ -52,13 +52,13 @@ class QuoteController extends Controller
         $data = $request->validate([
             'lead_id' => ['required', 'integer'],
             'valid_days' => ['required', 'integer', 'min:1', 'max:180'],
-            'freight' => ['nullable', 'numeric', 'min:0'],
+            'freight' => ['nullable', 'numeric', 'min:0', 'max:99999999'],
             'terms' => ['nullable', 'string', 'max:2000'],
             'items' => ['required', 'array', 'max:'.self::LINES],
             'items.*.product_id' => ['nullable', 'integer'],
             'items.*.description' => ['nullable', 'string', 'max:255'],
             'items.*.qty' => ['nullable', 'integer', 'min:1', 'max:100000000'],
-            'items.*.rate' => ['nullable', 'numeric', 'min:0'],
+            'items.*.rate' => ['nullable', 'numeric', 'min:0', 'max:99999999'],
             'items.*.discount_percent' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'items.*.gst_percent' => ['nullable', 'numeric', 'min:0', 'max:28'],
         ]);
@@ -82,6 +82,9 @@ class QuoteController extends Controller
         $subtotal = round(array_sum(array_column($lines, 'amount')), 2);
         $gstTotal = round(array_sum(array_map(fn ($l) => $l['amount'] * $l['gst_percent'] / 100, $lines)), 2);
         $freight = round((float) ($data['freight'] ?? 0), 2);
+        if ($subtotal + $gstTotal + $freight > 9999999999) {
+            return back()->withInput()->withErrors(['items' => __('The quotation total is too large. Check the quantities and rates.')]);
+        }
 
         $quote = DB::transaction(function () use ($lead, $me, $data, $lines, $subtotal, $gstTotal, $freight) {
             $q = Quote::create(['number' => Quote::nextNumber(), 'lead_id' => $lead->id, 'user_id' => $me->id, 'quote_date' => today(),

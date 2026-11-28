@@ -43,7 +43,7 @@ class TargetController extends Controller
     {
         $me = $request->user();
         $month = $this->month($request);
-        $data = $request->validate(['targets' => ['array'], 'targets.*' => ['nullable', 'numeric', 'min:0']]);
+        $data = $request->validate(['targets' => ['array'], 'targets.*' => ['nullable', 'numeric', 'min:0', 'max:9999999999']]);
         foreach ($data['targets'] ?? [] as $userId => $amount) {
             if (! $me->canSeeUser($userId)) {
                 continue;
@@ -67,7 +67,7 @@ class TargetController extends Controller
             'user_id' => ['nullable', 'integer'],
             'lead_id' => ['nullable', 'integer'],
             'invoice_no' => ['nullable', 'string', 'max:50'],
-            'amount' => ['required', 'numeric', 'min:1'],
+            'amount' => ['required', 'numeric', 'min:1', 'max:9999999999'],
             'sale_date' => ['required', 'date'],
             'status' => ['required', Rule::in(array_keys(Sale::STATUSES))],
             'note' => ['nullable', 'string', 'max:255'],

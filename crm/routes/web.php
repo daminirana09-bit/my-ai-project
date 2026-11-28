@@ -64,6 +64,29 @@ Route::middleware('auth')->group(function () {
     Route::post('/leads/{lead}/activity', [LeadController::class, 'activity'])->name('leads.activity');
     Route::post('/leads/{lead}/call', [\App\Http\Controllers\CallController::class, 'call'])->middleware('throttle:20,1')->name('leads.call');
     Route::get('/calls/{activity}/recording', [\App\Http\Controllers\CallController::class, 'recording'])->name('calls.recording');
+    // Field team (MR): daily reports, tour plan, doctors & chemists, samples
+    Route::get('/dcr', [\App\Http\Controllers\Field\DailyReportController::class, 'show'])->name('dcr');
+    Route::post('/dcr/{date}/visits', [\App\Http\Controllers\Field\DailyReportController::class, 'addEntry'])->where('date', '\d{4}-\d{2}-\d{2}')->middleware('throttle:60,1')->name('dcr.entry');
+    Route::delete('/dcr/visits/{entry}', [\App\Http\Controllers\Field\DailyReportController::class, 'removeEntry'])->name('dcr.entry.remove');
+    Route::post('/dcr/{date}', [\App\Http\Controllers\Field\DailyReportController::class, 'save'])->where('date', '\d{4}-\d{2}-\d{2}')->name('dcr.save');
+    Route::get('/dcr/team', [\App\Http\Controllers\Field\DailyReportController::class, 'team'])->middleware('role:manage')->name('dcr.team');
+    Route::get('/dcr/report/{report}', [\App\Http\Controllers\Field\DailyReportController::class, 'view'])->name('dcr.view');
+    Route::post('/dcr/report/{report}/review', [\App\Http\Controllers\Field\DailyReportController::class, 'review'])->middleware('role:manage')->name('dcr.review');
+    Route::get('/tour', [\App\Http\Controllers\Field\TourPlanController::class, 'show'])->name('tour');
+    Route::post('/tour', [\App\Http\Controllers\Field\TourPlanController::class, 'save'])->name('tour.save');
+    Route::get('/tour/team', [\App\Http\Controllers\Field\TourPlanController::class, 'team'])->middleware('role:manage')->name('tour.team');
+    Route::get('/tour/plan/{plan}', [\App\Http\Controllers\Field\TourPlanController::class, 'view'])->name('tour.view');
+    Route::post('/tour/plan/{plan}/review', [\App\Http\Controllers\Field\TourPlanController::class, 'review'])->middleware('role:manage')->name('tour.review');
+    Route::get('/field/contacts', [\App\Http\Controllers\Field\FieldContactController::class, 'index'])->name('field.contacts');
+    Route::get('/field/contacts/new', [\App\Http\Controllers\Field\FieldContactController::class, 'create'])->name('field.contacts.create');
+    Route::post('/field/contacts', [\App\Http\Controllers\Field\FieldContactController::class, 'store'])->name('field.contacts.store');
+    Route::post('/field/contacts/import', [\App\Http\Controllers\Field\FieldContactController::class, 'import'])->middleware('throttle:10,1')->name('field.contacts.import');
+    Route::get('/field/contacts/{contact}/edit', [\App\Http\Controllers\Field\FieldContactController::class, 'edit'])->name('field.contacts.edit');
+    Route::put('/field/contacts/{contact}', [\App\Http\Controllers\Field\FieldContactController::class, 'update'])->name('field.contacts.update');
+    Route::get('/samples', [\App\Http\Controllers\Field\SampleController::class, 'index'])->name('samples');
+    Route::post('/samples', [\App\Http\Controllers\Field\SampleController::class, 'move'])->middleware('role:manage')->name('samples.move');
+    Route::get('/reports/field', [\App\Http\Controllers\Field\FieldReportController::class, 'index'])->middleware('role:manage')->name('reports.field');
+
     Route::get('/dialer', [\App\Http\Controllers\DialerController::class, 'index'])->name('dialer');
     Route::post('/dialer/{lead}/log', [\App\Http\Controllers\DialerController::class, 'log'])->name('dialer.log');
     Route::post('/dialer/{lead}/skip', [\App\Http\Controllers\DialerController::class, 'skip'])->name('dialer.skip');
@@ -255,6 +278,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/calling', [\App\Http\Controllers\CallController::class, 'settings'])->name('calling');
         Route::post('/calling', [\App\Http\Controllers\CallController::class, 'saveSettings'])->name('calling.update');
         Route::post('/calling/sms-test', [\App\Http\Controllers\CallController::class, 'testSms'])->middleware('throttle:5,1')->name('calling.sms-test');
+        Route::get('/field/settings', [\App\Http\Controllers\Field\FieldReportController::class, 'settings'])->name('field.settings');
+        Route::post('/field/settings', [\App\Http\Controllers\Field\FieldReportController::class, 'saveSettings'])->name('field.settings.update');
         Route::get('/licence', [\App\Http\Controllers\ProductLicenceController::class, 'show'])->name('licence.product');
         Route::post('/licence', [\App\Http\Controllers\ProductLicenceController::class, 'save'])->middleware('throttle:10,1')->name('licence.product.save');
         Route::get('/subscription', [\App\Http\Controllers\SubscriptionController::class, 'show'])->name('subscription');

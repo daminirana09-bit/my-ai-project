@@ -28,4 +28,16 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+        // A value too long or too large for the database (or a wrong date): back to the form with a clear
+        // message instead of an error page. Still written to the log so it can be fixed.
+        $exceptions->render(function (\Illuminate\Database\QueryException $e, Request $request) {
+            $state = (string) ($e->errorInfo[0] ?? (preg_match('/SQLSTATE\[(\w+)\]/', $e->getMessage(), $m) ? $m[1] : $e->getCode()));
+            if (! in_array($state, ['22001', '22003', '22007', '22008', 'HY000'], true) || $request->isMethod('GET') || $request->expectsJson()
+                || ($state === 'HY000' && ! preg_match('/too long|out of range|Incorrect (date|datetime|decimal|integer)/i', $e->getMessage()))) {
+                return null;
+            }
+
+            return redirect()->back()->withInput($request->except(['password', 'password_confirmation', '_token']))
+                ->withErrors(['form' => __('One of the values is too long or too large. Please shorten it and save again.')]);
+        });
     })->create();

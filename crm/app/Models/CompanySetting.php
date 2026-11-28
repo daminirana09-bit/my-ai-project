@@ -10,7 +10,7 @@ class CompanySetting extends Model
         'company_name', 'logo_path', 'address', 'gstin', 'drug_licence_no', 'phone', 'email',
         'office_start', 'office_end', 'lunch_start', 'lunch_end', 'late_grace_minutes',
         'full_day_minutes', 'half_day_minutes', 'weekly_off', 'reps_can_export_own_leads', 'permissions',
-        'whatsapp_config', 'automations', 'lead_capture_token', 'links', 'share_messages', 'mail_config', 'translation_config', 'bot_config', 'hr_config', 'licence', 'hub_config', 'telephony_config', 'sms_config',
+        'whatsapp_config', 'automations', 'lead_capture_token', 'links', 'share_messages', 'mail_config', 'translation_config', 'bot_config', 'hr_config', 'licence', 'hub_config', 'telephony_config', 'sms_config', 'field_config',
     ];
 
     /** Automation switches and their defaults. */
@@ -38,7 +38,7 @@ class CompanySetting extends Model
 
     protected function casts(): array
     {
-        return ['reps_can_export_own_leads' => 'boolean', 'permissions' => 'array', 'whatsapp_config' => 'encrypted:array', 'automations' => 'array', 'links' => 'array', 'share_messages' => 'array', 'mail_config' => 'encrypted:array', 'translation_config' => 'encrypted:array', 'bot_config' => 'array', 'hr_config' => 'array', 'licence' => 'encrypted:array', 'hub_config' => 'encrypted:array', 'telephony_config' => 'encrypted:array', 'sms_config' => 'encrypted:array'];
+        return ['reps_can_export_own_leads' => 'boolean', 'permissions' => 'array', 'whatsapp_config' => 'encrypted:array', 'automations' => 'array', 'links' => 'array', 'share_messages' => 'array', 'mail_config' => 'encrypted:array', 'translation_config' => 'encrypted:array', 'bot_config' => 'array', 'hr_config' => 'array', 'licence' => 'encrypted:array', 'hub_config' => 'encrypted:array', 'telephony_config' => 'encrypted:array', 'sms_config' => 'encrypted:array', 'field_config' => 'array'];
     }
 
     private static ?CompanySetting $cached = null;
@@ -50,6 +50,24 @@ class CompanySetting extends Model
     }
 
     public static function forget(): void { self::$cached = null; }
+
+    /** Field force: the MRs meet doctors and chemists (doctor list, samples, coverage). */
+    public function fieldDoctors(): bool
+    {
+        return (bool) ($this->field_config['doctors'] ?? true);
+    }
+
+    /** Remind MRs in the evening and tell managers next morning about missing daily reports. */
+    public function fieldReminders(): bool
+    {
+        return (bool) ($this->field_config['dcr_reminder'] ?? true);
+    }
+
+    /** Visits a month for a doctor/chemist of this class. */
+    public function fieldVisits(string $class): int
+    {
+        return max(0, (int) (($this->field_config['visits'] ?? [])[$class] ?? ['A' => 4, 'B' => 2, 'C' => 1][$class] ?? 1));
+    }
 
     public function automation(string $key): bool
     {

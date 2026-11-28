@@ -315,6 +315,35 @@ await Promise.all([p.waitForNavigation(),p.click('form button.p')]);expect(await
  await logout(p);
  {const m=await newPage({width:390,height:844});await login(m.p,'owner@e2e.in');for(const u of ['/calling','/followups','/subscription','/new-leads','/new-leads?show=assigned']){await m.p.goto(B+u);const o=await overflow(m.p);expect(o<=0,'mobile overflow '+u+' '+o)}await m.c.close();}
  step();}
+// 13. Field team (MR): doctor list, samples, daily report, approval, tour plan, field report
+{const z=n=>String(n).padStart(2,'0'),now=new Date(),today=`${now.getFullYear()}-${z(now.getMonth()+1)}-${z(now.getDate())}`;
+ await login(p,'sohan@e2e.in');let rr=await p.goto(B+'/field/contacts/new');expect(rr.status()===200,'add doctor page');
+ await p.fill('#f_name','Dr. E2E Kapoor');await p.fill('#f_spec','Dermatologist');await p.selectOption('#f_class','A');await p.fill('#f_area','Vijay Nagar');await p.fill('#f_phone','9826099999');
+ await Promise.all([p.waitForNavigation(),p.click('form button.p')]);expect(await has(p,'Dr. E2E Kapoor')&&await has(p,'0 / 4'),'doctor added with monthly target');
+ await logout(p);
+ await login(p,'mgr@e2e.in');await p.goto(B+'/samples');await p.selectOption('#sm_to',{label:'Sohan Rep'});await p.selectOption('#sm_p',{label:'E2E Pan-D'});await p.fill('#sm_q','20');
+ await Promise.all([p.waitForNavigation(),p.click('form[action$="/samples"] button.p')]);expect(await has(p,'flash ok'),'manager gave samples');await logout(p);
+ await login(p,'sohan@e2e.in');rr=await p.goto(B+'/dcr');expect(rr.status()===200,'daily report opens');
+ await p.selectOption('#v_kind','doctor');await p.selectOption('#v_contact',{label:'Dr. E2E Kapoor · Vijay Nagar'});await p.selectOption('#v_products',{label:'E2E Pan-D'});
+ await p.selectOption('#s_p0',{index:1});await p.fill('#s_q0','5');await p.fill('#v_order','4500');await p.fill('#v_rem','E2E will prescribe');
+ await Promise.all([p.waitForNavigation(),p.click('#add-visit button.p')]);expect(await has(p,'flash ok')&&await has(p,'E2E will prescribe')&&await has(p,'4,500'),'visit added to daily report');
+ expect(await p.locator('#v_name').isHidden(),'only the fields for the chosen kind are shown');
+ await p.fill('#d_area','Vijay Nagar');await p.fill('#d_rem','E2E good day');p.once('dialog',d=>d.accept());
+ await Promise.all([p.waitForNavigation(),p.click('button[name="send"]')]);expect(await has(p,'flash ok')&&(await p.locator('#add-visit').count())===0&&await has(p,'pill warn'),'daily report sent (locked)');
+ await p.goto(B+'/samples');expect(await has(p,'>15<'),'samples balance went down to 15');
+ rr=await p.goto(B+'/tour');const day=await p.locator('input[name^="area["]').first();await day.fill('E2E Palasia');p.once('dialog',d=>d.accept());
+ await Promise.all([p.waitForNavigation(),p.click('form[action$="/tour"] button[name="send"]')]);expect(await has(p,'flash ok'),'tour plan sent');
+ {const m=await newPage({width:390,height:844});await login(m.p,'sohan@e2e.in');for(const u of ['/dcr','/tour','/field/contacts','/field/contacts/new','/samples']){await m.p.goto(B+u);const o=await overflow(m.p);expect(o<=0,'mobile overflow '+u+' '+o)}await m.c.close();}
+ await logout(p);
+ await login(p,'mgr@e2e.in');rr=await p.goto(B+'/dcr/team');expect(rr.status()===200&&await has(p,'Sohan Rep')&&(await p.locator('a[href*="/dcr/report/"]').count())>0,'manager sees the report');
+ await Promise.all([p.waitForNavigation(),p.click('a[href*="/dcr/report/"]')]);expect(await has(p,'Dr. E2E Kapoor')&&await has(p,'E2E good day'),'report details');
+ await Promise.all([p.waitForNavigation(),p.click('button[value="approve"]')]);expect(await has(p,'flash ok'),'report approved');
+ await p.goto(B+'/tour/team');await Promise.all([p.waitForNavigation(),p.click('a[href*="/tour/plan/"]')]);expect(await has(p,'E2E Palasia'),'tour plan visible to manager');
+ await Promise.all([p.waitForNavigation(),p.click('button[value="approve"]')]);expect(await has(p,'flash ok'),'tour plan approved');
+ rr=await p.goto(B+'/reports/field');expect(rr.status()===200&&await has(p,'Sohan Rep'),'field report');
+ const fx=await p.request.get(B+'/reports/field?export=xlsx');expect(fx.status()===200&&(await fx.body()).slice(0,2).toString()==='PK','field report Excel');
+ {const m=await newPage({width:390,height:844});await login(m.p,'mgr@e2e.in');for(const u of ['/dcr/team','/tour/team','/reports/field']){await m.p.goto(B+u);const o=await overflow(m.p);expect(o<=0,'mobile overflow '+u+' '+o)}await m.c.close();}
+ await logout(p);step();}
 const r404=await p.goto(B+'/nope-page');expect(r404.status()===404&&await has(p,'Solvix Web'),'own 404 page with credit');
 await b.close();
 console.log(`\nRUN ${RUN}: ${issues.length?'ISSUES':'OK'}`);issues.forEach(i=>console.log('  '+i));process.exit(issues.length?1:0);

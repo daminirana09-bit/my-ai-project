@@ -14,7 +14,7 @@ class KeepHrOutOfSales
 {
     private const SALES = ['analytics', 'analytics.*', 'automations*', 'availability*', 'calls.*', 'campaigns*', 'catalogue*', 'chatbot*', 'clashes*', 'customers*',
         'dialer*', 'followups*', 'inbox*', 'integrations*', 'leads.*', 'products*', 'quotes*', 'replies*', 'reports.*', 'sales*', 'search', 'share*', 'targets*',
-        'tasks*', 'tracking*', 'whatsapp*'];
+        'tasks*', 'tracking*', 'whatsapp*', 'dcr*', 'tour*', 'field.*', 'samples*'];
 
     public function handle(Request $request, Closure $next): Response
     {

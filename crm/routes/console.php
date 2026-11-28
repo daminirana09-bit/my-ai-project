@@ -85,6 +85,12 @@ Artisan::command('reminders:dispatch', function (\App\Services\Reminders $r) {
     $this->line("Reminders: {$x['soon']}, missed alerts: {$x['missed']}.");
 })->purpose('Follow-up reminders and missed follow-up alerts');
 
+// Daily reports of the field team: evening reminder, morning list of missing reports for managers.
+Artisan::command('dcr:remind {when}', function (\App\Services\FieldReminders $r, string $when) {
+    $n = $when === 'morning' ? $r->morning() : $r->evening();
+    $this->line(($when === 'morning' ? 'Missing yesterday: ' : 'Reminded: ').$n);
+})->purpose('Daily report reminders (evening | morning)');
+
 // Smart lead score for every open lead (also updated after each call or update).
 Artisan::command('leads:score', function (\App\Services\LeadScorer $s) {
     $this->line('Scored: '.$s->run());
@@ -141,5 +147,7 @@ Schedule::call($task('campaigns-due', 'campaigns:due'))->everyMinute()->name('ca
 Schedule::call($task('followups', 'followups:run'))->everyFifteenMinutes()->name('followups')->withoutOverlapping(14);
 Schedule::call($task('licence-check', 'licence:check'))->dailyAt('03:17')->name('licence-check');
 Schedule::call($task('reminders', 'reminders:dispatch'))->everyMinute()->name('reminders')->withoutOverlapping(5);
+Schedule::call($task('dcr-evening', 'dcr:remind', ['when' => 'evening']))->dailyAt('19:07')->name('dcr-evening');
+Schedule::call($task('dcr-morning', 'dcr:remind', ['when' => 'morning']))->dailyAt('10:07')->name('dcr-morning');
 Schedule::call($task('lead-score', 'leads:score'))->dailyAt('02:41')->name('lead-score')->withoutOverlapping(60);
 Schedule::call($task('queue', 'queue:work', ['--stop-when-empty' => true, '--max-time' => 50, '--tries' => 3]))->everyMinute()->name('queue')->withoutOverlapping(5);

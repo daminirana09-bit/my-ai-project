@@ -90,3 +90,14 @@ document.addEventListener('change', (e) => {
   if (!all) return;
   document.querySelectorAll('input[type="checkbox"].' + all.dataset.checkAll).forEach((c) => { c.checked = all.checked; });
 });
+
+// Daily report: show only the fields for the kind of visit chosen.
+(function () {
+  var sw = document.querySelector('[data-kind-switch]');
+  if (!sw) return;
+  var apply = function () {
+    document.querySelectorAll('[data-kind-show]').forEach(function (el) { el.hidden = el.dataset.kindShow !== sw.value; });
+  };
+  sw.addEventListener('change', apply);
+  apply();
+})();
