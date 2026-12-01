@@ -7,6 +7,8 @@ The reference sells an AI calling agent. Solvix CRM does NOT call, so the replay
 CRM screens (demo data): IndiaMART lead lands with its platform tag, auto-assigned to a rep with a new-lead alert
 (in-app notification), after-hours WhatsApp auto reply in the client's language, morning follow-up list.
 The competitor's actions (call at 8:52, rate list on WhatsApp, order 8:58) are part of the story, not a claim.
-Voice: ElevenLabs George — PENDING monthly credits (315 left, needs ~754):
-  npm run voice:timed -- solvix-lead-night --voice JBFqnCBsd6RMkjVDRZzb   (then atempo if over 59 s, and render)
+Voice now: Piper "hi_IN-rohan-medium" (free, offline), voiced line by line from a transliterated copy of voice.txt
+(CRM -> सी आर एम, WhatsApp -> व्हाट्सऐप), length-scale 0.84, 0.2 s pauses. Its training data is the IIT Madras
+IndicTTS set, whose licence terms for commercial use were not verified.
+To switch to George (ElevenLabs, ~754 credits): npm run voice:timed -- solvix-lead-night --voice JBFqnCBsd6RMkjVDRZzb
 Not cloning the reference creator's voice. Music/SFX: Mixkit free licences.

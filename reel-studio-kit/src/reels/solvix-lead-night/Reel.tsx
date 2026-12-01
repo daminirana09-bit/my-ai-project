@@ -3,7 +3,8 @@
 // email/Excel till 10:30 AM -> "Sorry sir". Then the replay with Solvix CRM, on REAL CRM screens (lead with IndiaMART
 // tag, new-lead alerts, after-hours WhatsApp auto reply in the client's language, morning follow-up list).
 // No AI-calling claim: the CRM does not call. Solvix logo colours (black + neon green).
-// Voice: ElevenLabs George (pending monthly credits): npm run voice:timed -- solvix-lead-night --voice JBFqnCBsd6RMkjVDRZzb
+// Voice: Piper "hi_IN-rohan-medium" (free, offline) for now; George (ElevenLabs) when credits allow:
+//   npm run voice:timed -- solvix-lead-night --voice JBFqnCBsd6RMkjVDRZzb
 import React from "react";
 import { Easing, Img, interpolate, staticFile, useVideoConfig } from "remotion";
 import { brand as myBrand } from "../../brand";
@@ -16,7 +17,7 @@ import words from "../../../public/reels/solvix-lead-night/captions.words.json";
 
 export const t = timing(words);
 const at = (i: number) => t.at(i, 0);
-export const durationInFrames = t.duration(1.0);
+export const durationInFrames = t.duration(0.85);
 const LINES = [0, 16, 30, 36, 51, 66, 77, 84, 91, 105, 116, 122, 129];
 const L = (i: number) => (i < LINES.length ? at(LINES[i]) : durationInFrames);
 const W = words as { word: string; start: number; end: number }[];
