@@ -1,0 +1,727 @@
+[
+  {
+    "word": "\"Sorry",
+    "start": 0.25,
+    "end": 0.631
+  },
+  {
+    "word": "sir,",
+    "start": 0.674,
+    "end": 0.993
+  },
+  {
+    "word": "order",
+    "start": 1.029,
+    "end": 1.379
+  },
+  {
+    "word": "de",
+    "start": 1.418,
+    "end": 1.676
+  },
+  {
+    "word": "diya.\"",
+    "start": 1.705,
+    "end": 2.086
+  },
+  {
+    "word": "Ye",
+    "start": 2.128,
+    "end": 2.386
+  },
+  {
+    "word": "jawab",
+    "start": 2.415,
+    "end": 2.765
+  },
+  {
+    "word": "mila",
+    "start": 2.804,
+    "end": 3.124
+  },
+  {
+    "word": "subah",
+    "start": 3.159,
+    "end": 3.509
+  },
+  {
+    "word": "10:30",
+    "start": 3.548,
+    "end": 3.899
+  },
+  {
+    "word": "baje—",
+    "start": 3.938,
+    "end": 4.288
+  },
+  {
+    "word": "kal",
+    "start": 4.327,
+    "end": 4.616
+  },
+  {
+    "word": "raat",
+    "start": 4.648,
+    "end": 4.967
+  },
+  {
+    "word": "ki",
+    "start": 5.003,
+    "end": 5.261
+  },
+  {
+    "word": "enquiry",
+    "start": 5.29,
+    "end": 5.702
+  },
+  {
+    "word": "pe.",
+    "start": 5.747,
+    "end": 6.036
+  },
+  {
+    "word": "Kal",
+    "start": 6.368,
+    "end": 6.645
+  },
+  {
+    "word": "raat",
+    "start": 6.676,
+    "end": 6.98
+  },
+  {
+    "word": "8:45",
+    "start": 7.014,
+    "end": 7.318
+  },
+  {
+    "word": "baje,",
+    "start": 7.352,
+    "end": 7.683
+  },
+  {
+    "word": "Sharma",
+    "start": 7.72,
+    "end": 8.078
+  },
+  {
+    "word": "Medicos",
+    "start": 8.118,
+    "end": 8.503
+  },
+  {
+    "word": "ne",
+    "start": 8.546,
+    "end": 8.796
+  },
+  {
+    "word": "IndiaMART",
+    "start": 8.824,
+    "end": 9.263
+  },
+  {
+    "word": "pe",
+    "start": 9.311,
+    "end": 9.562
+  },
+  {
+    "word": "do",
+    "start": 9.59,
+    "end": 9.84
+  },
+  {
+    "word": "companies",
+    "start": 9.868,
+    "end": 10.307
+  },
+  {
+    "word": "ko",
+    "start": 10.355,
+    "end": 10.606
+  },
+  {
+    "word": "enquiry",
+    "start": 10.633,
+    "end": 11.018
+  },
+  {
+    "word": "bheji.",
+    "start": 11.061,
+    "end": 11.419
+  },
+  {
+    "word": "Ek",
+    "start": 11.759,
+    "end": 12.012
+  },
+  {
+    "word": "aapko,",
+    "start": 12.04,
+    "end": 12.404
+  },
+  {
+    "word": "ek",
+    "start": 12.445,
+    "end": 12.697
+  },
+  {
+    "word": "aapke",
+    "start": 12.725,
+    "end": 13.062
+  },
+  {
+    "word": "competitor",
+    "start": 13.099,
+    "end": 13.576
+  },
+  {
+    "word": "ko.",
+    "start": 13.629,
+    "end": 13.91
+  },
+  {
+    "word": "Competitor",
+    "start": 14.241,
+    "end": 14.744
+  },
+  {
+    "word": "ke",
+    "start": 14.8,
+    "end": 15.058
+  },
+  {
+    "word": "CRM",
+    "start": 15.086,
+    "end": 15.375
+  },
+  {
+    "word": "mein",
+    "start": 15.407,
+    "end": 15.726
+  },
+  {
+    "word": "lead",
+    "start": 15.761,
+    "end": 16.08
+  },
+  {
+    "word": "usi",
+    "start": 16.116,
+    "end": 16.404
+  },
+  {
+    "word": "minute",
+    "start": 16.436,
+    "end": 16.817
+  },
+  {
+    "word": "aayi—",
+    "start": 16.859,
+    "end": 17.209
+  },
+  {
+    "word": "sahi",
+    "start": 17.248,
+    "end": 17.567
+  },
+  {
+    "word": "rep",
+    "start": 17.602,
+    "end": 17.891
+  },
+  {
+    "word": "ke",
+    "start": 17.923,
+    "end": 18.18
+  },
+  {
+    "word": "paas,",
+    "start": 18.209,
+    "end": 18.559
+  },
+  {
+    "word": "alert",
+    "start": 18.598,
+    "end": 18.947
+  },
+  {
+    "word": "ke",
+    "start": 18.986,
+    "end": 19.244
+  },
+  {
+    "word": "saath.",
+    "start": 19.273,
+    "end": 19.653
+  },
+  {
+    "word": "Rep",
+    "start": 19.995,
+    "end": 20.288
+  },
+  {
+    "word": "ne",
+    "start": 20.321,
+    "end": 20.582
+  },
+  {
+    "word": "9",
+    "start": 20.611,
+    "end": 20.839
+  },
+  {
+    "word": "baje",
+    "start": 20.865,
+    "end": 21.19
+  },
+  {
+    "word": "se",
+    "start": 21.226,
+    "end": 21.487
+  },
+  {
+    "word": "pehle",
+    "start": 21.516,
+    "end": 21.873
+  },
+  {
+    "word": "call",
+    "start": 21.913,
+    "end": 22.238
+  },
+  {
+    "word": "kiya,",
+    "start": 22.274,
+    "end": 22.631
+  },
+  {
+    "word": "rate",
+    "start": 22.671,
+    "end": 22.996
+  },
+  {
+    "word": "list",
+    "start": 23.032,
+    "end": 23.357
+  },
+  {
+    "word": "WhatsApp",
+    "start": 23.393,
+    "end": 23.847
+  },
+  {
+    "word": "pe",
+    "start": 23.898,
+    "end": 24.158
+  },
+  {
+    "word": "bheji—",
+    "start": 24.187,
+    "end": 24.577
+  },
+  {
+    "word": "order",
+    "start": 24.62,
+    "end": 24.978
+  },
+  {
+    "word": "pakka.",
+    "start": 25.017,
+    "end": 25.407
+  },
+  {
+    "word": "Aur",
+    "start": 25.75,
+    "end": 26.033
+  },
+  {
+    "word": "aapki",
+    "start": 26.064,
+    "end": 26.405
+  },
+  {
+    "word": "enquiry?",
+    "start": 26.442,
+    "end": 26.869
+  },
+  {
+    "word": "Subah",
+    "start": 26.917,
+    "end": 27.257
+  },
+  {
+    "word": "tak",
+    "start": 27.295,
+    "end": 27.577
+  },
+  {
+    "word": "email",
+    "start": 27.609,
+    "end": 27.949
+  },
+  {
+    "word": "aur",
+    "start": 27.987,
+    "end": 28.27
+  },
+  {
+    "word": "Excel",
+    "start": 28.301,
+    "end": 28.642
+  },
+  {
+    "word": "mein",
+    "start": 28.679,
+    "end": 28.991
+  },
+  {
+    "word": "padi",
+    "start": 29.026,
+    "end": 29.337
+  },
+  {
+    "word": "rahi.",
+    "start": 29.372,
+    "end": 29.712
+  },
+  {
+    "word": "Fark",
+    "start": 30.05,
+    "end": 30.373
+  },
+  {
+    "word": "mehnat",
+    "start": 30.409,
+    "end": 30.795
+  },
+  {
+    "word": "ka",
+    "start": 30.837,
+    "end": 31.097
+  },
+  {
+    "word": "nahi—",
+    "start": 31.126,
+    "end": 31.48
+  },
+  {
+    "word": "system",
+    "start": 31.52,
+    "end": 31.906
+  },
+  {
+    "word": "ka",
+    "start": 31.948,
+    "end": 32.208
+  },
+  {
+    "word": "hai.",
+    "start": 32.237,
+    "end": 32.56
+  },
+  {
+    "word": "Solvix",
+    "start": 32.895,
+    "end": 33.269
+  },
+  {
+    "word": "CRM",
+    "start": 33.311,
+    "end": 33.596
+  },
+  {
+    "word": "ke",
+    "start": 33.627,
+    "end": 33.883
+  },
+  {
+    "word": "saath",
+    "start": 33.911,
+    "end": 34.255
+  },
+  {
+    "word": "kahani",
+    "start": 34.294,
+    "end": 34.667
+  },
+  {
+    "word": "ulti",
+    "start": 34.709,
+    "end": 35.024
+  },
+  {
+    "word": "hoti.",
+    "start": 35.059,
+    "end": 35.403
+  },
+  {
+    "word": "IndiaMART",
+    "start": 35.741,
+    "end": 36.217
+  },
+  {
+    "word": "ki",
+    "start": 36.27,
+    "end": 36.528
+  },
+  {
+    "word": "lead",
+    "start": 36.557,
+    "end": 36.878
+  },
+  {
+    "word": "turant",
+    "start": 36.913,
+    "end": 37.296
+  },
+  {
+    "word": "CRM",
+    "start": 37.338,
+    "end": 37.628
+  },
+  {
+    "word": "mein,",
+    "start": 37.66,
+    "end": 38.012
+  },
+  {
+    "word": "apne",
+    "start": 38.051,
+    "end": 38.372
+  },
+  {
+    "word": "aap",
+    "start": 38.407,
+    "end": 38.697
+  },
+  {
+    "word": "sahi",
+    "start": 38.729,
+    "end": 39.05
+  },
+  {
+    "word": "rep",
+    "start": 39.085,
+    "end": 39.375
+  },
+  {
+    "word": "ko,",
+    "start": 39.407,
+    "end": 39.696
+  },
+  {
+    "word": "alert",
+    "start": 39.729,
+    "end": 40.08
+  },
+  {
+    "word": "ke",
+    "start": 40.119,
+    "end": 40.378
+  },
+  {
+    "word": "saath.",
+    "start": 40.407,
+    "end": 40.789
+  },
+  {
+    "word": "Client",
+    "start": 41.132,
+    "end": 41.491
+  },
+  {
+    "word": "ne",
+    "start": 41.531,
+    "end": 41.782
+  },
+  {
+    "word": "raat",
+    "start": 41.81,
+    "end": 42.115
+  },
+  {
+    "word": "ko",
+    "start": 42.149,
+    "end": 42.399
+  },
+  {
+    "word": "WhatsApp",
+    "start": 42.427,
+    "end": 42.841
+  },
+  {
+    "word": "kiya?",
+    "start": 42.887,
+    "end": 43.219
+  },
+  {
+    "word": "Uski",
+    "start": 43.256,
+    "end": 43.561
+  },
+  {
+    "word": "bhasha",
+    "start": 43.595,
+    "end": 43.954
+  },
+  {
+    "word": "mein",
+    "start": 43.994,
+    "end": 44.299
+  },
+  {
+    "word": "turant",
+    "start": 44.333,
+    "end": 44.693
+  },
+  {
+    "word": "reply.",
+    "start": 44.733,
+    "end": 45.092
+  },
+  {
+    "word": "Aur",
+    "start": 45.432,
+    "end": 45.7
+  },
+  {
+    "word": "subah",
+    "start": 45.729,
+    "end": 46.045
+  },
+  {
+    "word": "sabse",
+    "start": 46.08,
+    "end": 46.395
+  },
+  {
+    "word": "pehle—",
+    "start": 46.43,
+    "end": 46.769
+  },
+  {
+    "word": "follow-up",
+    "start": 46.807,
+    "end": 47.218
+  },
+  {
+    "word": "list.",
+    "start": 47.263,
+    "end": 47.579
+  },
+  {
+    "word": "\"Sorry",
+    "start": 47.914,
+    "end": 48.277
+  },
+  {
+    "word": "sir\"",
+    "start": 48.317,
+    "end": 48.624
+  },
+  {
+    "word": "wala",
+    "start": 48.659,
+    "end": 48.966
+  },
+  {
+    "word": "jawab",
+    "start": 49,
+    "end": 49.335
+  },
+  {
+    "word": "phir",
+    "start": 49.373,
+    "end": 49.68
+  },
+  {
+    "word": "kabhi",
+    "start": 49.714,
+    "end": 50.049
+  },
+  {
+    "word": "nahi.",
+    "start": 50.087,
+    "end": 50.422
+  },
+  {
+    "word": "Raat",
+    "start": 50.759,
+    "end": 51.081
+  },
+  {
+    "word": "8",
+    "start": 51.116,
+    "end": 51.344
+  },
+  {
+    "word": "baje",
+    "start": 51.369,
+    "end": 51.691
+  },
+  {
+    "word": "ke",
+    "start": 51.726,
+    "end": 51.985
+  },
+  {
+    "word": "baad",
+    "start": 52.014,
+    "end": 52.335
+  },
+  {
+    "word": "aapki",
+    "start": 52.371,
+    "end": 52.724
+  },
+  {
+    "word": "leads",
+    "start": 52.763,
+    "end": 53.116
+  },
+  {
+    "word": "ka",
+    "start": 53.155,
+    "end": 53.414
+  },
+  {
+    "word": "kya",
+    "start": 53.442,
+    "end": 53.733
+  },
+  {
+    "word": "hota",
+    "start": 53.765,
+    "end": 54.086
+  },
+  {
+    "word": "hai?",
+    "start": 54.122,
+    "end": 54.443
+  },
+  {
+    "word": "Comment",
+    "start": 54.479,
+    "end": 54.894
+  },
+  {
+    "word": "karo",
+    "start": 54.94,
+    "end": 55.262
+  },
+  {
+    "word": "CRM—",
+    "start": 55.297,
+    "end": 55.619
+  },
+  {
+    "word": "demo",
+    "start": 55.655,
+    "end": 55.976
+  },
+  {
+    "word": "dikhaunga.",
+    "start": 56.012,
+    "end": 56.521
+  }
+]
