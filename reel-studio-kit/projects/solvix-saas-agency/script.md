@@ -1,11 +1,11 @@
-# solvix-saas-agency — "Agency chalate ho? Posts mat becho, software becho"
+# solvix-saas-agency — "Agency chalate ho? Posts mat becho, software becho" (Solvix Web white-label)
 
-Audio: taken unchanged from the user's reference reel (an ad for MagicBolt.ai's white-label SaaS). The user asked
-for this exact audio and stated it is free of copyright; that was not verified here. The voice names MagicBolt,
-www.magicbolt.ai, "no setup fee, no lock-in, free trial" and "sign up / webinar" — those are MagicBolt's claims.
-Visuals: new, in the Solvix logo colours (black + neon green), timed to the audio's words (faster-whisper):
-posts with price tags -> "mat becho" -> your own dashboard -> "Itna kyun? Canva se ho jaata hai" -> "Wow, ye aapne
-banaya?" -> Canva vs SaaS -> 30-day negotiation (5,000 -> 4,700 -> 2,500) -> monthly auto-renew -> no code ->
-white-label (your logo, your domain) -> client dashboard (social posting, Google profile, reviews, reports) ->
-Service Agency -> SaaS Company -> no setup fee / no lock-in / free trial -> Sign up / Join webinar / magicbolt.ai.
-MagicBolt appears only as plain text where the voice says it; their logo artwork is not used.
+First version used the reference ad's audio (MagicBolt.ai). On the user's request the brand moved to Solvix Web; the
+reference audio was dropped (making that speaker say "Solvix Web" would put words in a real person's mouth, and the ad's
+own claims are MagicBolt's). Own script (projects/solvix-saas-agency/captions.txt), same story shape.
+The user confirmed Solvix Web offers white-label software to agencies. Not claimed (unconfirmed): free trial, no setup
+fee, no lock-in, webinar, custom domain. Dashboard items (social posting, Google profile, reviews, reports) as in the
+offer the user described — confirm before posting.
+Voice: PENDING (ElevenLabs credits 315, needs ~574). When available:
+  npm run voice:timed -- solvix-saas-agency --voice JBFqnCBsd6RMkjVDRZzb   then npm run render -- solvix-saas-agency
+Or record your own voice from voice/captions and sync it (npm run sync).

@@ -1,38 +1,41 @@
-// Reel "solvix-saas-agency" (~49 s, 1080x1920): the user's reference audio (an ad for MagicBolt.ai's white-label SaaS,
-// used as supplied, at the user's request and on their statement that it is free to use) with new visuals in the
-// Solvix logo colours (black + neon green). Beats are timed to the audio's words (faster-whisper word timestamps).
-// MagicBolt is shown only as plain text where the voice names it; their logo artwork is not copied.
+// Reel "solvix-saas-agency" (~40 s, 1080x1920): "Agency chalate ho? Posts mat becho, software becho" for Solvix Web's
+// white-label software for agencies (the user confirmed Solvix offers it). Style inspired by a reference reel; own
+// script and voice (no reference audio, no other brand). Visuals in the Solvix logo colours, keyed to word indices,
+// so the voice drops in with: npm run voice:timed -- solvix-saas-agency --voice JBFqnCBsd6RMkjVDRZzb
+// Only confirmed claims: white-label (your logo, your name), client dashboard features as listed by the user's offer.
 import React from "react";
-import { Audio, interpolate, Sequence, staticFile } from "remotion";
+import { interpolate } from "remotion";
 import { brand as myBrand } from "../../brand";
 import { type ReelProps } from "../../components";
 import { LayoutProbe } from "../../components/probe";
 import { SafeZones } from "../../components/SafeZones";
-import { CL, CornerBrand, FONT, MONO, SolvixBackdrop, SX, useA, type Cue } from "../../components/solvix";
+import { CL, CommentCTA, CornerBrand, FONT, MONO, SolvixBackdrop, SoundTrack, SX, useA, type Cue } from "../../components/solvix";
+import { timing } from "../../timing";
+import words from "../../../public/reels/solvix-saas-agency/captions.words.json";
 
+const W = words as { word: string; start: number; end: number }[];
+const T = (i: number) => W[i].start; // seconds at which word i is spoken
 const f = (s: number) => Math.round(s * 30);
-export const durationInFrames = f(49.3);
+export const durationInFrames = timing(words).duration(1.0);
 const G = SX.green;
 const EMO = "'Noto Color Emoji', sans-serif";
 
 // ---------- headline per beat ----------
 const HEADS: { at: number; a: string; b?: string; tone?: "red" | "green" }[] = [
   { at: 0, a: "Agency chalate ho?" },
-  { at: 1.4, a: "Instagram posts", b: "mat becho.", tone: "red" },
-  { at: 4.26, a: "Stop selling posts." },
-  { at: 6.42, a: "Sell your own", b: "software.", tone: "green" },
-  { at: 8.54, a: "Posts bechoge…" },
-  { at: 12.96, a: "Software bechoge…" },
-  { at: 17.12, a: "Fark samjho…" },
-  { at: 20.14, a: "Har 30 din:", b: "negotiate.", tone: "red" },
-  { at: 23.02, a: "Har mahine:", b: "auto-renew.", tone: "green" },
-  { at: 25.98, a: "Code likhne ki", b: "zaroorat nahi.", tone: "green" },
-  { at: 28.6, a: "MagicBolt.ai", b: "White-label SaaS", tone: "green" },
-  { at: 31.28, a: "Aapka logo,", b: "aapka domain.", tone: "green" },
-  { at: 33.12, a: "Client ko dikhega", b: "aapka dashboard.", tone: "green" },
-  { at: 39.48, a: "Ab aap…" },
-  { at: 43.06, a: "Shuru karna", b: "aasaan.", tone: "green" },
-  { at: 45.56, a: "Sign up", b: "ya webinar join.", tone: "green" },
+  { at: T(5), a: "Sirf posts", b: "mat becho.", tone: "red" },
+  { at: T(10), a: "Apna software", b: "becho.", tone: "green" },
+  { at: T(13), a: "Posts bechoge…" },
+  { at: T(24), a: "Software bechoge…" },
+  { at: T(32), a: "Fark samjho…" },
+  { at: T(34), a: "Posts ka rate:", b: "har mahine negotiate.", tone: "red" },
+  { at: T(42), a: "Software ka plan:", b: "har mahine chalu.", tone: "green" },
+  { at: T(50), a: "Code likhne ki", b: "zaroorat nahi.", tone: "green" },
+  { at: T(57), a: "Solvix Web", b: "White-label software", tone: "green" },
+  { at: T(62), a: "Aapka logo,", b: "aapka naam.", tone: "green" },
+  { at: T(66), a: "Client ko dikhega", b: "aapka dashboard.", tone: "green" },
+  { at: T(78), a: "Ab aap…" },
+  { at: T(88), a: "Details chahiye?" },
 ];
 const Headline: React.FC = () => {
   const { frame } = useA();
@@ -47,7 +50,7 @@ const Headline: React.FC = () => {
       {h.b ? (
         <div style={{ display: "inline-block", position: "relative", marginTop: 6, opacity: p, transform: `translateY(${(1 - p) * 18}px)` }}>
           <div style={{ position: "absolute", left: 0, right: 0, bottom: 8, height: 22, borderRadius: 6, background: `${col}55`, transformOrigin: "left", transform: `scaleX(${interpolate(frame - f(h.at), [4, 14], [0, 1], CL)})` }} />
-          <div style={{ position: "relative", fontSize: 72, color: col, padding: "0 10px", whiteSpace: "nowrap" }}>{h.b}</div>
+          <div style={{ position: "relative", fontSize: h.b.length > 16 ? 58 : 72, color: col, padding: "0 10px", whiteSpace: "nowrap" }}>{h.b}</div>
         </div>
       ) : null}
     </div>
@@ -126,57 +129,55 @@ const Scene: React.FC<{ from: number; to: number; name: string; children: React.
 
 const Posts1: React.FC = () => {
   const { frame } = useA();
-  const strike = interpolate(frame, [f(3.24), f(3.6)], [0, 1], CL);
+  const strike = interpolate(frame, [f(T(8)), f(T(8) + 0.36)], [0, 1], CL);
   return (
-    <Scene from={0} to={4.26} name="posts">
-      <Pop at={0} x={380} y={800} until={1.6}><Emoji e="🧑‍💼" size={240} /></Pop>
-      <Pop at={1.6} x={130} y={760} rot={-8}><Post hue={200} /></Pop>
-      <Pop at={1.9} x={390} y={700} rot={2}><Post hue={340} /></Pop>
-      <Pop at={2.2} x={640} y={770} rot={8}><Post hue={30} /></Pop>
-      <Pop at={2.5} x={170} y={700} rot={-10}><Tag text="₹500" /></Pop>
-      <Pop at={2.7} x={680} y={710} rot={8}><Tag text="₹700" /></Pop>
-      <Pop at={2.9} x={430} y={1110}><Tag text="₹999" /></Pop>
+    <Scene from={0} to={T(10)} name="posts">
+      <Pop at={0} x={380} y={800} until={T(5)}><Emoji e="🧑‍💼" size={240} /></Pop>
+      <Pop at={T(5)} x={130} y={760} rot={-8}><Post hue={200} /></Pop>
+      <Pop at={T(5) + 0.25} x={390} y={700} rot={2}><Post hue={340} /></Pop>
+      <Pop at={T(6)} x={640} y={770} rot={8}><Post hue={30} /></Pop>
+      <Pop at={T(6) + 0.2} x={170} y={700} rot={-10}><Tag text="₹500" /></Pop>
+      <Pop at={T(7)} x={680} y={710} rot={8}><Tag text="₹700" /></Pop>
+      <Pop at={T(7) + 0.2} x={430} y={1110}><Tag text="₹999" /></Pop>
       {strike > 0 ? <div style={{ position: "absolute", left: 120, top: 980, width: 760 * strike, height: 14, borderRadius: 7, background: SX.red, transform: "rotate(-12deg)", transformOrigin: "left", boxShadow: `0 0 24px ${SX.red}` }} /> : null}
     </Scene>
   );
 };
 const StopSell: React.FC = () => (
-  <Scene from={4.26} to={8.54} name="stop-sell">
-    <Pop at={4.4} x={370} y={760} until={6.42}><Emoji e="📣" size={260} /></Pop>
-    <Pop at={4.7} x={560} y={700} until={6.42}><Emoji e="📅" size={150} /></Pop>
-    <Pop at={6.42} x={190} y={760}><Dash title="Your Agency" url="app.youragency.com" /></Pop>
-    <Pop at={7.2} x={600} y={1180}><Bubble text="✨ Your own software" tone={G} /></Pop>
+  <Scene from={T(10)} to={T(13)} name="own-software">
+    <Pop at={T(10) + 0.1} x={190} y={760}><Dash title="Your Agency" url="app.youragency.com" /></Pop>
+    <Pop at={T(11)} x={560} y={1180}><Bubble text="✨ Aapka apna software" tone={G} /></Pop>
   </Scene>
 );
 const PostsSell: React.FC = () => (
-  <Scene from={8.54} to={12.96} name="posts-sell">
-    <Pop at={8.7} x={300} y={700} rot={-6}><Post hue={340} w={300} /></Pop>
-    <Pop at={9.3} x={640} y={720} rot={10}><Tag text="₹2,000" /></Pop>
-    <Pop at={10.7} x={400} y={1060}><Emoji e="😒" size={170} /></Pop>
-    <Pop at={10.9} x={620} y={1100}><Bubble text="Itna kyun?" /></Pop>
-    <Pop at={11.6} x={180} y={1250}><Bubble text="Canva se ho jaata hai…" tone={SX.amber} /></Pop>
+  <Scene from={T(13)} to={T(24)} name="posts-sell">
+    <Pop at={T(13) + 0.15} x={300} y={700} rot={-6}><Post hue={340} w={300} /></Pop>
+    <Pop at={T(15)} x={640} y={720} rot={10}><Tag text="₹2,000" /></Pop>
+    <Pop at={T(17)} x={400} y={1060}><Emoji e="😒" size={170} /></Pop>
+    <Pop at={T(17) + 0.2} x={620} y={1100}><Bubble text="Itna kyun?" /></Pop>
+    <Pop at={T(19)} x={180} y={1250}><Bubble text="Canva se ho jaata hai…" tone={SX.amber} /></Pop>
   </Scene>
 );
 const SoftSell: React.FC = () => {
   const { frame } = useA();
   return (
-    <Scene from={12.96} to={17.12} name="software-sell">
-      <Pop at={13.1} x={190} y={680}><Dash title="Your Agency" url="app.youragency.com" grow={interpolate(frame, [f(13.1), f(15)], [0.2, 1], CL)} /></Pop>
-      <Pop at={15.0} x={420} y={1080}><Emoji e="😮" size={170} /></Pop>
-      <Pop at={15.3} x={250} y={1270}><Bubble text="Wow, ye aapne banaya?" tone={G} /></Pop>
+    <Scene from={T(24)} to={T(32)} name="software-sell">
+      <Pop at={T(24) + 0.15} x={190} y={680}><Dash title="Your Agency" url="app.youragency.com" grow={interpolate(frame, [f(T(24) + 0.15), f(T(28))], [0.2, 1], CL)} /></Pop>
+      <Pop at={T(28) - 0.2} x={420} y={1080}><Emoji e="😮" size={170} /></Pop>
+      <Pop at={T(28)} x={250} y={1270}><Bubble text="Wow, ye aapne banaya?" tone={G} /></Pop>
     </Scene>
   );
 };
 const Versus: React.FC = () => (
-  <Scene from={17.12} to={20.14} name="versus">
-    <Pop at={17.2} x={420} y={820} until={18.26}><Emoji e="🤔" size={220} /></Pop>
-    <Pop at={18.26} x={170} y={820} rot={-6}>
+  <Scene from={T(32)} to={T(34)} name="versus">
+    <Pop at={T(32)} x={420} y={820} until={T(32) + 0.01}><Emoji e="🤔" size={220} /></Pop>
+    <Pop at={T(32) + 0.1} x={170} y={820} rot={-6}>
       <div style={{ width: 280, height: 300, borderRadius: 28, background: "#F2F5F1", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, fontFamily: FONT, color: "#111", boxShadow: "0 24px 50px rgba(0,0,0,.5)" }}>
         <Emoji e="🖼️" size={90} /><div style={{ fontSize: 42, fontWeight: 800 }}>Canva</div><div style={{ fontSize: 22, color: "#666" }}>Posts</div>
       </div>
     </Pop>
-    <Pop at={18.7} x={440} y={930}><div style={{ width: 120, height: 120, borderRadius: "50%", background: SX.amber, color: "#140E02", display: "grid", placeItems: "center", fontFamily: FONT, fontWeight: 800, fontSize: 52, boxShadow: "0 14px 30px rgba(0,0,0,.5)" }}>VS</div></Pop>
-    <Pop at={19.14} x={590} y={820} rot={6}>
+    <Pop at={T(32) + 0.35} x={440} y={930}><div style={{ width: 120, height: 120, borderRadius: "50%", background: SX.amber, color: "#140E02", display: "grid", placeItems: "center", fontFamily: FONT, fontWeight: 800, fontSize: 52, boxShadow: "0 14px 30px rgba(0,0,0,.5)" }}>VS</div></Pop>
+    <Pop at={T(33)} x={590} y={820} rot={6}>
       <div style={{ width: 280, height: 300, borderRadius: 28, background: "#0E1510", border: `3px solid ${G}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, fontFamily: FONT, color: SX.ink, boxShadow: `0 24px 50px rgba(0,0,0,.5), 0 0 50px ${G}44` }}>
         <Emoji e="🚀" size={90} /><div style={{ fontSize: 42, fontWeight: 800, color: G }}>SaaS</div><div style={{ fontSize: 22, color: SX.dim }}>Software</div>
       </div>
@@ -185,47 +186,47 @@ const Versus: React.FC = () => (
 );
 const Negotiate: React.FC = () => {
   const { frame } = useA();
-  const price = frame >= f(22.0) ? "₹2,500" : frame >= f(21.3) ? "₹4,700" : "₹5,000";
+  const price = frame >= f(T(39)) ? "₹2,500" : frame >= f(T(37)) ? "₹4,700" : "₹5,000";
   return (
-    <Scene from={20.14} to={23.02} name="negotiate">
-      <Pop at={20.3} x={170} y={760}>
+    <Scene from={T(34)} to={T(42)} name="negotiate">
+      <Pop at={T(34) + 0.15} x={170} y={760}>
         <div style={{ width: 200, borderRadius: 24, overflow: "hidden", background: "#F2F5F1", textAlign: "center", fontFamily: FONT, boxShadow: "0 20px 40px rgba(0,0,0,.5)" }}>
           <div style={{ height: 44, background: SX.red }} />
           <div style={{ fontSize: 100, fontWeight: 800, color: "#111", lineHeight: 1.1 }}>30</div><div style={{ fontSize: 24, color: "#666", paddingBottom: 12 }}>din</div>
         </div>
       </Pop>
-      <Pop at={20.6} x={470} y={820} rot={-6}><Tag text={price} tone={SX.red} /></Pop>
-      <Pop at={21.3} x={540} y={720}><Bubble text="Thoda kam karo?" /></Pop>
-      <Pop at={22.0} x={600} y={960}><Bubble text="Discount?" /></Pop>
+      <Pop at={T(36)} x={470} y={820} rot={-6}><Tag text={price} tone={SX.red} /></Pop>
+      <Pop at={T(37)} x={540} y={720}><Bubble text="Thoda kam karo?" /></Pop>
+      <Pop at={T(39)} x={600} y={960}><Bubble text="Discount?" /></Pop>
     </Scene>
   );
 };
 const Renew: React.FC = () => {
   const { frame } = useA();
-  const spin = (frame - f(23.02)) * 8;
+  const spin = (frame - f(T(42))) * 8;
   return (
-    <Scene from={23.02} to={25.98} name="renew">
-      <Pop at={23.2} x={170} y={820}><div style={{ fontFamily: EMO, fontSize: 150, transform: `rotate(${spin}deg)` }}>🔄</div></Pop>
-      <Pop at={23.6} x={380} y={800}>
+    <Scene from={T(42)} to={T(50)} name="monthly">
+      <Pop at={T(42) + 0.15} x={170} y={820}><div style={{ fontFamily: EMO, fontSize: 150, transform: `rotate(${spin}deg)` }}>🔄</div></Pop>
+      <Pop at={T(44)} x={380} y={800}>
         <div style={{ width: 460, borderRadius: 22, background: "#0E1510", border: `2px solid ${SX.line}`, padding: "20px 24px", fontFamily: FONT, color: SX.ink, boxShadow: "0 20px 40px rgba(0,0,0,.5)" }}>
-          <div style={{ fontSize: 26, fontWeight: 800 }}>Your Agency · SaaS plan</div>
+          <div style={{ fontSize: 26, fontWeight: 800 }}>Your Agency · Software plan</div>
           <div style={{ fontSize: 18, color: SX.dim, fontFamily: MONO, marginTop: 4 }}>Client: Sharma Clinic · monthly</div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 16, fontSize: 24, fontWeight: 700 }}>
-            Auto-renew
+            Monthly · active
             <div style={{ width: 70, height: 38, borderRadius: 19, background: G, position: "relative" }}><div style={{ position: "absolute", right: 4, top: 4, width: 30, height: 30, borderRadius: "50%", background: "#fff" }} /></div>
           </div>
         </div>
       </Pop>
-      <Pop at={24.84} x={700} y={760} rot={10}><Bubble text="PAID ✓" tone={G} /></Pop>
+      <Pop at={T(46)} x={700} y={760} rot={10}><Bubble text="PAID ✓" tone={G} /></Pop>
     </Scene>
   );
 };
 const NoCode: React.FC = () => {
   const { frame } = useA();
-  const x = interpolate(frame, [f(27.8), f(28.2)], [0, 1], CL);
+  const x = interpolate(frame, [f(T(55)), f(T(55) + 0.4)], [0, 1], CL);
   return (
-    <Scene from={25.98} to={28.6} name="no-code">
-      <Pop at={26.2} x={210} y={780}>
+    <Scene from={T(50)} to={T(57)} name="no-code">
+      <Pop at={T(50) + 0.2} x={210} y={780}>
         <div style={{ width: 600, borderRadius: 20, background: "#0B0F0C", border: `2px solid ${SX.line}`, padding: 22, boxShadow: "0 20px 40px rgba(0,0,0,.5)" }}>
           {[["#C678DD", 60], ["#61AFEF", 80], ["#98C379", 50], ["#E5C07B", 70], ["#61AFEF", 40], ["#E06C75", 65]].map(([c, w], i) => <div key={i} style={{ height: 14, width: `${w}%`, borderRadius: 7, background: c as string, marginTop: i ? 14 : 0, marginLeft: (i % 3) * 30 }} />)}
         </div>
@@ -236,79 +237,69 @@ const NoCode: React.FC = () => {
 };
 const WhiteLabel: React.FC = () => {
   const { frame } = useA();
-  const mine = frame >= f(31.28);
+  const mine = frame >= f(T(62));
   return (
-    <Scene from={28.6} to={33.12} name="white-label">
-      <Pop at={28.9} x={190} y={760}>
+    <Scene from={T(57)} to={T(66)} name="white-label">
+      <Pop at={T(57) + 0.2} x={190} y={760}>
         <div style={{ width: 640, borderRadius: 24, background: "#0E1510", border: `2px solid ${mine ? G : SX.line}`, padding: "26px 28px", fontFamily: FONT, color: SX.ink, boxShadow: `0 24px 60px rgba(0,0,0,.6), 0 0 60px ${G}22` }}>
-          <div style={{ fontFamily: MONO, fontSize: 18, color: SX.dim }}>🔒 {mine ? "app.youragency.com" : "app.platform.ai"}</div>
+          <div style={{ fontFamily: MONO, fontSize: 18, color: SX.dim }}>🔒 {mine ? "app.youragency.com" : "Solvix Web · white-label"}</div>
           <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 18 }}>
-            <div style={{ width: 80, height: 80, borderRadius: 20, background: mine ? G : "#2A332C", color: mine ? "#031003" : SX.dim, display: "grid", placeItems: "center", fontSize: 40, fontWeight: 800 }}>{mine ? "YA" : "?"}</div>
-            <div style={{ fontSize: 44, fontWeight: 800 }}>{mine ? "Your Agency" : "White-label"}</div>
+            <div style={{ width: 80, height: 80, borderRadius: 20, background: mine ? G : "#2A332C", color: mine ? "#031003" : SX.dim, display: "grid", placeItems: "center", fontSize: 40, fontWeight: 800 }}>{mine ? "YA" : "S"}</div>
+            <div style={{ fontSize: 44, fontWeight: 800 }}>{mine ? "Your Agency" : "Solvix Web"}</div>
           </div>
           <div style={{ display: "flex", gap: 14, marginTop: 22 }}>{["🖼️", "📍", "⭐", "📊"].map((e) => <div key={e} style={{ flex: 1, height: 80, borderRadius: 16, background: "#141C16", display: "grid", placeItems: "center", fontFamily: EMO, fontSize: 40 }}>{e}</div>)}</div>
         </div>
       </Pop>
-      <Pop at={31.58} x={330} y={1180}><Bubble text="✓ Aapka logo" tone={G} /></Pop>
-      <Pop at={32.5} x={560} y={1180}><Bubble text="✓ Domain" tone={G} /></Pop>
+      <Pop at={T(63)} x={250} y={1180}><Bubble text="✓ Aapka logo" tone={G} /></Pop>
+      <Pop at={T(65)} x={560} y={1180}><Bubble text="✓ Aapka naam" tone={G} /></Pop>
     </Scene>
   );
 };
 const Client: React.FC = () => (
-  <Scene from={33.12} to={39.48} name="client-dashboard">
-    <Pop at={33.3} x={190} y={660}><Dash title="Your Agency" url="app.youragency.com" /></Pop>
-    <Pop at={35.42} x={120} y={1130}><Chip icon="📸" text="Social posting" /></Pop>
-    <Pop at={36.44} x={500} y={1130}><Chip icon="📍" text="Google profile" /></Pop>
-    <Pop at={37.38} x={160} y={1240}><Chip icon="⭐" text="Reviews" /></Pop>
-    <Pop at={37.98} x={470} y={1240}><Chip icon="📊" text="Reports" /></Pop>
+  <Scene from={T(66)} to={T(78)} name="client-dashboard">
+    <Pop at={T(66) + 0.15} x={190} y={660}><Dash title="Your Agency" url="app.youragency.com" /></Pop>
+    <Pop at={T(71)} x={120} y={1130}><Chip icon="📸" text="Social posting" /></Pop>
+    <Pop at={T(73)} x={500} y={1130}><Chip icon="📍" text="Google profile" /></Pop>
+    <Pop at={T(75)} x={160} y={1240}><Chip icon="⭐" text="Reviews" /></Pop>
+    <Pop at={T(77)} x={470} y={1240}><Chip icon="📊" text="Reports" /></Pop>
   </Scene>
 );
 const NowYou: React.FC = () => {
   const { frame } = useA();
-  const cut = interpolate(frame, [f(40.6), f(41)], [0, 1], CL);
+  const cut = interpolate(frame, [f(T(83)), f(T(83) + 0.4)], [0, 1], CL);
   return (
-    <Scene from={39.48} to={43.06} name="now-you">
-      <Pop at={39.8} x={290} y={720}>
+    <Scene from={T(78)} to={T(88)} name="now-you">
+      <Pop at={T(81)} x={290} y={720}>
         <div style={{ position: "relative", background: "#1A221C", color: SX.dim, fontFamily: FONT, fontWeight: 800, fontSize: 48, borderRadius: 16, padding: "12px 30px", transform: "rotate(-3deg)" }}>
           Service Agency
           <div style={{ position: "absolute", left: 20, top: "50%", height: 6, width: `calc((100% - 40px) * ${cut})`, background: SX.red }} />
         </div>
       </Pop>
-      <Pop at={41.7} x={230} y={900}><div style={{ background: G, color: "#031003", fontFamily: FONT, fontWeight: 800, fontSize: 70, borderRadius: 22, padding: "12px 34px", boxShadow: `0 0 60px ${G}88` }}>SaaS Company</div></Pop>
-      <Pop at={42.1} x={440} y={1090}><Emoji e="🚀" size={170} /></Pop>
+      <Pop at={T(85)} x={170} y={900}><div style={{ background: G, color: "#031003", fontFamily: FONT, fontWeight: 800, fontSize: 66, borderRadius: 22, padding: "12px 34px", boxShadow: `0 0 60px ${G}88`, whiteSpace: "nowrap" }}>Software Company</div></Pop>
+      <Pop at={T(86)} x={440} y={1090}><Emoji e="🚀" size={170} /></Pop>
     </Scene>
   );
 };
-const Easy: React.FC = () => (
-  <Scene from={43.06} to={45.56} name="easy">
-    <Pop at={43.06} x={240} y={760}><Chip icon="❌" text="No setup fee" /></Pop>
-    <Pop at={44.14} x={240} y={880}><Chip icon="🔓" text="No lock-in" /></Pop>
-    <Pop at={44.98} x={240} y={1000}><Chip icon="🎁" text="Free trial" tone={G} /></Pop>
-  </Scene>
-);
-const CTA: React.FC = () => {
-  const { frame } = useA();
-  const press = frame >= f(46.3) && frame < f(46.6) ? 0.94 : 1;
-  return (
-    <Scene from={45.56} to={49.3} name="cta">
-      <Pop at={45.7} x={330} y={760}><div style={{ background: G, color: "#031003", fontFamily: FONT, fontWeight: 800, fontSize: 56, borderRadius: 999, padding: "16px 60px", transform: `scale(${press})`, boxShadow: `0 0 50px ${G}88` }}>Sign up</div></Pop>
-      <Pop at={46.76} x={490} y={900}><div style={{ fontFamily: FONT, fontSize: 34, color: SX.dim }}>ya</div></Pop>
-      <Pop at={47.06} x={260} y={980}><div style={{ background: SX.amber, color: "#140E02", fontFamily: FONT, fontWeight: 800, fontSize: 50, borderRadius: 999, padding: "14px 44px" }}>🎥 Join Webinar</div></Pop>
-      <Pop at={47.6} x={330} y={1140}><div style={{ background: "#0E1510", border: `2px solid ${SX.line}`, color: SX.ink, fontFamily: MONO, fontSize: 30, borderRadius: 14, padding: "10px 26px" }}>www.magicbolt.ai</div></Pop>
-    </Scene>
-  );
-};
-
-// light whooshes on beat changes (the supplied audio already carries its own music)
-const SFX: Cue[] = HEADS.slice(1).map((h) => ({ at: f(h.at) - 2, name: "whoosh", vol: 0.15 }));
+const SFX: Cue[] = [
+  ...HEADS.slice(1).map((h) => ({ at: f(h.at) - 2, name: "whoosh", vol: 0.22 })),
+  ...[T(6), T(7), T(7) + 0.2].map((s) => ({ at: f(s), name: "pop", vol: 0.3 })),
+  { at: f(T(8)), name: "stamp", vol: 0.4 },
+  { at: f(T(17)), name: "buzz", vol: 0.2 },
+  { at: f(T(28)), name: "success", vol: 0.35 },
+  ...[T(37), T(39)].map((s) => ({ at: f(s), name: "pop", vol: 0.3 })),
+  { at: f(T(46)), name: "success", vol: 0.3 },
+  { at: f(T(55)), name: "buzz", vol: 0.25 },
+  ...[T(63), T(65), T(71), T(73), T(75), T(77)].map((s) => ({ at: f(s), name: "pop", vol: 0.3 })),
+  { at: f(T(83)), name: "stamp", vol: 0.4 },
+  { at: f(T(85)), name: "success", vol: 0.4 },
+  { at: f(T(88)) + 14, name: "typing", vol: 0.3, len: 20 },
+  { at: f(T(88)) + 40, name: "message", vol: 0.45 },
+];
 
 export const Reel: React.FC<ReelProps> = ({ debugSafeZones, probe }) => (
   <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
     <SolvixBackdrop glowY={60} />
-    <Audio src={staticFile("reels/solvix-saas-agency/vo.wav")} />
-    {SFX.map((c, i) => (
-      <Sequence key={i} from={Math.max(0, c.at)} durationInFrames={40} layout="none"><Audio src={staticFile(`sfx/${c.name}.mp3`)} volume={c.vol} /></Sequence>
-    ))}
+    <SoundTrack voice="reels/solvix-saas-agency/vo.wav" music="music/hiphop-02.mp3" words={W} cues={SFX} duration={durationInFrames} musicVol={0.2} />
     <CornerBrand handle={myBrand.handle} />
     <Headline />
     <Posts1 />
@@ -322,8 +313,7 @@ export const Reel: React.FC<ReelProps> = ({ debugSafeZones, probe }) => (
     <WhiteLabel />
     <Client />
     <NowYou />
-    <Easy />
-    <CTA />
+    <CommentCTA at={f(T(88))} keyword="SAAS" question="White-label software?" handle={myBrand.handle} sub="Details DM mein" />
     {debugSafeZones ? <SafeZones /> : null}
     {probe ? <LayoutProbe /> : null}
   </div>

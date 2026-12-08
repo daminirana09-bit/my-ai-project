@@ -1,1 +1,467 @@
-[]
+[
+  {
+    "word": "Agency",
+    "start": 0.25,
+    "end": 0.631
+  },
+  {
+    "word": "chalate",
+    "start": 0.673,
+    "end": 1.083
+  },
+  {
+    "word": "ho?",
+    "start": 1.128,
+    "end": 1.422
+  },
+  {
+    "word": "Toh",
+    "start": 1.455,
+    "end": 1.749
+  },
+  {
+    "word": "ab",
+    "start": 1.782,
+    "end": 2.047
+  },
+  {
+    "word": "sirf",
+    "start": 2.077,
+    "end": 2.4
+  },
+  {
+    "word": "Instagram",
+    "start": 2.436,
+    "end": 2.903
+  },
+  {
+    "word": "posts",
+    "start": 2.955,
+    "end": 3.307
+  },
+  {
+    "word": "mat",
+    "start": 3.346,
+    "end": 3.64
+  },
+  {
+    "word": "becho.",
+    "start": 3.673,
+    "end": 4.054
+  },
+  {
+    "word": "Apna",
+    "start": 4.396,
+    "end": 4.696
+  },
+  {
+    "word": "software",
+    "start": 4.729,
+    "end": 5.122
+  },
+  {
+    "word": "becho.",
+    "start": 5.165,
+    "end": 5.512
+  },
+  {
+    "word": "Posts",
+    "start": 5.85,
+    "end": 6.201
+  },
+  {
+    "word": "bechoge,",
+    "start": 6.24,
+    "end": 6.678
+  },
+  {
+    "word": "client",
+    "start": 6.727,
+    "end": 7.107
+  },
+  {
+    "word": "bolega—",
+    "start": 7.149,
+    "end": 7.558
+  },
+  {
+    "word": "itna",
+    "start": 7.603,
+    "end": 7.926
+  },
+  {
+    "word": "kyun?",
+    "start": 7.962,
+    "end": 8.313
+  },
+  {
+    "word": "Canva",
+    "start": 8.352,
+    "end": 8.704
+  },
+  {
+    "word": "se",
+    "start": 8.743,
+    "end": 9.008
+  },
+  {
+    "word": "ho",
+    "start": 9.037,
+    "end": 9.302
+  },
+  {
+    "word": "jaata",
+    "start": 9.332,
+    "end": 9.683
+  },
+  {
+    "word": "hai.",
+    "start": 9.722,
+    "end": 10.045
+  },
+  {
+    "word": "Software",
+    "start": 10.381,
+    "end": 10.777
+  },
+  {
+    "word": "bechoge,",
+    "start": 10.821,
+    "end": 11.217
+  },
+  {
+    "word": "client",
+    "start": 11.261,
+    "end": 11.61
+  },
+  {
+    "word": "bolega—",
+    "start": 11.649,
+    "end": 12.022
+  },
+  {
+    "word": "wow,",
+    "start": 12.063,
+    "end": 12.365
+  },
+  {
+    "word": "ye",
+    "start": 12.399,
+    "end": 12.654
+  },
+  {
+    "word": "aapne",
+    "start": 12.682,
+    "end": 13.007
+  },
+  {
+    "word": "banaya?",
+    "start": 13.044,
+    "end": 13.416
+  },
+  {
+    "word": "Fark",
+    "start": 13.758,
+    "end": 14.081
+  },
+  {
+    "word": "samjho—",
+    "start": 14.117,
+    "end": 14.526
+  },
+  {
+    "word": "posts",
+    "start": 14.572,
+    "end": 14.924
+  },
+  {
+    "word": "ka",
+    "start": 14.963,
+    "end": 15.228
+  },
+  {
+    "word": "rate",
+    "start": 15.258,
+    "end": 15.581
+  },
+  {
+    "word": "har",
+    "start": 15.617,
+    "end": 15.911
+  },
+  {
+    "word": "mahine",
+    "start": 15.944,
+    "end": 16.324
+  },
+  {
+    "word": "negotiate",
+    "start": 16.367,
+    "end": 16.834
+  },
+  {
+    "word": "hota",
+    "start": 16.886,
+    "end": 17.209
+  },
+  {
+    "word": "hai.",
+    "start": 17.245,
+    "end": 17.568
+  },
+  {
+    "word": "Software",
+    "start": 17.904,
+    "end": 18.345
+  },
+  {
+    "word": "ka",
+    "start": 18.394,
+    "end": 18.66
+  },
+  {
+    "word": "plan",
+    "start": 18.689,
+    "end": 19.014
+  },
+  {
+    "word": "har",
+    "start": 19.05,
+    "end": 19.345
+  },
+  {
+    "word": "mahine",
+    "start": 19.378,
+    "end": 19.76
+  },
+  {
+    "word": "chalta",
+    "start": 19.803,
+    "end": 20.185
+  },
+  {
+    "word": "rehta",
+    "start": 20.228,
+    "end": 20.581
+  },
+  {
+    "word": "hai.",
+    "start": 20.62,
+    "end": 20.945
+  },
+  {
+    "word": "Aur",
+    "start": 21.281,
+    "end": 21.582
+  },
+  {
+    "word": "code",
+    "start": 21.616,
+    "end": 21.949
+  },
+  {
+    "word": "likhne",
+    "start": 21.985,
+    "end": 22.381
+  },
+  {
+    "word": "ki",
+    "start": 22.425,
+    "end": 22.695
+  },
+  {
+    "word": "koi",
+    "start": 22.725,
+    "end": 23.026
+  },
+  {
+    "word": "zaroorat",
+    "start": 23.06,
+    "end": 23.518
+  },
+  {
+    "word": "nahi.",
+    "start": 23.569,
+    "end": 23.933
+  },
+  {
+    "word": "Solvix",
+    "start": 24.273,
+    "end": 24.627
+  },
+  {
+    "word": "Web",
+    "start": 24.667,
+    "end": 24.948
+  },
+  {
+    "word": "ka",
+    "start": 24.979,
+    "end": 25.236
+  },
+  {
+    "word": "white-label",
+    "start": 25.264,
+    "end": 25.74
+  },
+  {
+    "word": "software—",
+    "start": 25.793,
+    "end": 26.221
+  },
+  {
+    "word": "aapka",
+    "start": 26.269,
+    "end": 26.598
+  },
+  {
+    "word": "logo,",
+    "start": 26.635,
+    "end": 26.965
+  },
+  {
+    "word": "aapka",
+    "start": 27.002,
+    "end": 27.331
+  },
+  {
+    "word": "naam.",
+    "start": 27.368,
+    "end": 27.698
+  },
+  {
+    "word": "Client",
+    "start": 28.035,
+    "end": 28.373
+  },
+  {
+    "word": "ko",
+    "start": 28.411,
+    "end": 28.663
+  },
+  {
+    "word": "dikhega",
+    "start": 28.69,
+    "end": 29.051
+  },
+  {
+    "word": "aapka",
+    "start": 29.091,
+    "end": 29.408
+  },
+  {
+    "word": "dashboard—",
+    "start": 29.444,
+    "end": 29.87
+  },
+  {
+    "word": "social",
+    "start": 29.917,
+    "end": 30.256
+  },
+  {
+    "word": "posting,",
+    "start": 30.294,
+    "end": 30.676
+  },
+  {
+    "word": "Google",
+    "start": 30.719,
+    "end": 31.058
+  },
+  {
+    "word": "profile,",
+    "start": 31.095,
+    "end": 31.478
+  },
+  {
+    "word": "reviews",
+    "start": 31.52,
+    "end": 31.881
+  },
+  {
+    "word": "aur",
+    "start": 31.921,
+    "end": 32.195
+  },
+  {
+    "word": "reports.",
+    "start": 32.225,
+    "end": 32.607
+  },
+  {
+    "word": "Ab",
+    "start": 32.95,
+    "end": 33.215
+  },
+  {
+    "word": "aap",
+    "start": 33.245,
+    "end": 33.539
+  },
+  {
+    "word": "sirf",
+    "start": 33.572,
+    "end": 33.895
+  },
+  {
+    "word": "service",
+    "start": 33.931,
+    "end": 34.34
+  },
+  {
+    "word": "agency",
+    "start": 34.386,
+    "end": 34.767
+  },
+  {
+    "word": "nahi—",
+    "start": 34.809,
+    "end": 35.161
+  },
+  {
+    "word": "aap",
+    "start": 35.2,
+    "end": 35.494
+  },
+  {
+    "word": "software",
+    "start": 35.527,
+    "end": 35.965
+  },
+  {
+    "word": "company",
+    "start": 36.014,
+    "end": 36.424
+  },
+  {
+    "word": "ho.",
+    "start": 36.469,
+    "end": 36.763
+  },
+  {
+    "word": "Details",
+    "start": 37.096,
+    "end": 37.46
+  },
+  {
+    "word": "chahiye?",
+    "start": 37.501,
+    "end": 37.887
+  },
+  {
+    "word": "Comment",
+    "start": 37.93,
+    "end": 38.294
+  },
+  {
+    "word": "karo",
+    "start": 38.334,
+    "end": 38.631
+  },
+  {
+    "word": "SAAS.",
+    "start": 38.664,
+    "end": 38.984
+  }
+]
