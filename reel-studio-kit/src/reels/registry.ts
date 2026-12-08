@@ -21,6 +21,7 @@ import * as r_solvix_whatsapp_free from "./solvix-whatsapp-free/Reel";
 import * as r_solvix_startup_idea from "./solvix-startup-idea/Reel";
 import * as r_solvix_seo_types from "./solvix-seo-types/Reel";
 import * as r_solvix_lead_night from "./solvix-lead-night/Reel";
+import * as r_solvix_saas_agency from "./solvix-saas-agency/Reel";
 // <new-reel-imports>
 
 export type ReelEntry = {
@@ -61,6 +62,7 @@ export const REELS: ReelEntry[] = [
   { id: "solvix-startup-idea", Component: r_solvix_startup_idea.Reel, durationInFrames: r_solvix_startup_idea.durationInFrames },
   { id: "solvix-seo-types", Component: r_solvix_seo_types.Reel, durationInFrames: r_solvix_seo_types.durationInFrames },
   { id: "solvix-lead-night", Component: r_solvix_lead_night.Reel, durationInFrames: r_solvix_lead_night.durationInFrames },
+  { id: "solvix-saas-agency", Component: r_solvix_saas_agency.Reel, durationInFrames: r_solvix_saas_agency.durationInFrames },
   // <new-reel-entries>
 ];
 
